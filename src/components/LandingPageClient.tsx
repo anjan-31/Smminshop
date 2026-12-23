@@ -1,9 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
+  ArrowUpRight,
   Zap,
   ShieldCheck,
   Wallet,
@@ -13,18 +15,18 @@ import {
   CheckCircle2,
   ChevronDown,
   Sparkles,
-  QrCode,
-  Smartphone,
-  TrendingUp,
-  Star,
+  Search,
   RefreshCw,
-  Crown,
-  Rocket,
-  Tag,
+  Layers,
+  Terminal,
+  Activity,
+  Lock,
+  Globe2,
+  Gauge,
+  BookOpen,
 } from "lucide-react";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
-import { BrandLogo } from "./BrandLogo";
 import { PlatformBadge, PlatformIcon } from "./PlatformBadge";
 import { buildWhatsappHref, WhatsAppIcon } from "./WhatsAppIcon";
 import { BLOG_POSTS } from "@/lib/blogData";
@@ -52,39 +54,44 @@ interface ServiceItem {
   status: string;
 }
 
-interface DemoTestimonial {
-  name: string;
-  role: string;
-  quote: string;
-}
-
-const DEMO_TESTIMONIALS: DemoTestimonial[] = [
-  {
-    name: "Sample card 1",
-    role: "Placeholder — not a customer",
-    quote:
-      "Example: add funds via UPI, choose a service from the live catalog, and paste a public link to place an order.",
-  },
-  {
-    name: "Sample card 2",
-    role: "Placeholder — not a customer",
-    quote:
-      "Example: check the INR rate per 1,000, refill badge, and min/max limits before confirming.",
-  },
-  {
-    name: "Sample card 3",
-    role: "Placeholder — not a customer",
-    quote:
-      "Example: track order status and start counts in Order History after payment is verified.",
-  },
-];
-
 const DEFAULT_FAQS = [
   {
-    q: "How does IndSmm Panel work without needing my social passwords?",
+    q: "How does SMMin work without needing my social passwords?",
     a: "We never ask for your Instagram, YouTube, or social account passwords. You only paste the public profile, post, reel, or channel link, choose a service, and enter your desired quantity.",
   },
 ];
+
+const PLATFORM_DESCRIPTIONS: Record<string, string> = {
+  Instagram: "Followers, Reels views, likes & saves",
+  YouTube: "Views, subscribers & watch hours",
+  Facebook: "Page followers, likes & video views",
+  Telegram: "Channel members & post views",
+  TikTok: "Followers, views & engagement",
+  "Twitter/X": "Followers, impressions & reposts",
+  LinkedIn: "Connections, followers & post likes",
+  Spotify: "Plays, followers & saves",
+  Snapchat: "Spotlight views & followers",
+  Pinterest: "Followers, saves & impressions",
+  Other: "Multi-platform growth & combos",
+};
+
+const CORE_PLATFORM_ORDER = [
+  "Instagram",
+  "YouTube",
+  "Facebook",
+  "Telegram",
+  "TikTok",
+  "Twitter/X",
+  "LinkedIn",
+  "Spotify",
+];
+
+const fadeUp = {
+  initial: { opacity: 0, y: 18 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.2 },
+  transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as const },
+};
 
 export function LandingPageClient({
   siteName,
@@ -108,12 +115,16 @@ export function LandingPageClient({
   faqs?: { q: string; a: string }[];
 }) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [selectedPlatform, setSelectedPlatform] = useState<string>("All");
+  const [searchQuery, setSearchQuery] = useState<string>("");
+  const [heroActiveIndex, setHeroActiveIndex] = useState<number>(0);
+
   const services = initialServices;
   const totalNewUserBonus = Math.max(0, igBonusInr) + Math.max(0, ytBonusInr);
   const newUserBonusLabel =
     totalNewUserBonus === 10
-      ? "10rs free for new user"
-      : `₹${totalNewUserBonus} free for new user`;
+      ? "₹10 Free Bonus for New Users"
+      : `₹${totalNewUserBonus} Free Bonus for New Users`;
 
   const lowestDisplayRate =
     typeof minRate === "number" && minRate > 0
@@ -122,1051 +133,1071 @@ export function LandingPageClient({
       ? Math.min(...services.map((s) => getServiceDisplayRate(s).price))
       : null;
 
+  const availablePlatforms = useMemo(() => {
+    const set = new Set(services.map((s) => s.platform));
+    return ["All", ...Array.from(set)];
+  }, [services]);
+
+  const filteredServices = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return services.filter((svc) => {
+      const matchPlatform =
+        selectedPlatform === "All" || svc.platform === selectedPlatform;
+      if (!matchPlatform) return false;
+      if (!q) return true;
+      return (
+        svc.name.toLowerCase().includes(q) ||
+        svc.platform.toLowerCase().includes(q) ||
+        String(svc.serviceId).includes(q) ||
+        (svc.description || "").toLowerCase().includes(q)
+      );
+    });
+  }, [services, selectedPlatform, searchQuery]);
+
+  const orderedPlatforms = useMemo(() => {
+    const merged = new Set<string>([
+      ...CORE_PLATFORM_ORDER,
+      ...SUPPORTED_PLATFORMS,
+    ]);
+    return Array.from(merged);
+  }, []);
+
+  const heroService =
+    services.length > 0 ? services[heroActiveIndex % services.length] : null;
+
+  const brandLabel = siteName === "IND SMM" ? "SMMin" : siteName;
+
+  const getPlatformHref = (platform: string) => {
+    const slug = getSlugForPlatform(platform);
+    if (slug) return `/${slug}`;
+    return `/services?platform=${encodeURIComponent(platform)}`;
+  };
+
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50">
+    <div className="min-h-screen flex flex-col bg-[#100D1C] text-[#F8FAFC] overflow-x-hidden">
+      {/* Slim Animated Announcement Ribbon */}
       {announcementBanner && (
-        <div className="border-b border-sky-500/30 bg-[#020b24] px-4 py-2 text-center text-xs font-semibold text-amber-200 sm:text-sm">
-          <span className="inline-flex items-center gap-1.5">
-            <Sparkles className="h-3.5 w-3.5 text-amber-400" />
-            {announcementBanner}
-          </span>
+        <div className="relative overflow-hidden border-b border-[#A78BFA]/15 bg-[#191629]/90 px-4 py-2 text-center text-xs font-medium text-[#E2E0F5]">
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#8B5CF6]/10 via-transparent to-[#10B981]/10" />
+          <Link
+            href="/register"
+            className="relative inline-flex flex-wrap items-center justify-center gap-2 transition hover:text-[#A78BFA]"
+          >
+            <span className="inline-flex h-1.5 w-1.5 rounded-full bg-[#10B981] animate-pulse" />
+            <span className="max-w-[90vw] truncate sm:max-w-none sm:whitespace-normal">
+              {announcementBanner}
+            </span>
+            <ArrowRight className="h-3 w-3 shrink-0 text-[#A78BFA]" />
+          </Link>
         </div>
       )}
 
-      <Navbar siteName={siteName} />
+      <Navbar siteName={brandLabel} />
 
       <main className="flex-1">
-        {/* HERO SECTION — IND SMM Royal Navy, Electric Blue & Gold Theme */}
-        <section className="relative overflow-hidden brand-hero-bg pt-14 pb-20 text-white sm:pt-20 sm:pb-24">
+        {/* ============================================================
+            SECTION 1: FUTURISTIC HERO WITH ANIMATED AURORA + LIVE PREVIEW
+            ============================================================ */}
+        <section className="relative overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-28">
+          {/* Animated gradient aurora blobs */}
+          <div className="pointer-events-none absolute inset-0 brand-hero-bg" />
+          <div className="pointer-events-none absolute inset-0 smm-grid-bg opacity-80" />
+          <div className="pointer-events-none absolute -top-32 left-[8%] h-[420px] w-[420px] rounded-full bg-[#8B5CF6]/25 blur-[120px] smm-aurora-1" />
+          <div className="pointer-events-none absolute top-12 right-[4%] h-[380px] w-[380px] rounded-full bg-[#A78BFA]/18 blur-[120px] smm-aurora-2" />
+          <div className="pointer-events-none absolute bottom-0 left-1/2 h-[220px] w-[520px] -translate-x-1/2 rounded-full bg-[#10B981]/10 blur-[110px]" />
+
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid items-center gap-8 sm:gap-12 lg:grid-cols-12">
-              <div className="lg:col-span-6 min-w-0">
-                <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-amber-400/50 bg-gradient-to-r from-amber-400/20 to-sky-500/20 px-3.5 py-1.5 text-xs font-extrabold text-amber-200 shadow-xs">
-                  <Crown className="h-3.5 w-3.5 shrink-0 text-amber-400" />
-                  <span className="break-words">
-                    Official {siteName} (indsmm.shop) • Main IG Provider Starting ₹1
+            <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+              {/* Left: Editorial SaaS Headline */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                className="lg:col-span-7 min-w-0"
+              >
+                <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#8B5CF6]/45 bg-gradient-to-r from-[#8B5CF6]/20 via-[#191629]/90 to-[#10B981]/15 px-3 py-1.5 text-[11px] font-semibold text-[#F8FAFC] shadow-[0_0_24px_-6px_rgba(139,92,246,0.55)] backdrop-blur-md sm:gap-2.5 sm:px-4 sm:text-xs">
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-[#10B981] shadow-[0_0_10px_#10B981] animate-pulse" />
+                  <span className="truncate">
+                    🇮🇳 India&apos;s Affordable SMM Panel
+                  </span>
+                  <span className="hidden text-[#A78BFA]/60 sm:inline">|</span>
+                  <span className="inline-flex shrink-0 items-center rounded-full border border-[#10B981]/40 bg-[#10B981]/20 px-2 py-0.5 font-mono text-[10px] font-bold text-[#34D399] sm:text-[11px]">
+                    Starting ₹0.12
                   </span>
                 </div>
 
-                <h1 className="mt-5 text-[clamp(1.85rem,6vw,2.5rem)] font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl leading-[1.1]">
-                  <span className="gradient-text-gold">SMM Panel India</span> — Main
-                  IG Provider Starting ₹1
+                <h1 className="fluid-hero-title mt-5 font-extrabold tracking-tight text-[#F8FAFC] sm:mt-6">
+                  Affordable{" "}
+                  <span className="bg-gradient-to-r from-[#C4B5FD] via-[#8B5CF6] to-[#34D399] bg-clip-text text-transparent drop-shadow-[0_0_28px_rgba(139,92,246,0.35)]">
+                    SMM Panel in India
+                  </span>{" "}
+                  for{" "}
+                  <span className="bg-gradient-to-r from-[#F8FAFC] via-[#DDD6FE] to-[#A78BFA] bg-clip-text text-transparent">
+                    Social Media Growth
+                  </span>
                 </h1>
 
-                <p className="mt-3 text-xs font-bold tracking-wide text-sky-300 sm:text-sm">
-                  Genuine Profile Quality • Retail &amp; Reseller Panel • Instant UPI &amp; API v2
+                <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-[#E8E6F7] sm:text-lg">
+                  Grow your social media presence with{" "}
+                  <span className="font-bold text-[#C4B5FD]">SMMin</span>, an
+                  affordable SMM panel in India offering{" "}
+                  <span className="font-semibold text-[#F8FAFC]">
+                    Instagram followers, likes, views
+                  </span>
+                  ,{" "}
+                  <span className="font-semibold text-[#F8FAFC]">
+                    YouTube subscribers
+                  </span>
+                  ,{" "}
+                  <span className="font-semibold text-[#F8FAFC]">
+                    Telegram members
+                  </span>{" "}
+                  and more.
                 </p>
 
-                <p className="mt-4 max-w-xl text-base leading-relaxed text-sky-100 sm:text-lg">
-                  {tagline}. Automate Instagram, YouTube, Telegram, Facebook &amp;
-                  11+ platforms directly with {siteName} (<strong>indsmm</strong>)
-                  at wholesale INR rates—zero passwords needed.
+                <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#B5B3CE] sm:text-[15px]">
+                  Discover budget-friendly social media marketing services with{" "}
+                  <span className="font-medium text-[#DDD6FE]">
+                    transparent pricing
+                  </span>
+                  , easy ordering,{" "}
+                  <span className="font-medium text-[#34D399]">
+                    instant UPI payments
+                  </span>{" "}
+                  and a simple user-friendly dashboard. Choose from a wide range
+                  of services for your social media growth.
                 </p>
 
-                <ul className="mt-4 max-w-xl space-y-2 text-sm text-sky-100">
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
-                    <span>
-                      <strong className="text-white">Main IG Services Provider:</strong>{" "}
-                      Genuine profile quality followers, Reels views &amp; likes with clear refill tags.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
-                    <span>
-                      <strong className="text-white">Starting ₹1 &amp; Instant UPI:</strong>{" "}
-                      Pay via GPay, PhonePe, Paytm, QR, or automate bulk orders via Reseller API v2.
-                    </span>
-                  </li>
-                </ul>
+                {/* Primary CTAs */}
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                  <Link
+                    href="/register"
+                    className="smm-btn-primary inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold"
+                  >
+                    Get Started
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                  <a
+                    href="#live-catalog"
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-white/[0.14] bg-[#191629]/75 px-7 py-3.5 text-sm font-semibold text-[#F8FAFC] backdrop-blur-md transition hover:border-[#A78BFA]/50 hover:bg-[#211D35]"
+                  >
+                    <Layers className="h-4 w-4 text-[#A78BFA]" />
+                    Explore Services
+                  </a>
+                </div>
 
+                {/* Bonus Highlight Pill */}
                 {totalNewUserBonus > 0 && (
                   <Link
                     href="/register"
-                    className="group mt-5 flex max-w-xl items-center justify-between gap-3 rounded-2xl border border-amber-400/60 bg-gradient-to-r from-amber-400/20 via-amber-500/15 to-emerald-500/15 px-4 py-3 text-xs text-amber-50 shadow-lg shadow-amber-500/10 transition hover:border-amber-300 hover:bg-amber-400/25 sm:text-sm"
+                    className="group mt-6 inline-flex max-w-xl items-center gap-3 rounded-2xl border border-[#10B981]/25 bg-[#10B981]/[0.08] px-4 py-2.5 text-xs text-[#D1FAE5] transition hover:border-[#10B981]/50 hover:bg-[#10B981]/[0.13] sm:text-sm"
                   >
-                    <div className="flex items-start gap-2.5">
-                      <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
-                      <span>
-                        <strong className="text-amber-300 capitalize">
-                          {newUserBonusLabel} — Test Quality Free:
-                        </strong>{" "}
-                        Claim{" "}
-                        {[
-                          igBonusInr > 0 ? `₹${igBonusInr} IG Follow` : "",
-                          ytBonusInr > 0 ? `₹${ytBonusInr} YT Subscribe` : "",
-                        ]
-                          .filter(Boolean)
-                          .join(" + ")}{" "}
-                        wallet bonus right after signup.
-                      </span>
-                    </div>
-                    <span className="shrink-0 rounded-xl bg-amber-400 px-3 py-1.5 text-[11px] font-extrabold text-slate-950 transition group-hover:bg-amber-300">
-                      Claim Free →
+                    <Sparkles className="h-4 w-4 shrink-0 text-[#10B981]" />
+                    <span>
+                      <strong className="font-semibold text-[#34D399]">
+                        {newUserBonusLabel}:
+                      </strong>{" "}
+                      {[
+                        igBonusInr > 0 ? `₹${igBonusInr} IG Follow` : "",
+                        ytBonusInr > 0 ? `₹${ytBonusInr} YT Subscribe` : "",
+                      ]
+                        .filter(Boolean)
+                        .join(" + ")}{" "}
+                      credited right inside your dashboard.
                     </span>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#34D399] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </Link>
                 )}
 
-                <div className="mt-7 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5">
-                  <Link
-                    href="/register"
-                    className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-2xl gradient-gold px-6 py-3.5 text-sm font-extrabold text-slate-950 shadow-lg shadow-amber-500/25 transition hover:scale-[1.01] hover:brightness-105"
-                  >
-                    {totalNewUserBonus > 0
-                      ? `Claim ${totalNewUserBonus === 10 ? "10rs" : `₹${totalNewUserBonus}`} Free & Start Now`
-                      : "Start Free & Place Order"}
-                    <ArrowRight className="h-4 w-4 shrink-0" />
-                  </Link>
-                  <Link
-                    href="/services"
-                    className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-2xl border border-sky-400/50 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur transition hover:bg-white/20"
-                  >
-                    Check ₹1+ Live Rate Card
-                  </Link>
+                {/* Minimal Trust Line */}
+                <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-medium text-[#A8A6C2]">
+                  <span className="inline-flex items-center gap-1.5">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-[#10B981]" />
+                    Affordable Prices
+                  </span>
+                  <span className="text-[#4A4668]" aria-hidden="true">•</span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-[#10B981]" />
+                    Easy Ordering
+                  </span>
+                  <span className="text-[#4A4668]" aria-hidden="true">•</span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-[#10B981]" />
+                    Instant UPI Payments
+                  </span>
+                  <span className="text-[#4A4668]" aria-hidden="true">•</span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-[#10B981]" />
+                    24/7 Order Access
+                  </span>
                 </div>
+              </motion.div>
 
-                {/* 4 Official IND SMM Trust Pillars */}
-                <div className="mt-8 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                  {[
-                    { icon: Rocket, label: "Starting ₹1 Tiers" },
-                    { icon: ShieldCheck, label: "Webhook-Verified UPI" },
-                    { icon: Headphones, label: "Genuine Profile Quality" },
-                    { icon: Tag, label: "Retail & Reseller API" },
-                  ].map((pill) => (
-                    <div
-                      key={pill.label}
-                      className="flex items-center gap-2 rounded-xl border border-sky-400/35 bg-sky-950/60 px-3 py-2 text-xs font-bold text-sky-100"
-                    >
-                      <pill.icon className="h-4 w-4 shrink-0 text-amber-400" />
-                      <span>{pill.label}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* LIVE CATALOG STATS (values come from the database, not sample data) */}
-              <div className="lg:col-span-6 min-w-0">
-                <div className="rounded-3xl border border-sky-400/30 bg-white p-4 text-slate-900 shadow-2xl shadow-sky-500/20 sm:p-6">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
-                    <div className="flex items-center gap-2.5">
-                      <BrandLogo alt="IND SMM Emblem" size="sm" showText={false} />
-                      <span className="text-sm font-extrabold text-slate-900">
-                        Live Wholesale Catalog
+              {/* Right: Interactive Live Catalog Command Card */}
+              <motion.div
+                initial={{ opacity: 0, y: 26, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{
+                  duration: 0.65,
+                  delay: 0.1,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="lg:col-span-5 min-w-0"
+              >
+                <div className="relative">
+                  <div className="pointer-events-none absolute -inset-1 rounded-[28px] bg-gradient-to-br from-[#8B5CF6]/40 via-transparent to-[#10B981]/25 blur-xl" />
+                  <div className="relative rounded-3xl smm-glass p-5 sm:p-6 shadow-[0_30px_80px_-24px_rgba(0,0,0,0.8)]">
+                    {/* Top Window Bar */}
+                    <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+                      <div className="flex items-center gap-2">
+                        <span className="h-2.5 w-2.5 rounded-full bg-[#8B5CF6]" />
+                        <span className="text-xs font-semibold tracking-wide text-[#F8FAFC]">
+                          Live Order Console
+                        </span>
+                      </div>
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#10B981]/15 px-2.5 py-0.5 text-[11px] font-medium text-[#34D399]">
+                        <Activity className="h-3 w-3" />
+                        Real-time INR
                       </span>
                     </div>
-                    <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">
-                      {catalogCount > 0
-                        ? `${catalogCount} active services`
-                        : "Catalog updating"}
-                    </span>
-                  </div>
 
-                  <div className="mt-4 grid grid-cols-1 min-[420px]:grid-cols-3 gap-2.5 sm:gap-3">
-                    <div className="rounded-2xl gradient-primary p-3 sm:p-3.5 text-white">
-                      <div className="text-[11px] font-medium text-white">
-                        Active Services
-                      </div>
-                      <div className="mt-1 text-lg font-extrabold sm:text-xl">
-                        {catalogCount > 0 ? catalogCount : "—"}
-                      </div>
-                    </div>
-                    <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3 sm:p-3.5">
-                      <div className="text-[11px] font-medium text-slate-500">
-                        Lowest Rate / 1K
-                      </div>
-                      <div className="mt-1 text-lg font-extrabold text-slate-900 sm:text-xl">
-                        {lowestDisplayRate !== null
-                          ? formatInr(lowestDisplayRate)
-                          : "—"}
-                      </div>
-                    </div>
-                    <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3 sm:p-3.5">
-                      <div className="text-[11px] font-medium text-slate-500">
-                        Platforms
-                      </div>
-                      <div className="mt-1 text-lg font-extrabold text-emerald-700 sm:text-xl">
-                        11+
-                      </div>
-                    </div>
-                  </div>
+                    {heroService ? (
+                      <>
+                        {/* Quick Service Switcher */}
+                        <div className="mt-4 flex gap-2 overflow-x-auto pb-1">
+                          {services.slice(0, 5).map((svc, idx) => (
+                            <button
+                              key={svc._id}
+                              type="button"
+                              onClick={() => setHeroActiveIndex(idx)}
+                              className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-medium transition ${
+                                idx === heroActiveIndex % services.length
+                                  ? "border-[#8B5CF6] bg-[#8B5CF6]/20 text-[#F8FAFC]"
+                                  : "border-white/[0.08] bg-[#100D1C]/60 text-[#A1A1BC] hover:border-[#A78BFA]/40 hover:text-[#F8FAFC]"
+                              }`}
+                            >
+                              <PlatformIcon
+                                platform={svc.platform}
+                                className="h-3.5 w-3.5"
+                              />
+                              #{svc.serviceId}
+                            </button>
+                          ))}
+                        </div>
 
-                  <div className="mt-4 rounded-2xl border border-slate-100 bg-slate-50/50 p-3.5">
-                    <div className="mb-2 flex items-center justify-between text-xs font-semibold text-slate-600">
-                      <span>How It Works</span>
-                      <span className="text-indigo-600">Real-time rates</span>
-                    </div>
+                        {/* Active Service Preview */}
+                        <AnimatePresence mode="wait">
+                          <motion.div
+                            key={heroService._id}
+                            initial={{ opacity: 0, y: 8 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -8 }}
+                            transition={{ duration: 0.22 }}
+                            className="mt-4 rounded-2xl border border-white/[0.08] bg-[#100D1C]/80 p-4"
+                          >
+                            <div className="flex items-start justify-between gap-3">
+                              <PlatformBadge
+                                platform={heroService.platform}
+                                variant="dark"
+                              />
+                              <span className="font-mono text-xs text-[#A78BFA]">
+                                ID #{heroService.serviceId}
+                              </span>
+                            </div>
 
-                    <ol className="space-y-2 text-xs text-slate-700">
-                      <li className="flex gap-2">
-                        <span className="font-bold text-indigo-600">1.</span>
-                        Create a free account and add funds via UPI/GPay/PhonePe/Paytm/QR.
-                      </li>
-                      <li className="flex gap-2">
-                        <span className="font-bold text-indigo-600">2.</span>
-                        Pick a service from the live catalog; the INR rate per 1,000 is shown before ordering.
-                      </li>
-                      <li className="flex gap-2">
-                        <span className="font-bold text-indigo-600">3.</span>
-                        Paste a public profile/post link and track status from Order History.
-                      </li>
-                    </ol>
+                            <h3 className="mt-3 text-sm font-semibold leading-snug text-[#F8FAFC] line-clamp-2">
+                              {heroService.name}
+                            </h3>
+
+                            <div className="mt-4 grid grid-cols-2 gap-3">
+                              <div className="rounded-xl border border-white/[0.06] bg-[#191629] p-3">
+                                <p className="text-[10px] uppercase tracking-wider text-[#8E8BA8]">
+                                  Rate {getServiceDisplayRate(heroService).unitLabel}
+                                </p>
+                                <p className="mt-1 font-mono text-lg font-bold text-[#F8FAFC]">
+                                  {formatInr(getServiceDisplayRate(heroService).price)}
+                                </p>
+                              </div>
+                              <div className="rounded-xl border border-white/[0.06] bg-[#191629] p-3">
+                                <p className="text-[10px] uppercase tracking-wider text-[#8E8BA8]">
+                                  Min / Max
+                                </p>
+                                <p className="mt-1 font-mono text-sm font-semibold text-[#DDD6FE]">
+                                  {heroService.minQuantity.toLocaleString("en-IN")} –{" "}
+                                  {heroService.maxQuantity.toLocaleString("en-IN")}
+                                </p>
+                              </div>
+                            </div>
+
+                            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#A1A1BC]">
+                              <span className="inline-flex items-center gap-1">
+                                <Clock className="h-3.5 w-3.5 text-[#A78BFA]" />
+                                {heroService.estimatedDelivery || "Fast Start"}
+                              </span>
+                              {isServiceRefillEnabled(heroService) && (
+                                <span className="inline-flex items-center gap-1 rounded-full bg-[#10B981]/15 px-2 py-0.5 font-medium text-[#34D399]">
+                                  <RefreshCw className="h-3 w-3" />
+                                  Refill Protected
+                                </span>
+                              )}
+                            </div>
+
+                            <Link
+                              href={`/dashboard/new-order?service=${heroService.serviceId}`}
+                              className="smm-btn-primary mt-4 flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-semibold"
+                            >
+                              Order Service #{heroService.serviceId}
+                              <ArrowRight className="h-3.5 w-3.5" />
+                            </Link>
+                          </motion.div>
+                        </AnimatePresence>
+                      </>
+                    ) : (
+                      <div className="mt-5 rounded-2xl border border-white/[0.08] bg-[#100D1C]/80 p-6 text-center">
+                        <p className="text-sm font-medium text-[#F8FAFC]">
+                          Full live INR catalog ready inside dashboard
+                        </p>
+                        <Link
+                          href="/services"
+                          className="smm-btn-primary mt-4 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold"
+                        >
+                          Browse Services
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </Link>
+                      </div>
+                    )}
+
+                    {/* Mini Footer Telemetry */}
+                    <div className="mt-4 flex items-center justify-between text-[11px] text-[#8E8BA8]">
+                      <span className="inline-flex items-center gap-1.5">
+                        <Lock className="h-3 w-3 text-[#10B981]" />
+                        Encrypted Razorpay UPI
+                      </span>
+                      <Link
+                        href="/services"
+                        className="font-medium text-[#A78BFA] hover:text-[#F8FAFC]"
+                      >
+                        View all {catalogCount > 0 ? catalogCount : ""} services →
+                      </Link>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             </div>
-          </div>
-        </section>
 
-        {/* PLATFORM STATISTICS */}
-        <section className="border-y border-slate-200 bg-white py-10">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
+            {/* ============================================================
+                SECTION 2: FLOATING BENTO STATISTICS BAR
+                ============================================================ */}
+            <motion.div
+              {...fadeUp}
+              className="mt-16 grid grid-cols-2 gap-3 sm:gap-4 lg:mt-20 lg:grid-cols-4"
+            >
               {[
                 {
-                  label: "Supported Platforms",
-                  value: "11+",
-                  sub: "Instagram to Spotify",
-                },
-                {
-                  label: "Catalog Services",
-                  value: catalogCount > 0 ? String(catalogCount) : "Updating",
-                  sub: catalogCount > 0 ? "Active in database" : "Custom catalog updating",
+                  label: "Live Active Services",
+                  value:
+                    catalogCount > 0
+                      ? catalogCount.toLocaleString("en-IN")
+                      : services.length > 0
+                      ? `${services.length}+`
+                      : "Live",
+                  sub: "Synced from real catalog",
+                  icon: Layers,
+                  accent: "text-[#A78BFA]",
                 },
                 {
                   label: "Starting Rate",
                   value:
                     lowestDisplayRate !== null
                       ? formatInr(lowestDisplayRate)
-                      : "INR Wallet",
-                  sub:
-                    lowestDisplayRate !== null
-                      ? "Per 1,000 units"
-                      : "Pay-as-you-go wholesale rates",
+                      : "₹1+",
+                  sub: "Direct INR billing",
+                  icon: Gauge,
+                  accent: "text-[#10B981]",
                 },
                 {
-                  label: "API Rate Limiting",
-                  value: "Per-Key",
-                  sub: "Reseller API v2 quota management",
-                },
-              ].map((stat) => (
-                <div key={stat.label} className="text-center md:text-left">
-                  <div className="text-2xl font-extrabold gradient-text sm:text-3xl">
-                    {stat.value}
-                  </div>
-                  <div className="mt-1 text-sm font-bold text-slate-900">
-                    {stat.label}
-                  </div>
-                  <div className="text-xs text-slate-500">{stat.sub}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* SUPPORTED PLATFORMS */}
-        <section className="py-16 sm:py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-2xl mx-auto">
-              <span className="text-xs font-bold uppercase tracking-widest text-indigo-600">
-                Multi-Network Coverage
-              </span>
-              <h2 className="mt-2 text-[clamp(1.5rem,4.5vw,1.875rem)] font-extrabold text-slate-900 sm:text-4xl">
-                Instagram, YouTube, Telegram &amp; More SMM Services in India
-              </h2>
-              <p className="mt-3 text-slate-600">
-                Click any network to filter live wholesale rates, min/max limits,
-                and refill guarantees.
-              </p>
-            </div>
-
-            <div className="mt-10 grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-              {SUPPORTED_PLATFORMS.map((platform) => (
-                <Link
-                  key={platform}
-                  href={`/services/${getSlugForPlatform(platform)}`}
-                  className="group flex flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-md"
-                >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-100 bg-slate-50/80 shadow-xs transition group-hover:scale-110 group-hover:bg-white group-hover:shadow-md">
-                    <PlatformIcon platform={platform} className="w-7 h-7" />
-                  </div>
-                  <span className="mt-3 text-sm font-bold text-slate-800">
-                    {platform}
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* WHY CHOOSE US */}
-        <section className="bg-white py-16 sm:py-20 border-y border-slate-200">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-2xl">
-              <span className="text-xs font-bold uppercase tracking-widest text-indigo-600">
-                Why Creators & Agencies Switch
-              </span>
-              <h2 className="mt-2 text-[clamp(1.5rem,4.5vw,1.875rem)] font-extrabold text-slate-900 sm:text-4xl">
-                Why Indian Creators Choose This SMM Panel India
-              </h2>
-            </div>
-
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {[
-                {
+                  label: "Payment Rails",
+                  value: "Instant UPI",
+                  sub: "GPay · PhonePe · Paytm",
                   icon: Wallet,
-                  title: "Direct Wholesale INR Pricing",
-                  desc: "Transparent Indian Rupee rates with no hidden USD FX markups. Pay strictly per unit from your wallet.",
+                  accent: "text-[#A78BFA]",
                 },
                 {
-                  icon: ShieldCheck,
-                  title: "Webhook-Verified Razorpay UPI",
-                  desc: "Every UPI, GPay, PhonePe, Paytm, and QR deposit is verified server-side via HMAC webhooks with duplicate protection.",
+                  label: "Developer Engine",
+                  value: "REST API v2",
+                  sub: "Automated order & refill",
+                  icon: Terminal,
+                  accent: "text-[#10B981]",
                 },
-                {
-                  icon: RefreshCw,
-                  title: "Automated Refill & Refund Engine",
-                  desc: "Eligible orders support one-click refills, and cancelled or partial orders refund unspent wallet balance automatically.",
-                },
-                {
-                  icon: Code2,
-                  title: "Drop-In Reseller API v2",
-                  desc: "Connect child panels or agency automations with rate-limited API keys, full service sync, and multi-order tracking.",
-                },
-                {
-                  icon: Clock,
-                  title: "Automated Provider Sync",
-                  desc: "Orders forward seamlessly to configured upstream SMM providers with real-time start counts and remaining quantities.",
-                },
-                {
-                  icon: Headphones,
-                  title: "Dedicated Ticket & Email Alerts",
-                  desc: "Track every order and support conversation from one clean inbox with low-balance alerts and status emails.",
-                },
-              ].map((feat) => (
-                <div
-                  key={feat.title}
-                  className="rounded-2xl border border-slate-200 bg-slate-50/50 p-6 transition hover:bg-white hover:shadow-md"
-                >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl gradient-primary text-white shadow-sm">
-                    <feat.icon className="h-5 w-5" />
+              ].map((stat) => {
+                const Icon = stat.icon;
+                return (
+                  <div
+                    key={stat.label}
+                    className="rounded-2xl smm-surface smm-card-hover p-5"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-medium text-[#9C9AB8]">
+                        {stat.label}
+                      </span>
+                      <Icon className={`h-4 w-4 ${stat.accent}`} />
+                    </div>
+                    <p className="mt-3 font-mono text-2xl font-bold tracking-tight text-[#F8FAFC] sm:text-3xl">
+                      {stat.value}
+                    </p>
+                    <p className="mt-1 text-xs text-[#7F7C99]">{stat.sub}</p>
                   </div>
-                  <h3 className="mt-4 text-lg font-bold text-slate-900">
-                    {feat.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                    {feat.desc}
-                  </p>
-                </div>
-              ))}
-            </div>
+                );
+              })}
+            </motion.div>
           </div>
         </section>
 
-        {/* POPULAR SERVICES */}
-        <section className="py-16 sm:py-20">
+        {/* ============================================================
+            SECTION 3: PLATFORM SELECTION HUB
+            ============================================================ */}
+        <section
+          id="platforms"
+          className="relative border-t border-white/[0.06] py-20 sm:py-24"
+        >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-wrap items-end justify-between gap-4">
+            <motion.div
+              {...fadeUp}
+              className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end"
+            >
               <div>
-                <span className="text-xs font-bold uppercase tracking-widest text-indigo-600">
-                  Best-Selling Services
-                </span>
-                <h2 className="mt-2 text-[clamp(1.5rem,4.5vw,1.875rem)] font-extrabold text-slate-900">
-                  Popular Growth Packages
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#A78BFA]">
+                  Multi-Platform Coverage
+                </p>
+                <h2 className="fluid-section-title mt-2 font-bold text-[#F8FAFC]">
+                  Choose your growth channel.
                 </h2>
+                <p className="mt-2 max-w-xl text-sm text-[#9C9AB8] sm:text-base">
+                  Dedicated INR service hubs engineered for creators, agencies,
+                  and high-volume resellers across every major network.
+                </p>
               </div>
               <Link
                 href="/services"
-                className="inline-flex items-center gap-1.5 text-sm font-bold text-indigo-600 hover:text-indigo-700"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#A78BFA]/25 bg-[#191629] px-4 py-2 text-xs font-semibold text-[#DDD6FE] transition hover:border-[#8B5CF6] hover:text-[#F8FAFC]"
               >
-                Explore full catalog
-                <ArrowRight className="w-4 h-4" />
+                Full Rate Card
+                <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
-            </div>
+            </motion.div>
 
-            {services.length === 0 ? (
-              <div className="mt-8 rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
-                <p className="text-base font-bold text-slate-900">
-                  Service Catalog Is Being Updated
-                </p>
-                <p className="mt-1.5 text-sm text-slate-500">
-                  Verified wholesale INR packages are added directly by our team. Check back soon or contact support for bulk agency requirements.
-                </p>
-                <div className="mt-5 flex flex-wrap justify-center gap-3">
+            <div className="mt-8 grid grid-cols-3 gap-2.5 sm:mt-10 sm:gap-3.5 md:grid-cols-4">
+              {orderedPlatforms.map((platform, idx) => (
+                <motion.div
+                  key={platform}
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.35, delay: Math.min(idx * 0.03, 0.24) }}
+                >
                   <Link
-                    href="/contact"
-                    className="inline-flex items-center gap-1.5 rounded-xl gradient-primary px-5 py-2.5 text-xs font-bold text-white shadow-sm"
+                    href={getPlatformHref(platform)}
+                    className="group flex h-full flex-col items-center justify-center rounded-2xl smm-surface smm-card-hover p-3 text-center sm:items-stretch sm:justify-between sm:p-5 sm:text-left"
                   >
-                    Request Custom Services
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                  <Link
-                    href="/services"
-                    className="inline-flex items-center rounded-xl border border-slate-200 bg-slate-50 px-5 py-2.5 text-xs font-bold text-slate-700 hover:bg-white"
-                  >
-                    View Catalog Page
-                  </Link>
-                </div>
-              </div>
-            ) : (
-              <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-                {services.map((svc) => {
-                  const rate = getServiceDisplayRate(svc);
-                  const hasRefill = isServiceRefillEnabled(svc);
-                  return (
-                    <div
-                      key={svc._id}
-                      className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-indigo-200 hover:shadow-md"
-                    >
-                      <div>
-                        <div className="flex items-center justify-between gap-2">
-                          <PlatformBadge platform={svc.platform} />
-                          <span className="text-xs font-semibold text-slate-500">
-                            {hasRefill ? "Refill Ready" : "Verified Service"}
-                          </span>
-                        </div>
-                        <h3 className="mt-3 text-base font-bold text-slate-900 leading-snug">
-                          {svc.name}
-                        </h3>
-                        <p className="mt-2 text-xs leading-relaxed text-slate-500 line-clamp-2">
-                          {svc.description || "Direct wholesale INR service."}
-                        </p>
+                    <div className="flex items-start justify-center sm:justify-between sm:gap-3">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-[#100D1C] transition group-hover:border-[#8B5CF6]/50 sm:h-11 sm:w-11">
+                        <PlatformIcon platform={platform} className="h-5 w-5 sm:h-6 sm:w-6" />
                       </div>
-
-                      <div className="mt-5 border-t border-slate-100 pt-4">
-                        <div className="flex flex-wrap items-baseline justify-between gap-2">
-                          <div>
-                            <span className="text-2xl font-extrabold text-slate-900">
-                              {formatInr(rate.price)}
-                            </span>
-                            <span className="text-xs text-slate-500">
-                              {" "}
-                              {rate.unitLabel}
-                            </span>
-                          </div>
-                          <span className="text-xs font-semibold text-emerald-700">
-                            {hasRefill ? "Refill Included" : svc.estimatedDelivery}
-                          </span>
-                        </div>
-                        <Link
-                          href={`/dashboard/new-order?serviceId=${svc._id}`}
-                          className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-indigo-600"
-                        >
-                          Order Now
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </Link>
-                      </div>
+                      <ArrowUpRight className="hidden h-4 w-4 text-[#7F7C99] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#A78BFA] sm:block" />
                     </div>
-                  );
-                })}
-              </div>
-            )}
+                    <div className="mt-2.5 sm:mt-5">
+                      <h3 className="text-[11px] font-semibold leading-tight text-[#F8FAFC] sm:text-base">
+                        {platform}
+                      </h3>
+                      <p className="mt-1 hidden text-xs leading-relaxed text-[#9C9AB8] sm:block">
+                        {PLATFORM_DESCRIPTIONS[platform] ||
+                          "Verified growth & engagement packages"}
+                      </p>
+                    </div>
+                  </Link>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </section>
 
-        {/* HOW IT WORKS */}
-        <section id="how-it-works" className="bg-white py-16 sm:py-20 border-y border-slate-200">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-2xl mx-auto">
-              <span className="text-xs font-bold uppercase tracking-widest text-indigo-600">
-                Simple 4-Step Flow
-              </span>
-              <h2 className="mt-2 text-[clamp(1.5rem,4.5vw,1.875rem)] font-extrabold text-slate-900">
-                Start Scaling in Under 2 Minutes
-              </h2>
+        {/* ============================================================
+            SECTION 4: INTERACTIVE LIVE CATALOG PREVIEW
+            ============================================================ */}
+        <section
+          id="live-catalog"
+          className="relative border-t border-white/[0.06] bg-[#141024]/60 py-20 sm:py-24"
+        >
+          <div className="pointer-events-none absolute right-0 top-1/3 h-[340px] w-[340px] rounded-full bg-[#8B5CF6]/12 blur-[120px]" />
+
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <motion.div
+              {...fadeUp}
+              className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between"
+            >
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#10B981]">
+                  Live Catalog Preview
+                </p>
+                <h2 className="fluid-section-title mt-2 font-bold text-[#F8FAFC]">
+                  Transparent INR rates, zero surprises.
+                </h2>
+                <p className="mt-2 max-w-xl text-sm text-[#9C9AB8] sm:text-base">
+                  Filter live database services by platform or search by name
+                  and service ID before ordering.
+                </p>
+              </div>
+
+              {/* Search Input */}
+              <div className="relative w-full lg:w-80">
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8E8BA8]" />
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search service or #ID..."
+                  aria-label="Search live services"
+                  className="w-full rounded-full border border-white/[0.1] bg-[#191629] py-2.5 pl-10 pr-4 text-sm text-[#F8FAFC] placeholder-[#7F7C99] transition focus:border-[#8B5CF6] focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]/25"
+                />
+              </div>
+            </motion.div>
+
+            {/* Filter Pills — Single Clean Line */}
+            <div className="mt-6 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:mt-7 sm:gap-2">
+              {availablePlatforms.map((plat) => (
+                <button
+                  key={plat}
+                  type="button"
+                  onClick={() => setSelectedPlatform(plat)}
+                  className={`inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-medium transition sm:gap-1.5 sm:px-3.5 sm:py-1.5 sm:text-xs ${
+                    selectedPlatform === plat
+                      ? "border-[#8B5CF6] bg-[#8B5CF6]/20 text-[#F8FAFC] shadow-[0_0_16px_-6px_rgba(139,92,246,0.7)]"
+                      : "border-white/[0.08] bg-[#191629] text-[#A1A1BC] hover:border-[#A78BFA]/40 hover:text-[#F8FAFC]"
+                  }`}
+                >
+                  {plat !== "All" && (
+                    <PlatformIcon platform={plat} className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+                  )}
+                  {plat}
+                </button>
+              ))}
             </div>
 
-            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {/* Interactive Service Cards Grid */}
+            {filteredServices.length > 0 ? (
+              <div className="mt-6 grid grid-cols-3 gap-2 sm:mt-8 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+                {filteredServices.map((svc) => {
+                  const rate = getServiceDisplayRate(svc);
+                  const refillOn = isServiceRefillEnabled(svc);
+                  return (
+                    <motion.div
+                      layout
+                      key={svc._id}
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.25 }}
+                      className="group flex flex-col justify-between rounded-xl smm-surface smm-card-hover p-2.5 sm:rounded-2xl sm:p-5"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-1 sm:gap-2">
+                          <span className="inline-flex sm:hidden">
+                            <PlatformIcon platform={svc.platform} className="h-4 w-4" />
+                          </span>
+                          <span className="hidden sm:inline-flex">
+                            <PlatformBadge platform={svc.platform} variant="dark" />
+                          </span>
+                          <span className="rounded bg-[#100D1C] px-1 py-0.5 font-mono text-[9px] font-semibold text-[#A78BFA] sm:rounded-md sm:border sm:border-white/[0.08] sm:px-2 sm:text-[11px]">
+                            #{svc.serviceId}
+                          </span>
+                        </div>
+
+                        <h3 className="mt-2 text-[11px] font-semibold leading-tight text-[#F8FAFC] line-clamp-2 group-hover:text-[#DDD6FE] sm:mt-4 sm:text-[15px] sm:leading-snug">
+                          {svc.name}
+                        </h3>
+
+                        {svc.description && (
+                          <p className="mt-2 hidden text-xs leading-relaxed text-[#9C9AB8] line-clamp-2 sm:block">
+                            {svc.description}
+                          </p>
+                        )}
+                      </div>
+
+                      <div className="mt-2.5 border-t border-white/[0.06] pt-2 sm:mt-5 sm:pt-4">
+                        <div className="flex items-end justify-between gap-1 sm:gap-3">
+                          <div className="min-w-0">
+                            <p className="hidden text-[10px] font-medium uppercase tracking-wider text-[#8E8BA8] sm:block">
+                              Rate {rate.unitLabel}
+                            </p>
+                            <p className="font-mono text-xs font-bold text-[#F8FAFC] sm:mt-0.5 sm:text-xl">
+                              {formatInr(rate.price)}
+                            </p>
+                          </div>
+
+                          <div className="hidden flex-col items-end gap-1 sm:flex">
+                            {refillOn && (
+                              <span className="inline-flex items-center gap-1 rounded-full bg-[#10B981]/15 px-2 py-0.5 text-[10px] font-semibold text-[#34D399]">
+                                <RefreshCw className="h-2.5 w-2.5" />
+                                Refill
+                              </span>
+                            )}
+                            <span className="text-[11px] text-[#8E8BA8]">
+                              {svc.minQuantity.toLocaleString("en-IN")} –{" "}
+                              {svc.maxQuantity.toLocaleString("en-IN")}
+                            </span>
+                          </div>
+                        </div>
+
+                        <Link
+                          href={`/dashboard/new-order?service=${svc.serviceId}`}
+                          className="mt-2 flex w-full items-center justify-center gap-1 rounded-lg border border-[#A78BFA]/25 bg-[#8B5CF6]/15 py-1.5 text-[10px] font-semibold text-[#DDD6FE] transition hover:border-[#8B5CF6] hover:bg-[#8B5CF6] hover:text-[#F8FAFC] sm:mt-4 sm:gap-1.5 sm:rounded-xl sm:py-2.5 sm:text-xs"
+                        >
+                          Order
+                          <span className="hidden sm:inline"> Now</span>
+                          <ArrowRight className="hidden h-3.5 w-3.5 sm:inline" />
+                        </Link>
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="mt-8 rounded-2xl border border-white/[0.08] bg-[#191629]/70 p-10 text-center">
+                <p className="text-sm text-[#A8A6C2]">
+                  No services matched your filter. Explore the complete live
+                  rate card to view all available tiers.
+                </p>
+                <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+                  {(searchQuery || selectedPlatform !== "All") && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSearchQuery("");
+                        setSelectedPlatform("All");
+                      }}
+                      className="rounded-full border border-white/[0.12] px-4 py-2 text-xs font-semibold text-[#F8FAFC] hover:bg-white/[0.06]"
+                    >
+                      Reset Filters
+                    </button>
+                  )}
+                  <Link
+                    href="/services"
+                    className="smm-btn-primary inline-flex items-center gap-1.5 rounded-full px-5 py-2 text-xs font-semibold"
+                  >
+                    Open Full Catalog
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              </div>
+            )}
+
+            <div className="mt-10 text-center">
+              <Link
+                href="/services"
+                className="inline-flex items-center gap-2 rounded-full border border-[#A78BFA]/30 bg-[#191629] px-6 py-3 text-sm font-semibold text-[#F8FAFC] transition hover:border-[#8B5CF6] hover:bg-[#211D35]"
+              >
+                Explore All{" "}
+                {catalogCount > 0 ? catalogCount.toLocaleString("en-IN") : ""}{" "}
+                Live Services
+                <ArrowRight className="h-4 w-4 text-[#A78BFA]" />
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================================
+            SECTION 5: BENTO FEATURE GRID (FINTECH SaaS INFRASTRUCTURE)
+            ============================================================ */}
+        <section className="relative border-t border-white/[0.06] py-20 sm:py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <motion.div {...fadeUp} className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#A78BFA]">
+                Infrastructure
+              </p>
+              <h2 className="fluid-section-title mt-2 font-bold text-[#F8FAFC]">
+                Engineered like modern fintech.
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[#9C9AB8] sm:text-base">
+                No cluttered legacy panels or guesswork. Every deposit, order,
+                and refill runs through verified server-side automation.
+              </p>
+            </motion.div>
+
+            <div className="mt-8 grid grid-cols-2 gap-2.5 sm:mt-12 sm:gap-4 lg:grid-cols-3">
+              {[
+                {
+                  icon: Wallet,
+                  title: "Instant Razorpay UPI Wallet",
+                  desc: "Top up via GPay, PhonePe, Paytm, or QR. Wallet balance credits automatically after webhook verification.",
+                  badge: "Live INR",
+                  badgeColor: "text-[#34D399] bg-[#10B981]/15",
+                },
+                {
+                  icon: ShieldCheck,
+                  title: "Zero-Password Architecture",
+                  desc: "Place orders strictly with public URLs — your social account credentials are never requested or stored.",
+                  badge: "Safe",
+                  badgeColor: "text-[#C4B5FD] bg-[#8B5CF6]/15",
+                },
+                {
+                  icon: RefreshCw,
+                  title: "One-Click Refill Warranty",
+                  desc: "Eligible services display clear refill badges and trigger automated refill checks directly from Order History.",
+                  badge: "Protected",
+                  badgeColor: "text-[#34D399] bg-[#10B981]/15",
+                },
+                {
+                  icon: Zap,
+                  title: "Wholesale Direct Pricing",
+                  desc: "Transparent per-1,000 INR rates with zero USD forex markups — built for both retail buyers and agencies.",
+                  badge: "Transparent",
+                  badgeColor: "text-[#C4B5FD] bg-[#8B5CF6]/15",
+                },
+                {
+                  icon: Globe2,
+                  title: "Live Order Telemetry",
+                  desc: "Track start count, delivered quantity, remaining balance, and automatic refunds on partial cancellations.",
+                  badge: "Real-Time",
+                  badgeColor: "text-[#34D399] bg-[#10B981]/15",
+                },
+                {
+                  icon: Headphones,
+                  title: "Human WhatsApp & Ticket Support",
+                  desc: "Reach real support for order guidance, reseller onboarding, or custom high-volume campaigns.",
+                  badge: "Responsive",
+                  badgeColor: "text-[#C4B5FD] bg-[#8B5CF6]/15",
+                },
+              ].map((feat, idx) => {
+                const Icon = feat.icon;
+                return (
+                  <motion.div
+                    key={feat.title}
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{ duration: 0.4, delay: idx * 0.05 }}
+                    className="rounded-2xl smm-surface smm-card-hover p-3.5 sm:p-6"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#A78BFA]/25 bg-[#8B5CF6]/12 text-[#A78BFA] sm:h-11 sm:w-11">
+                        <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
+                      </div>
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wide sm:px-2.5 sm:text-[10px] ${feat.badgeColor}`}
+                      >
+                        {feat.badge}
+                      </span>
+                    </div>
+                    <h3 className="mt-3 text-xs font-semibold leading-snug text-[#F8FAFC] sm:mt-5 sm:text-base">
+                      {feat.title}
+                    </h3>
+                    <p className="mt-1.5 text-[11px] leading-relaxed text-[#9C9AB8] line-clamp-3 sm:mt-2 sm:line-clamp-none sm:text-sm">
+                      {feat.desc}
+                    </p>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================================
+            SECTION 6: 4-STEP HORIZONTAL LAUNCH WORKFLOW
+            ============================================================ */}
+        <section className="relative border-t border-white/[0.06] bg-[#141024]/50 py-20 sm:py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <motion.div {...fadeUp} className="text-center">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#A78BFA]">
+                How It Works
+              </p>
+              <h2 className="fluid-section-title mt-2 font-bold text-[#F8FAFC]">
+                From signup to live delivery in minutes.
+              </h2>
+            </motion.div>
+
+            <div className="mt-8 grid grid-cols-2 gap-2.5 sm:mt-12 sm:gap-4 lg:grid-cols-4">
               {[
                 {
                   step: "01",
                   title: "Create Free Account",
-                  desc: "Register with email or one-click Google sign-in. Zero monthly fees.",
+                  desc: "Sign up with email OTP or Google login — no subscription fees.",
                 },
                 {
                   step: "02",
-                  title: "Add Funds via UPI",
-                  desc: "Top up with UPI, GPay, PhonePe, Paytm, or QR through Razorpay checkout.",
+                  title: "Fund INR Wallet",
+                  desc: "Add balance instantly via UPI, GPay, PhonePe, Paytm, or QR code.",
                 },
                 {
                   step: "03",
                   title: "Select Service & Link",
-                  desc: "Choose your platform, paste your public URL, apply a coupon, and confirm.",
+                  desc: "Choose any live service ID, paste your public URL, and submit.",
                 },
                 {
                   step: "04",
                   title: "Track & Refill Live",
-                  desc: "Monitor progress, start count, and delivery in real time from your dashboard.",
+                  desc: "Monitor progress, start count, and trigger refills from dashboard.",
                 },
-              ].map((item) => (
-                <div
+              ].map((item, idx) => (
+                <motion.div
                   key={item.step}
-                  className="relative rounded-2xl border border-slate-200 bg-slate-50/70 p-6"
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.4, delay: idx * 0.06 }}
+                  className="relative rounded-2xl smm-surface p-3.5 sm:p-6"
                 >
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl gradient-primary text-sm font-extrabold text-white">
+                  <span className="font-mono text-lg font-bold text-[#8B5CF6]/80 sm:text-2xl">
                     {item.step}
-                  </div>
-                  <h3 className="mt-4 text-base font-bold text-slate-900">
+                  </span>
+                  <h3 className="mt-2.5 text-xs font-semibold leading-snug text-[#F8FAFC] sm:mt-4 sm:text-base">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm text-slate-600">{item.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* PRICING & PAYMENT METHODS */}
-        <section id="pricing" className="py-16 sm:py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-2xl mx-auto">
-              <span className="text-xs font-bold uppercase tracking-widest text-indigo-600">
-                Pay-As-You-Go Wallet Pricing
-              </span>
-              <h2 className="mt-2 text-[clamp(1.5rem,4.5vw,1.875rem)] font-extrabold text-slate-900">
-                Affordable SMM Services in India — Pay-as-You-Go INR Pricing
-              </h2>
-              <p className="mt-3 text-slate-600">
-                Every account gets wholesale pricing with zero subscription lock-in.
-              </p>
-            </div>
-
-            <div className="mt-10 grid gap-6 lg:grid-cols-3">
-              {[
-                {
-                  tier: "Creator Starter",
-                  price: "₹0 / mo",
-                  highlight: false,
-                  desc: "Ideal for influencers & independent creators boosting posts and reels.",
-                  perks: [
-                    "Pay strictly per order from ₹10 minimum top-up",
-                    ...(totalNewUserBonus > 0
-                      ? [
-                          `${
-                            totalNewUserBonus === 10
-                              ? "10rs free for new user"
-                              : `₹${totalNewUserBonus} free for new user`
-                          } via verified IG & YT rewards`,
-                        ]
-                      : []),
-                    "Access all 11 social media platforms",
-                    "Coupon discounts & refill protection",
-                    "Email & dashboard order alerts",
-                  ],
-                  cta: "Start Free",
-                  href: "/register",
-                },
-                {
-                  tier: "Digital Agency Pro",
-                  price: "Wholesale INR",
-                  highlight: true,
-                  desc: "Designed for marketing teams managing multiple brand accounts.",
-                  perks: [
-                    "Multi-order tracking & CSV-friendly order IDs",
-                    "Dedicated priority support tickets",
-                    "Instant UPI, GPay, PhonePe & Paytm billing",
-                    "5% Referral commission on invited clients",
-                  ],
-                  cta: "Launch Agency Account",
-                  href: "/register",
-                },
-                {
-                  tier: "Reseller & Child Panel",
-                  price: "API v2 Included",
-                  highlight: false,
-                  desc: "Automate order routing from your own storefront or scripts.",
-                  perks: [
-                    "Full /api/v2 JSON & form-encoded endpoints",
-                    "Instant API key generation & usage logs",
-                    "Single & batch multi-order status queries",
-                    "Automated provider sync & refund ledger",
-                  ],
-                  cta: "Get API Key",
-                  href: "/dashboard/api",
-                },
-              ].map((plan) => (
-                <div
-                  key={plan.tier}
-                  className={`flex flex-col justify-between rounded-3xl p-5 sm:p-7 ${
-                    plan.highlight
-                      ? "gradient-primary text-white shadow-xl shadow-indigo-500/25"
-                      : "border border-slate-200 bg-white text-slate-900 shadow-sm"
-                  }`}
-                >
-                  <div>
-                    <div
-                      className={`text-xs font-bold uppercase tracking-wider ${
-                        plan.highlight ? "text-white" : "text-indigo-600"
-                      }`}
-                    >
-                      {plan.tier}
-                    </div>
-                    <div className="mt-2 text-3xl font-extrabold">{plan.price}</div>
-                    <p
-                      className={`mt-2 text-sm ${
-                        plan.highlight ? "text-white" : "text-slate-600"
-                      }`}
-                    >
-                      {plan.desc}
-                    </p>
-
-                    <ul className="mt-6 space-y-3 text-sm">
-                      {plan.perks.map((p) => (
-                        <li key={p} className="flex items-start gap-2.5">
-                          <CheckCircle2
-                            className={`h-4 w-4 shrink-0 mt-0.5 ${
-                              plan.highlight ? "text-emerald-300" : "text-emerald-600"
-                            }`}
-                          />
-                          <span>{p}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <Link
-                    href={plan.href}
-                    className={`mt-8 block rounded-2xl px-5 py-3 text-center text-sm font-bold transition ${
-                      plan.highlight
-                        ? "bg-white text-indigo-700 hover:bg-indigo-50"
-                        : "bg-slate-900 text-white hover:bg-indigo-600"
-                    }`}
-                  >
-                    {plan.cta}
-                  </Link>
-                </div>
-              ))}
-            </div>
-
-            {/* PAYMENT METHODS BAR */}
-            <div className="mt-12 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8">
-              <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-                <div>
-                  <h3 className="text-lg font-extrabold text-slate-900">
-                    Seamless Indian Payment Methods
-                  </h3>
-                  <p className="mt-1 text-sm text-slate-600">
-                    Secured by Razorpay with server-side signature and webhook
-                    verification.
+                  <p className="mt-1.5 text-[11px] leading-relaxed text-[#9C9AB8] sm:mt-2 sm:text-sm">
+                    {item.desc}
                   </p>
-                </div>
-                <div className="flex flex-wrap gap-3">
-                  {[
-                    { name: "UPI", icon: Smartphone },
-                    { name: "Google Pay", icon: Zap },
-                    { name: "PhonePe", icon: Smartphone },
-                    { name: "Paytm", icon: Wallet },
-                    { name: "QR Code Pay", icon: QrCode },
-                  ].map((pm) => (
-                    <div
-                      key={pm.name}
-                      className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-bold text-slate-800"
-                    >
-                      <pm.icon className="h-4 w-4 text-indigo-600" />
-                      {pm.name}
-                    </div>
-                  ))}
-                </div>
-              </div>
+                </motion.div>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* RESELLER API HIGHLIGHT */}
-        <section id="api" className="bg-slate-900 py-16 text-white sm:py-20">
+        {/* ============================================================
+            SECTION 7: RESELLER API v2 SPOTLIGHT
+            ============================================================ */}
+        <section className="relative border-t border-white/[0.06] py-20 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid items-center gap-10 lg:grid-cols-2">
-              <div className="min-w-0">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-500/20 px-3 py-1 text-xs font-bold text-indigo-300">
-                  <Code2 className="h-3.5 w-3.5 shrink-0" />
+            <div className="grid items-center gap-7 overflow-hidden rounded-3xl border border-[#A78BFA]/20 bg-gradient-to-br from-[#191629] via-[#17122B] to-[#100D1C] p-5 sm:p-10 lg:grid-cols-12 lg:gap-10 lg:p-12">
+              <motion.div {...fadeUp} className="min-w-0 lg:col-span-6">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#A78BFA]/25 bg-[#8B5CF6]/15 px-3 py-1 text-xs font-semibold text-[#C4B5FD]">
+                  <Code2 className="h-3.5 w-3.5" />
                   Reseller API v2
                 </span>
-                <h2 className="mt-3 text-[clamp(1.5rem,4.5vw,1.875rem)] font-extrabold sm:text-4xl">
-                  Automate High-Volume Orders with One Clean Endpoint
+                <h2 className="fluid-section-title mt-4 font-bold text-[#F8FAFC] break-words">
+                  Built for agencies &amp; high-volume resellers.
                 </h2>
-                <p className="mt-4 text-slate-300 leading-relaxed">
-                  Integrate directly with child panels, WordPress/WooCommerce plugins,
-                  or custom Node/Python bots. Includes per-key rate limiting, usage
-                  telemetry, and automated upstream provider forwarding.
+                <p className="mt-3 text-sm leading-relaxed text-[#A8A6C2] break-words sm:text-base">
+                  Connect your own storefront or automation workflow directly to{" "}
+                  <code className="rounded bg-[#100D1C] px-1.5 py-0.5 font-mono text-xs text-[#A78BFA] whitespace-nowrap">
+                    POST /api/v2
+                  </code>
+                  . Sync services, check wallet balance, create orders, and pull
+                  multi-order status in real time.
                 </p>
-                <div className="mt-6 flex flex-wrap gap-3">
+                <div className="mt-6 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:flex-wrap sm:gap-3">
                   <Link
-                    href="/dashboard/api"
-                    className="inline-flex items-center gap-2 rounded-xl bg-indigo-500 px-5 py-3 text-sm font-bold text-white transition hover:bg-indigo-400"
+                    href="/reseller-smm-panel"
+                    className="smm-btn-primary inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
                   >
-                    Open API Docs & Key Manager
+                    Explore Reseller Panel
                     <ArrowRight className="h-4 w-4" />
                   </Link>
+                  <Link
+                    href="/dashboard/api"
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-white/[0.14] bg-[#100D1C]/60 px-6 py-3 text-sm font-semibold text-[#F8FAFC] transition hover:border-[#A78BFA]/50"
+                  >
+                    View API Docs
+                  </Link>
                 </div>
-              </div>
+              </motion.div>
 
-              <div className="min-w-0 rounded-2xl border border-slate-700 bg-slate-950 p-4 sm:p-5 font-mono text-xs text-slate-200 shadow-xl">
-                <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-slate-400">
-                  <span className="font-bold text-slate-200">POST /api/v2</span>
-                  <span className="break-all">application/x-www-form-urlencoded</span>
-                </div>
-                <pre className="overflow-x-auto leading-relaxed text-indigo-200">
-{`curl -X POST https://indsmm.shop/api/v2 \\
-  -d "key=YOUR_RESELLER_API_KEY" \\
-  -d "action=add" \\
-  -d "service=101" \\
-  -d "link=https://instagram.com/yourhandle" \\
-  -d "quantity=1000"
-
-// JSON Response
-{ "order": 100042 }`}
-                </pre>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* DEMO TESTIMONIALS
-                Click-visible labels prevent any real customer association. */}
-        <section className="py-16 sm:py-20 bg-white border-b border-slate-200">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800">
-                  <TrendingUp className="h-3.5 w-3.5" />
-                  Sample Reviews (Non-Customer Demo Content)
-                </div>
-                <h2 className="mt-2 text-[clamp(1.5rem,4.5vw,1.875rem)] font-extrabold text-slate-900">
-                  Sample Product/Workflow Demonstrations
-                </h2>
-              </div>
-            </div>
-
-            <div className="mt-8 grid gap-6 md:grid-cols-3">
-              {DEMO_TESTIMONIALS.map((t) => (
-                <div
-                  key={t.name}
-                  className="rounded-2xl border border-slate-200 bg-slate-50/60 p-6"
-                >
-                  <div className="flex items-center justify-between">
-                    <div
-                      className="flex gap-1 text-amber-400"
-                      aria-label="Rating shown for demonstration only: five out of five"
-                    >
-                      {[1, 2, 3, 4, 5].map((s) => (
-                        <Star key={s} className="h-4 w-4 fill-current" aria-hidden="true" />
-                      ))}
+              <motion.div {...fadeUp} className="min-w-0 lg:col-span-6">
+                <div className="w-full max-w-full overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0B0914] shadow-2xl">
+                  <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-3">
+                    <div className="flex items-center gap-1.5">
+                      <span className="h-2.5 w-2.5 rounded-full bg-rose-500/70" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#10B981]/80" />
                     </div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600">
-                      Demo Review (Not a Customer)
+                    <span className="font-mono text-[11px] text-[#8E8BA8]">
+                      POST /api/v2
                     </span>
                   </div>
-                  <p className="mt-4 text-sm leading-relaxed text-slate-700">
-                    &ldquo;{t.quote}&rdquo;
-                  </p>
-                  <div className="mt-5 border-t border-slate-200/80 pt-3">
-                    <div className="text-sm font-bold text-slate-900">{t.name}</div>
-<div className="text-xs text-slate-500">{t.role}</div>
-                  </div>
+                  <pre className="w-full max-w-full overflow-x-auto no-scrollbar p-3.5 font-mono text-[11px] leading-relaxed text-[#DDD6FE] sm:p-5 sm:text-xs">
+                    <code>{`{
+  "key": "YOUR_API_KEY",
+  "action": "add",
+  "service": ${heroService ? heroService.serviceId : 101},
+  "link": "https://instagram.com/yourhandle",
+  "quantity": 1000
+}
+
+// 200 OK
+{
+  "order": 948271,
+  "status": "In Progress",
+  "currency": "INR"
+}`}</code>
+                  </pre>
                 </div>
-              ))}
+              </motion.div>
             </div>
           </div>
         </section>
 
-        {/* FAQ */}
-        <section id="faq" className="py-16 sm:py-20">
-          <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-            <div className="text-center">
-              <span className="text-xs font-bold uppercase tracking-widest text-indigo-600">
-                Frequently Asked Questions
-              </span>
-              <h2 className="mt-2 text-[clamp(1.5rem,4.5vw,1.875rem)] font-extrabold text-slate-900">
-                Everything You Need to Know
-              </h2>
-            </div>
+        {/* ============================================================
+            SECTION 8: GROWTH GUIDES (BLOG)
+            ============================================================ */}
+        {BLOG_POSTS.length > 0 && (
+          <section className="relative border-t border-white/[0.06] py-20 sm:py-24">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+              <motion.div
+                {...fadeUp}
+                className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end"
+              >
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#A78BFA]">
+                    Resources
+                  </p>
+                  <h2 className="fluid-section-title mt-2 font-bold text-[#F8FAFC]">
+                    Growth playbooks &amp; guides.
+                  </h2>
+                </div>
+                <Link
+                  href="/blog"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#A78BFA] hover:text-[#F8FAFC]"
+                >
+                  All Articles
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
+              </motion.div>
 
-            <div className="mt-8 space-y-3">
+              <div className="mt-8 grid grid-cols-2 gap-2.5 sm:mt-10 sm:gap-4 md:grid-cols-3">
+                {BLOG_POSTS.slice(0, 3).map((post) => (
+                  <Link
+                    key={post.slug}
+                    href={`/blog/${post.slug}`}
+                    className="group flex flex-col justify-between rounded-2xl smm-surface smm-card-hover p-3.5 sm:p-6"
+                  >
+                    <div>
+                      <span className="inline-flex items-center gap-1 text-[10px] font-medium text-[#A78BFA] sm:gap-1.5 sm:text-[11px]">
+                        <BookOpen className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+                        {post.readTime || "Guide"}
+                      </span>
+                      <h3 className="mt-2 text-xs font-semibold leading-snug text-[#F8FAFC] line-clamp-3 group-hover:text-[#DDD6FE] sm:mt-3 sm:text-base sm:line-clamp-none">
+                        {post.title}
+                      </h3>
+                      <p className="mt-1.5 hidden text-xs leading-relaxed text-[#9C9AB8] line-clamp-3 sm:mt-2 sm:block">
+                        {post.description}
+                      </p>
+                    </div>
+                    <span className="mt-3 inline-flex items-center gap-1 text-[11px] font-semibold text-[#A78BFA] group-hover:text-[#F8FAFC] sm:mt-5 sm:text-xs">
+                      Read guide
+                      <ArrowRight className="h-3 w-3 transition group-hover:translate-x-0.5 sm:h-3.5 sm:w-3.5" />
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* ============================================================
+            SECTION 9: FAQ ACCORDION
+            ============================================================ */}
+        <section className="relative border-t border-white/[0.06] bg-[#141024]/50 py-20 sm:py-24">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+            <motion.div {...fadeUp} className="text-center">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#A78BFA]">
+                FAQ
+              </p>
+              <h2 className="fluid-section-title mt-2 font-bold text-[#F8FAFC]">
+                Frequently asked questions.
+              </h2>
+            </motion.div>
+
+            <div className="mt-10 space-y-3">
               {faqs.map((faq, idx) => {
                 const isOpen = openFaq === idx;
                 return (
                   <div
                     key={faq.q}
-                    className="overflow-hidden rounded-2xl border border-slate-200 bg-white"
+                    className={`overflow-hidden rounded-2xl border transition ${
+                      isOpen
+                        ? "border-[#8B5CF6]/45 bg-[#191629]"
+                        : "border-white/[0.07] bg-[#191629]/60 hover:border-[#A78BFA]/25"
+                    }`}
                   >
                     <button
                       type="button"
-                      id={`faq-button-${idx}`}
-                      aria-expanded={isOpen}
-                      aria-controls={`faq-panel-${idx}`}
                       onClick={() => setOpenFaq(isOpen ? null : idx)}
-                      className="flex w-full items-center justify-between gap-3 px-4 py-4 sm:px-5 text-left text-sm font-bold text-slate-900 sm:text-base"
+                      aria-expanded={isOpen}
+                      className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-[#F8FAFC] sm:px-6 sm:text-[15px]"
                     >
                       <span>{faq.q}</span>
                       <ChevronDown
-                        aria-hidden="true"
-                        className={`h-5 w-5 shrink-0 text-slate-500 transition-transform ${
+                        className={`h-4 w-4 shrink-0 text-[#A78BFA] transition-transform duration-200 ${
                           isOpen ? "rotate-180" : ""
                         }`}
                       />
                     </button>
-                    {isOpen && (
-                      <div
-                        id={`faq-panel-${idx}`}
-                        role="region"
-                        aria-labelledby={`faq-button-${idx}`}
-                        className="border-t border-slate-100 px-5 py-4 text-sm leading-relaxed text-slate-600"
-                      >
-                        {faq.a}
-                      </div>
-                    )}
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.22 }}
+                          className="overflow-hidden"
+                        >
+                          <p className="border-t border-white/[0.06] px-5 pt-3.5 pb-5 text-sm leading-relaxed text-[#A8A6C2] sm:px-6">
+                            {faq.a}
+                          </p>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
                 );
               })}
             </div>
-            <div className="mt-6 text-center">
-              <Link
-                href="/faq"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 hover:underline"
-              >
-                View all SMM Panel FAQs
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
           </div>
         </section>
 
-        {/* FEATURED GROWTH GUIDES & SERVICE HUBS (SEO COPY & INTERNAL LINKING) */}
-        <section className="py-16 bg-white border-t border-slate-200">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-            <div className="rounded-3xl border border-slate-200 bg-slate-50/60 p-6 sm:p-10">
-              <span className="text-xs font-bold uppercase tracking-widest text-indigo-600">
-                Main IG Services Provider · Retail &amp; Reseller
-              </span>
-               <h2 className="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
-                 SMM Panel India by {siteName} — Main Instagram Provider &amp; Reseller
-               </h2>
-               <p className="mt-3 max-w-4xl text-sm leading-relaxed text-slate-600 sm:text-base">
-                 <strong>SMM Panel India by {siteName}</strong> (also known as <strong className="text-indigo-600">ind smm</strong>, <strong className="text-indigo-600">indsmm</strong>, or <strong className="text-indigo-600">indsmm.shop</strong>) is a main{" "}
-                 <strong>Instagram &amp; Social Media Services Provider</strong>{" "}
-                 built for retail creators, D2C storefronts, digital marketing
-                 agencies, and resellers seeking genuine profile quality services
-                 starting from ₹1 on select packages in INR.
-                {totalNewUserBonus > 0 ? (
-                  <>
-                    {" "}
-                    New accounts can also claim{" "}
-                    <strong>{newUserBonusLabel}</strong> through verified social
-                    onboarding rewards,{" "}
-                  </>
-                ) : (
-                  " "
-                )}
-                and every campaign runs using public profile or post links
-                without ever requesting social passwords—backed by
-                Razorpay-verified UPI, Google Pay, PhonePe, Paytm, and QR wallet
-                funding.
-              </p>
-
-              <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <div className="rounded-2xl border border-slate-200 bg-white p-4">
-                  <h3 className="text-sm font-extrabold text-slate-900">
-                    <Link href="/services/instagram" className="hover:text-indigo-600">
-                      Instagram SMM Panel India
-                    </Link>
-                  </h3>
-                  <h4 className="mt-1 text-xs font-semibold text-indigo-700">
-                    Followers, Reels Views &amp; Likes
-                  </h4>
-                  <p className="mt-1.5 text-xs text-slate-600">
-                    High-retention followers, fast Reels reach, and refill-tagged likes.
-                  </p>
-                </div>
-                <div className="rounded-2xl border border-slate-200 bg-white p-4">
-                  <h3 className="text-sm font-extrabold text-slate-900">
-                    <Link href="/services/youtube" className="hover:text-indigo-600">
-                      YouTube SMM Panel India
-                    </Link>
-                  </h3>
-                  <h4 className="mt-1 text-xs font-semibold text-indigo-700">
-                    High-Retention Views &amp; Watch Hours
-                  </h4>
-                  <p className="mt-1.5 text-xs text-slate-600">
-                    Paced YouTube views, Shorts visibility, and gradual subscriber tiers.
-                  </p>
-                </div>
-                <div className="rounded-2xl border border-slate-200 bg-white p-4">
-                  <h3 className="text-sm font-extrabold text-slate-900">
-                    <Link href="/services/telegram" className="hover:text-indigo-600">
-                      Telegram SMM Panel India
-                    </Link>
-                  </h3>
-                  <h4 className="mt-1 text-xs font-semibold text-indigo-700">
-                    Channel Members &amp; Post Views
-                  </h4>
-                  <p className="mt-1.5 text-xs text-slate-600">
-                    Channel &amp; group members, automated post views, and reactions.
-                  </p>
-                </div>
-                <div className="rounded-2xl border border-slate-200 bg-white p-4">
-                  <h3 className="text-sm font-extrabold text-slate-900">
-                    <Link href="/services/facebook" className="hover:text-indigo-600">
-                      Facebook SMM Panel India
-                    </Link>
-                  </h3>
-                  <h4 className="mt-1 text-xs font-semibold text-indigo-700">
-                    Page Followers, Likes &amp; Reels
-                  </h4>
-                  <p className="mt-1.5 text-xs text-slate-600">
-                    Scale brand pages, local business listings, and Facebook video reach.
-                  </p>
-                </div>
-                <div className="rounded-2xl border border-slate-200 bg-white p-4">
-                  <h3 className="text-sm font-extrabold text-slate-900">
-                    <Link href="/services/other" className="hover:text-indigo-600">
-                      WhatsApp Channel SMM India
-                    </Link>
-                  </h3>
-                  <h4 className="mt-1 text-xs font-semibold text-indigo-700">
-                    Channel Members, Polls &amp; Reactions
-                  </h4>
-                  <p className="mt-1.5 text-xs text-slate-600">
-                    Indian and global WhatsApp Channel followers, poll votes, and emojis.
-                  </p>
-                </div>
-                <div className="rounded-2xl border border-slate-200 bg-white p-4">
-                  <h3 className="text-sm font-extrabold text-slate-900">
-                    <Link href="/services/tiktok" className="hover:text-indigo-600">
-                      TikTok SMM Panel Worldwide
-                    </Link>
-                  </h3>
-                  <h4 className="mt-1 text-xs font-semibold text-indigo-700">
-                    Video Views, Followers &amp; Shares
-                  </h4>
-                  <p className="mt-1.5 text-xs text-slate-600">
-                    Global TikTok growth campaigns managed cleanly from one INR wallet.
-                  </p>
-                </div>
-                <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:col-span-2">
-                  <h3 className="text-sm font-extrabold text-slate-900">
-                    <Link href="/reseller-smm-panel" className="hover:text-indigo-600">
-                      Reseller SMM Panel India &amp; Automated API v2
-                    </Link>
-                  </h3>
-                  <h4 className="mt-1 text-xs font-semibold text-indigo-700">
-                    Wholesale Markup Engine + Live Order Sync
-                  </h4>
-                  <p className="mt-1.5 text-xs text-slate-600">
-                    Connect child panels and agency stores via POST /api/v2 with INR billing,
-                    auto-refunds, and dashboard ticket support.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div>
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <span className="text-xs font-bold uppercase tracking-widest text-indigo-600">
-                  SMM Knowledge Hub
+        {/* ============================================================
+            SECTION 10: FINAL CONVERSION CTA
+            ============================================================ */}
+        <section className="relative py-20 sm:py-28">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+            <motion.div
+              {...fadeUp}
+              className="relative overflow-hidden rounded-3xl border border-[#A78BFA]/30 bg-gradient-to-br from-[#231B45] via-[#191629] to-[#100D1C] px-6 py-14 text-center sm:px-12 sm:py-16 shadow-[0_30px_90px_-30px_rgba(139,92,246,0.5)]"
+            >
+              <div className="pointer-events-none absolute -top-20 left-1/2 h-56 w-[480px] -translate-x-1/2 rounded-full bg-[#8B5CF6]/35 blur-[90px]" />
+              <div className="relative">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#10B981]/30 bg-[#10B981]/10 px-3.5 py-1 text-xs font-semibold text-[#34D399]">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  India&apos;s Growth Partner
                 </span>
-                <h2 className="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
-                  Guides for Indian Creators, Brands &amp; Resellers
+                <h2 className="fluid-section-title mt-5 font-extrabold text-[#F8FAFC]">
+                  Ready to scale with {brandLabel}?
                 </h2>
-              </div>
-              <Link
-                href="/blog"
-                className="inline-flex items-center gap-1.5 text-sm font-bold text-indigo-600 hover:underline"
-              >
-                Explore all guides
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-
-            <div className="mt-8 grid gap-5 md:grid-cols-3">
-              {BLOG_POSTS.slice(0, 3).map((post) => (
-                <article
-                  key={post.slug}
-                  className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/70 p-6 transition hover:bg-white hover:shadow-md"
-                >
-                  <div>
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-indigo-600">
-                      {post.category} · {post.readTime}
-                    </div>
-                    <h3 className="mt-2 text-base font-extrabold text-slate-900 leading-snug">
-                      <Link
-                        href={`/blog/${post.slug}`}
-                        className="hover:text-indigo-600"
-                      >
-                        {post.title}
-                      </Link>
-                    </h3>
-                    <p className="mt-2 text-xs leading-relaxed text-slate-600 line-clamp-3">
-                      {post.description}
-                    </p>
-                  </div>
+                <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-[#B4B2CC] sm:text-base">
+                  Create your free account, add funds instantly via UPI, and
+                  launch verified campaigns across every major platform.
+                </p>
+                <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
                   <Link
-                    href={`/blog/${post.slug}`}
-                    className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-indigo-600 hover:underline"
+                    href="/register"
+                    className="smm-btn-primary inline-flex w-full items-center justify-center gap-2 rounded-full px-8 py-3.5 text-sm font-semibold sm:w-auto"
                   >
-                    Read guide
-                    <ArrowRight className="h-3.5 w-3.5" />
+                    Create Free Account
+                    <ArrowRight className="h-4 w-4" />
                   </Link>
-                </article>
-              ))}
-            </div>
-            </div>
-          </div>
-        </section>
-
-        {/* CONTACT CTA */}
-        <section className="pt-12 pb-20 px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-6xl rounded-3xl gradient-primary px-5 py-10 sm:px-12 sm:py-12 text-center text-white shadow-xl shadow-indigo-500/20">
-            <h2 className="text-2xl font-extrabold sm:text-3xl">
-              Need Custom Agency Rates or Technical Help?
-            </h2>
-            <p className="mx-auto mt-3 max-w-xl text-sm text-white sm:text-base">
-              Our support desk assists Indian creators, resellers, and marketing
-              teams through dashboard tickets, email, and WhatsApp.
-            </p>
-            <div className="mt-7 flex flex-col sm:flex-row sm:flex-wrap justify-center gap-3.5">
-              <Link
-                href="/register"
-                className="inline-flex w-full sm:w-auto items-center justify-center rounded-xl gradient-gold px-6 py-3 text-sm font-extrabold text-slate-950 shadow-md hover:brightness-105"
-              >
-                Create Free Account
-              </Link>
-              <Link
-                href="/contact"
-                className="inline-flex w-full sm:w-auto items-center justify-center rounded-xl border border-sky-300/40 bg-white/10 px-6 py-3 text-sm font-bold text-white hover:bg-white/20"
-              >
-                Contact Support
-              </Link>
-              <a
-                href={buildWhatsappHref("+91 94046 74152")}
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#166534] px-6 py-3 text-sm font-bold text-white shadow-md ring-1 ring-white/25 hover:bg-[#14532d]"
-              >
-                <WhatsAppIcon className="h-4 w-4 shrink-0" />
-                WhatsApp: +91 94046 74152
-              </a>
-              <a
-                href="https://www.instagram.com/indsmm.shop/"
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-pink-300/40 bg-[#9d174d] px-6 py-3 text-sm font-bold text-white shadow-md hover:bg-[#831843]"
-              >
-                Follow @indsmm.shop{igBonusInr > 0 ? ` (₹${igBonusInr} Bonus)` : ""}
-              </a>
-              <a
-                href="https://www.youtube.com/@AnjanZV/"
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-red-300/40 bg-red-700 px-6 py-3 text-sm font-bold text-white shadow-md hover:bg-red-800"
-              >
-                Subscribe @AnjanZV{ytBonusInr > 0 ? ` (₹${ytBonusInr} Bonus)` : ""}
-              </a>
-            </div>
+                  <a
+                    href={buildWhatsappHref("919404674152")}
+                    target="_blank"
+                    rel="noopener noreferrer nofollow"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#10B981]/35 bg-[#10B981]/10 px-7 py-3.5 text-sm font-semibold text-[#34D399] transition hover:bg-[#10B981]/20 sm:w-auto"
+                  >
+                    <WhatsAppIcon className="h-4 w-4" />
+                    Chat on WhatsApp
+                  </a>
+                </div>
+              </div>
+            </motion.div>
           </div>
         </section>
       </main>
 
-      <Footer siteName={siteName} />
+      <Footer siteName={brandLabel} />
     </div>
   );
 }

@@ -10,10 +10,10 @@ export const SITE_NAME =
   process.env.NEXT_PUBLIC_SITE_NAME?.trim() || BRAND_NAME;
 
 export const HOMEPAGE_SEO_TITLE =
-  "SMM Panel India: ₹1 Main IG Provider • 10rs Free | IND SMM";
+  "SMMIN - Social Media Growth | Grow Smarter. Grow Faster.";
 
 export const HOMEPAGE_SEO_DESCRIPTION =
-  "SMM Panel India by IND SMM (indsmm.shop): Starting ₹1 Main IG Provider ✓ 10rs free for new user ✓ Genuine Profile Quality ✓ Instant UPI & Reseller API.";
+  "SMMIN is a modern social media services platform with affordable pricing, seamless ordering and a powerful customer dashboard. Grow Smarter. Grow Faster.";
 
 export const SOCIAL_PROFILES = [
   process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK?.trim(),

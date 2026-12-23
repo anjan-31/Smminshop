@@ -3,24 +3,26 @@
 import Image from "next/image";
 
 export function BrandLogo({
-  alt = "IND SMM",
+  alt = "SMMin",
   size = "md",
   variant = "light",
   showText = true,
+  showTagline,
   className = "",
 }: {
   alt?: string;
   size?: "sm" | "md" | "lg";
   variant?: "light" | "dark-bg";
   showText?: boolean;
+  showTagline?: boolean;
   className?: string;
 }) {
   const imgSizeClass =
     size === "sm"
       ? "h-8 w-8"
       : size === "lg"
-      ? "h-12 w-12"
-      : "h-10 w-10";
+      ? "h-11 w-11"
+      : "h-9 w-9";
 
   const textSizeClass =
     size === "sm"
@@ -29,15 +31,18 @@ export function BrandLogo({
       ? "text-xl"
       : "text-lg";
 
-  const isDark = variant === "dark-bg";
+  const isLight = variant === "light";
+  const shouldShowTagline = showTagline ?? size === "lg";
 
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <span
-        className={`relative inline-flex shrink-0 overflow-hidden rounded-full ring-2 ${
-          isDark
-            ? "ring-sky-400/70 shadow-md shadow-sky-500/30"
-            : "ring-indigo-600/35 shadow-sm shadow-indigo-500/20"
+        className={`relative inline-flex shrink-0 overflow-hidden ${
+          size === "sm" ? "rounded-lg" : "rounded-xl"
+        } ring-1 ${
+          isLight
+            ? "ring-[#8B5CF6]/40 shadow-sm shadow-[#8B5CF6]/20"
+            : "ring-[#A78BFA]/45 shadow-[0_0_20px_-4px_rgba(139,92,246,0.55)]"
         }`}
       >
         <Image
@@ -46,7 +51,7 @@ export function BrandLogo({
           aria-hidden={showText ? true : undefined}
           width={320}
           height={320}
-          sizes="(max-width: 768px) 48px, 48px"
+          sizes="48px"
           priority
           className={`${imgSizeClass} object-cover select-none`}
         />
@@ -54,22 +59,22 @@ export function BrandLogo({
       {showText && (
         <span className="flex flex-col leading-none">
           <span
-            className={`${textSizeClass} font-black tracking-tight ${
-              isDark ? "text-white" : "text-slate-900"
+            className={`${textSizeClass} font-extrabold tracking-tight ${
+              isLight ? "text-slate-900" : "text-[#F8FAFC]"
             }`}
           >
-            IND{" "}
-            <span className={isDark ? "text-amber-400" : "text-amber-700"}>
-              SMM
+            SMM
+            <span className={isLight ? "text-[#7C3AED]" : "text-[#A78BFA]"}>
+              in
             </span>
           </span>
-          {size === "lg" && (
+          {shouldShowTagline && (
             <span
-              className={`mt-0.5 text-[10px] font-bold tracking-wide ${
-                isDark ? "text-sky-200" : "text-slate-600"
+              className={`mt-1 text-[10px] font-semibold uppercase tracking-[0.14em] ${
+                isLight ? "text-slate-500" : "text-[#A78BFA]/80"
               }`}
             >
-              India&apos;s Social Media Growth Partner
+              India&apos;s Growth Partner
             </span>
           )}
         </span>

@@ -1,257 +1,253 @@
 import Link from "next/link";
-import { ShieldCheck, Lock, ExternalLink, Mail } from "lucide-react";
+import { ShieldCheck, Lock, ExternalLink, Mail, ArrowUpRight } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 import { SocialLinks } from "./SocialLinks";
 
-export function Footer({ siteName = "IND SMM" }: { siteName?: string }) {
+export function Footer({ siteName = "SMMin" }: { siteName?: string }) {
   return (
-    <footer className="border-t border-sky-500/30 bg-[#020b24] text-slate-300">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
-          <div className="lg:col-span-1">
-            <Link href="/" className="inline-flex items-center gap-2.5">
+    <footer className="relative overflow-hidden border-t border-[#A78BFA]/15 bg-[#0B0914] text-[#A1A1BC]">
+      {/* Subtle top glow hairline */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px smm-shimmer-line" />
+      <div className="pointer-events-none absolute -top-24 left-1/2 h-48 w-[640px] -translate-x-1/2 rounded-full bg-[#8B5CF6]/12 blur-3xl" />
+
+      <div className="relative mx-auto max-w-7xl px-4 pt-16 pb-10 sm:px-6 lg:px-8">
+        <div className="grid gap-12 lg:grid-cols-12">
+          {/* Brand Column */}
+          <div className="lg:col-span-4">
+            <Link href="/" className="inline-flex items-center">
               <BrandLogo
-                alt={`${siteName} — India's Social Media Growth Partner`}
+                alt={`${siteName} — India's Growth Partner`}
                 size="lg"
                 variant="dark-bg"
+                showTagline
               />
             </Link>
-            <p className="mt-4 text-sm leading-relaxed text-slate-300">
-              SMM Panel India by {siteName} — main Instagram &amp; social services
-              provider for retail buyers, creators, and API resellers.
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#9C9AB8]">
+              India&apos;s Growth Partner. A precision-engineered social media
+              growth platform for creators, brands, and API resellers — billed
+              transparently in INR with instant UPI rails.
             </p>
-            <div className="mt-4 flex items-start gap-2 text-xs text-sky-300">
-              <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 text-[9px] font-black text-emerald-300">
-                OTP
-              </span>
-              Instagram follows, YouTube subscriptions, and Gmail sign-in are
-              one-time login rewards. The dashboard shows when each was credited.
+
+            {/* Operational status badge */}
+            <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#10B981]/25 bg-[#10B981]/10 px-3 py-1.5 text-xs font-medium text-[#10B981]">
+              <span className="h-2 w-2 rounded-full bg-[#10B981] animate-pulse" />
+              All API &amp; UPI systems operational
             </div>
-            <SocialLinks className="mt-4" variant="dark-bg" />
-          </div>
 
-          <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-amber-300">
-              SMM Service Hubs
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              <li>
-                <Link href="/services" className="hover:text-amber-300">
-                  Full SMM Rate Card
-                </Link>
-              </li>
-              <li>
-                <Link href="/instagram-services" className="hover:text-amber-300">
-                  Instagram Services India
-                </Link>
-              </li>
-              <li>
-                <Link href="/youtube-services" className="hover:text-amber-300">
-                  YouTube Views &amp; Watch Hours
-                </Link>
-              </li>
-              <li>
-                <Link href="/telegram-services" className="hover:text-amber-300">
-                  Telegram Channel Services
-                </Link>
-              </li>
-              <li>
-                <Link href="/facebook-services" className="hover:text-amber-300">
-                  Facebook Page Services
-                </Link>
-              </li>
-              <li>
-                <Link href="/whatsapp-services" className="hover:text-amber-300">
-                  WhatsApp Channel Services
-                </Link>
-              </li>
-              <li>
-                <Link href="/tiktok-services" className="hover:text-amber-300">
-                  TikTok Growth Services
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-amber-300">
-              Resources
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              <li>
-                <Link href="/pricing" className="hover:text-amber-300">
-                  Wholesale INR Pricing
-                </Link>
-              </li>
-              <li>
-                <Link href="/blog" className="hover:text-amber-300">
-                  SMM Growth Blog
-                </Link>
-              </li>
-              <li>
-                <Link href="/faq" className="hover:text-amber-300">
-                  SMM Panel FAQ
-                </Link>
-              </li>
-              <li>
-                <Link href="/about" className="hover:text-amber-300">
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="hover:text-amber-300">
-                  Contact &amp; Support
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-amber-300">
-              Platform Access
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              <li>
-                <Link href="/login" className="hover:text-amber-300">
-                  Client Login
-                </Link>
-              </li>
-              <li>
-                <Link href="/register" className="hover:text-amber-300">
-                  Create Free Account
-                </Link>
-              </li>
-              <li>
-                <Link href="/dashboard" className="hover:text-amber-300">
-                  User Dashboard
-                </Link>
-              </li>
-              <li>
-                <Link href="/reseller-smm-panel" className="hover:text-amber-300">
-                  Reseller SMM Panel India
-                </Link>
-              </li>
-              <li>
-                <Link href="/dashboard/api" className="hover:text-amber-300">
-                  Reseller API v2 Docs
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-amber-300">
-              Trust &amp; Policies
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              <li>
-                <Link href="/privacy-policy" className="hover:text-amber-300">
-                  Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link href="/terms" className="hover:text-amber-300">
-                  Terms &amp; Conditions
-                </Link>
-              </li>
-              <li>
-                <Link href="/refund-policy" className="hover:text-amber-300">
-                  Refund Policy
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/service-delivery-policy"
-                  className="hover:text-amber-300"
-                >
-                  Service Delivery Policy
-                </Link>
-              </li>
-              <li>
-                <Link href="/disclaimer" className="hover:text-amber-300">
-                  Disclaimer
-                </Link>
-              </li>
-            </ul>
-            <div className="mt-4 flex items-start gap-2 text-xs text-emerald-300">
-              <ShieldCheck className="mt-0.5 w-4 h-4 shrink-0" />
+            <div className="mt-5 flex flex-wrap gap-2">
               <a
-                href="https://razorpay.com/security/"
+                href="https://wa.me/919404674152?text=Hello%20SMMin%20Support%2C%20I%20need%20assistance."
                 target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-w-0 flex-wrap items-center gap-1 break-words hover:underline"
+                rel="noopener noreferrer nofollow"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#10B981]/25 bg-[#191629] px-3 py-1.5 text-xs font-medium text-[#F8FAFC] transition hover:border-[#10B981]/60 hover:text-[#10B981]"
               >
-                Razorpay Webhook Security
-                <ExternalLink className="h-3 w-3 shrink-0" />
+                WhatsApp Support
+                <ArrowUpRight className="h-3 w-3" />
               </a>
-            </div>
-            <div className="mt-1.5 flex items-start gap-2 text-xs text-sky-200">
-              <Lock className="mt-0.5 w-4 h-4 shrink-0" />
-              <a
-                href="https://www.npci.org.in/what-we-do/upi/product-overview"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-w-0 flex-wrap items-center gap-1 break-words hover:underline"
-              >
-                NPCI UPI Payment Rails
-                <ExternalLink className="h-3 w-3 shrink-0" />
-              </a>
-            </div>
-            <div className="mt-2.5 flex items-start gap-2 text-xs font-semibold text-emerald-300">
-              <svg
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                aria-hidden="true"
-                className="mt-0.5 h-4 w-4 shrink-0"
-              >
-                <path d="M12.04 2C6.51 2 2 6.48 2 12c0 1.98.58 3.91 1.67 5.56L2.02 22l4.59-1.51A9.98 9.98 0 0 0 12.04 22c5.52 0 10-4.48 10-10S17.56 2 12.04 2Zm5.82 14.13c-.24.68-1.42 1.3-1.97 1.38-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.3-5.07-4.5-.15-.2-1.21-1.6-1.21-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.15.2-.3.39-.25.66-.15.27.1 1.72.81 2.01.96.3.15.49.22.56.34.08.13.08.73-.17 1.41Z" />
-              </svg>
-              <a
-href="https://wa.me/919404674152?text=Hello%20IND%20SMM%20Support%2C%20I%20need%20assistance."
-target="_blank"
-rel="noopener noreferrer nofollow"
-                className="min-w-0 break-words hover:text-emerald-200 hover:underline"
-              >
-                WhatsApp Support: +91 94046 74152
-              </a>
-            </div>
-            <div className="mt-2 flex items-start gap-2 text-xs font-semibold text-sky-200">
-              <Mail className="mt-0.5 h-4 w-4 shrink-0" />
               <a
                 href="mailto:indsmmshop@gmail.com"
-                className="min-w-0 break-all hover:text-amber-300 hover:underline"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.1] bg-[#191629] px-3 py-1.5 text-xs font-medium text-[#F8FAFC] transition hover:border-[#A78BFA]/50 hover:text-[#A78BFA]"
               >
+                <Mail className="h-3 w-3" />
                 indsmmshop@gmail.com
               </a>
             </div>
-            <div className="mt-2 flex items-start gap-2 text-xs font-semibold text-rose-300">
-              <svg
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                aria-hidden="true"
-                className="mt-0.5 h-4 w-4 shrink-0"
-              >
-                <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z" />
-              </svg>
-              <a
-                href="https://www.youtube.com/@AnjanZV/"
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                className="min-w-0 break-words hover:text-amber-300 hover:underline"
-              >
-                YouTube: @AnjanZV (₹5 Bonus)
-              </a>
+
+            <SocialLinks className="mt-5" variant="dark-bg" />
+          </div>
+
+          {/* Links Columns */}
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-8">
+            <div>
+              <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#F8FAFC]">
+                Platforms
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-sm">
+                <li>
+                  <Link href="/services" className="transition hover:text-[#A78BFA]">
+                    All Services
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/instagram-services" className="transition hover:text-[#A78BFA]">
+                    Instagram
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/youtube-services" className="transition hover:text-[#A78BFA]">
+                    YouTube
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/telegram-services" className="transition hover:text-[#A78BFA]">
+                    Telegram
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/facebook-services" className="transition hover:text-[#A78BFA]">
+                    Facebook
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/tiktok-services" className="transition hover:text-[#A78BFA]">
+                    TikTok
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/whatsapp-services" className="transition hover:text-[#A78BFA]">
+                    WhatsApp
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#F8FAFC]">
+                Platform
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-sm">
+                <li>
+                  <Link href="/login" className="transition hover:text-[#A78BFA]">
+                    Sign In
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/register" className="transition hover:text-[#A78BFA]">
+                    Create Account
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/dashboard" className="transition hover:text-[#A78BFA]">
+                    Dashboard
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/reseller-smm-panel" className="transition hover:text-[#A78BFA]">
+                    Reseller Panel
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/dashboard/api" className="transition hover:text-[#A78BFA]">
+                    API v2 Docs
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/pricing" className="transition hover:text-[#A78BFA]">
+                    INR Pricing
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#F8FAFC]">
+                Resources
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-sm">
+                <li>
+                  <Link href="/blog" className="transition hover:text-[#A78BFA]">
+                    Growth Blog
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/faq" className="transition hover:text-[#A78BFA]">
+                    FAQ
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/about" className="transition hover:text-[#A78BFA]">
+                    About SMMin
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/contact" className="transition hover:text-[#A78BFA]">
+                    Contact
+                  </Link>
+                </li>
+                <li>
+                  <a
+                    href="https://www.youtube.com/@AnjanZV/"
+                    target="_blank"
+                    rel="noopener noreferrer nofollow"
+                    className="transition hover:text-[#A78BFA]"
+                  >
+                    YouTube (@AnjanZV)
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#F8FAFC]">
+                Legal &amp; Trust
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-sm">
+                <li>
+                  <Link href="/privacy-policy" className="transition hover:text-[#A78BFA]">
+                    Privacy Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/terms" className="transition hover:text-[#A78BFA]">
+                    Terms of Service
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/refund-policy" className="transition hover:text-[#A78BFA]">
+                    Refund Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/service-delivery-policy" className="transition hover:text-[#A78BFA]">
+                    Delivery Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/disclaimer" className="transition hover:text-[#A78BFA]">
+                    Disclaimer
+                  </Link>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-sky-500/20 pt-8 text-xs text-slate-300 sm:flex-row sm:items-center">
+        {/* Security & Payment Verification Strip */}
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/[0.07] bg-[#191629]/70 px-5 py-4 text-xs">
+          <div className="flex flex-wrap items-center gap-5">
+            <a
+              href="https://razorpay.com/security/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-[#10B981] transition hover:text-[#34D399]"
+            >
+              <ShieldCheck className="h-4 w-4 shrink-0" />
+              Razorpay Verified Webhooks
+              <ExternalLink className="h-3 w-3 opacity-70" />
+            </a>
+            <a
+              href="https://www.npci.org.in/what-we-do/upi/product-overview"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-[#A78BFA] transition hover:text-[#F8FAFC]"
+            >
+              <Lock className="h-4 w-4 shrink-0" />
+              NPCI UPI Payment Rails
+              <ExternalLink className="h-3 w-3 opacity-70" />
+            </a>
+          </div>
+          <span className="text-[11px] text-[#8E8BA8]">
+            GPay · PhonePe · Paytm · UPI QR · Zero Password Access
+          </span>
+        </div>
+
+        {/* Bottom Copyright */}
+        <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-white/[0.06] pt-6 text-xs text-[#7F7C99] sm:flex-row sm:items-center">
           <p>
-            © {new Date().getFullYear()} {siteName}. All rights reserved.
+            © {new Date().getFullYear()} {siteName} — India&apos;s Growth Partner. All rights reserved.
           </p>
           <p>
-            India&apos;s Social Media Growth Partner. Not affiliated with
-            Instagram, Meta, YouTube, Google, Telegram, TikTok, or X.
+            Not affiliated with Instagram, Meta, YouTube, Google, Telegram, TikTok, or X.
           </p>
         </div>
       </div>

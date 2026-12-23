@@ -133,74 +133,49 @@ export function LiveRecentOrders() {
 
   return (
     <div
-      className={`fixed left-4 right-4 sm:right-auto sm:left-5 z-40 sm:w-[340px] max-w-[calc(100vw-2rem)] bottom-[calc(4.75rem+env(safe-area-inset-bottom))] sm:bottom-5 transition-all duration-500 ${
+      className={`fixed left-3 z-40 w-[235px] max-w-[calc(100vw-5.5rem)] bottom-[calc(1rem+env(safe-area-inset-bottom))] sm:left-5 sm:bottom-5 sm:w-[270px] transition-all duration-500 ${
         visible
           ? "translate-y-0 opacity-100"
           : "translate-y-4 opacity-0 pointer-events-none"
       }`}
     >
-      <div className="flex items-start gap-3 rounded-2xl border border-slate-200/90 bg-white/95 p-3.5 shadow-xl shadow-slate-900/10 backdrop-blur-md">
-        <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-100 bg-slate-50">
-          <PlatformIcon platform={item.platform} className="h-5 w-5" />
+      <div className="flex items-center gap-2 rounded-xl border border-[#A78BFA]/20 bg-[#191629]/92 px-2.5 py-2 shadow-[0_14px_30px_-12px_rgba(0,0,0,0.75)] backdrop-blur-xl">
+        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-[#100D1C]">
+          <PlatformIcon platform={item.platform} className="h-4 w-4" />
         </div>
 
         <div className="min-w-0 flex-1">
-          <div className="flex items-center justify-between gap-2 text-[11px] font-bold text-slate-900">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
-              Live Order
+          <div className="flex items-center justify-between gap-1 text-[10px] font-semibold text-[#F8FAFC]">
+            <span className="inline-flex items-center gap-1">
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#10B981] animate-pulse" aria-hidden="true" />
+              Live
             </span>
-            <span className="inline-flex shrink-0 items-center gap-1">
+            <span className="inline-flex shrink-0 items-center gap-0.5 text-[9px] font-medium text-[#A1A1BC]">
               <button
                 type="button"
                 onClick={handleRefresh}
                 disabled={refreshing}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg p-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-800 disabled:opacity-50"
+                className="inline-flex h-5 w-5 items-center justify-center rounded p-0.5 text-[#A1A1BC] hover:bg-white/[0.06] hover:text-[#F8FAFC] disabled:opacity-50"
                 aria-label="Refresh orders"
                 title={refreshing ? "Refreshing…" : "Refresh orders"}
               >
-                <RefreshCw aria-hidden="true" className={`h-4 w-4 ${refreshing ? "animate-spin" : ""}`} />
+                <RefreshCw aria-hidden="true" className={`h-2.5 w-2.5 ${refreshing ? "animate-spin" : ""}`} />
               </button>
-              <span className="font-semibold text-slate-600">{relTime}</span>
+              {relTime}
             </span>
           </div>
 
           <Link href="/services" className="group block">
-            <p className="mt-1 break-words text-xs leading-snug text-slate-600">
-              <span className="font-bold text-slate-900">{item.firstName}</span>
-              {item.city ? ` from ${item.city}` : ""} ordered{" "}
-              <span className="font-semibold text-indigo-700 group-hover:underline">
+            <p className="mt-0.5 truncate text-[10px] leading-tight text-[#B4B2CC]">
+              <span className="font-semibold text-[#F8FAFC]">{item.firstName}</span>{" "}
+              ordered{" "}
+              <span className="font-medium text-[#A78BFA] group-hover:underline">
                 {item.service}
               </span>
             </p>
-
-            <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-              {(() => {
-                const st = String(item.status || "Pending").toLowerCase();
-                const style =
-                  st.includes("completed")
-                    ? "bg-emerald-50 text-emerald-700 border border-emerald-100"
-                    : st.includes("in progress") || st.includes("processing")
-                    ? "bg-indigo-50 text-indigo-700 border border-indigo-100"
-                    : st.includes("pending")
-                    ? "bg-amber-50 text-amber-700 border border-amber-100"
-                    : "bg-slate-100 text-slate-600 border border-slate-200";
-                const label =
-                  st.includes("completed")
-                    ? "Delivered"
-                    : st.includes("in progress") || st.includes("processing")
-                    ? "In Progress"
-                    : st.includes("pending")
-                    ? "Processing"
-                    : item.status;
-                return (
-                  <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold ${style}`}>
-                    <CheckCircle2 aria-hidden="true" className="h-3 w-3 shrink-0" />
-                    {label}
-                  </span>
-                );
-              })()}
-              <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600">
+            <div className="mt-0.5 flex items-center gap-1.5 text-[9px]">
+              <span className="inline-flex items-center gap-0.5 font-semibold text-[#34D399]">
+                <CheckCircle2 aria-hidden="true" className="h-2.5 w-2.5 shrink-0" />
                 {qtyLabel}
               </span>
             </div>
@@ -213,11 +188,11 @@ export function LiveRecentOrders() {
             setVisible(false);
             setDismissedForSession(true);
           }}
-          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg p-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-800"
+          className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded p-0.5 text-[#A1A1BC] hover:bg-white/[0.06] hover:text-[#F8FAFC]"
           aria-label="Dismiss notification"
           title="Hide order notifications"
         >
-          <X aria-hidden="true" className="h-4 w-4" />
+          <X aria-hidden="true" className="h-3 w-3" />
         </button>
       </div>
     </div>

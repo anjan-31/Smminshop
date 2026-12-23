@@ -1,48 +1,40 @@
 @import "tailwindcss";
 
 :root {
-  --background: #e2e8f1;
-  --foreground: #0f172a;
+  --background: #100D1C;
+  --surface: #191629;
+  --surface-elevated: #211D35;
+  --foreground: #F8FAFC;
+  --muted: #A1A1BC;
+  --accent: #8B5CF6;
+  --accent-secondary: #A78BFA;
+  --success: #10B981;
+  --border-subtle: rgba(167, 139, 250, 0.14);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-midnight: #100D1C;
+  --color-graphite: #191629;
+  --color-graphite-light: #211D35;
+  --color-electric-violet: #8B5CF6;
+  --color-neon-purple: #A78BFA;
+  --color-soft-white: #F8FAFC;
+  --color-emerald-brand: #10B981;
   --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
 
-  /* Map brand palette globally to IND SMM Royal Electric Blue + Imperial Gold */
-  /* Soft light theme: pure white is remapped to a soft blue-grey */
-  --color-white: #e6ebf2;
-  --color-slate-50: #e6ebf2;
-  --color-slate-100: #dce2ec;
-  --color-slate-200: #cad2df;
-
-  --color-indigo-50: #eff6ff;
-  --color-indigo-100: #dbeafe;
-  --color-indigo-200: #bfdbfe;
-  --color-indigo-300: #93c5fd;
-  --color-indigo-400: #38bdf8;
-  --color-indigo-500: #0066ff;
-  --color-indigo-600: #0057e7;
-  --color-indigo-700: #0041b3;
-  --color-indigo-800: #073380;
-  --color-indigo-900: #052052;
-  --color-indigo-950: #020b24;
-
-  --color-purple-50: #fefce8;
-  --color-purple-100: #fef9c3;
-  --color-purple-200: #fde047;
-  --color-purple-300: #facc15;
-  --color-purple-400: #fbbf24;
-  --color-purple-500: #f59e0b;
-  --color-purple-600: #d97706;
-  --color-purple-700: #b45309;
+html {
+  scroll-behavior: smooth;
+  background-color: #100D1C;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
+  overflow-x: hidden;
 }
 
 img,
@@ -50,14 +42,9 @@ video {
   max-width: 100%;
 }
 
-a,
-button,
-input,
-select,
-textarea,
-summary,
-[tabindex]:not([tabindex="-1"]) {
-  border-radius: 0.75rem;
+::selection {
+  background: rgba(139, 92, 246, 0.35);
+  color: #F8FAFC;
 }
 
 a:focus-visible,
@@ -66,48 +53,213 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 summary:focus-visible,
-[tabindex]:focus-visible:not([tabindex="-1"]) {
-  outline: 2px solid #0057e7;
+[tabindex]:not([tabindex="-1"]):focus-visible {
+  outline: 2px solid #8B5CF6;
   outline-offset: 2px;
 }
 
+/* Fluid typography helpers */
 .fluid-hero-title {
-  font-size: clamp(1.85rem, 4.5vw + 0.6rem, 3.75rem);
-  line-height: 1.1;
+  font-size: clamp(2.15rem, 5.2vw + 0.5rem, 4.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
 }
 
 .fluid-page-title {
-  font-size: clamp(1.45rem, 2.6vw + 0.7rem, 2.25rem);
-  line-height: 1.18;
+  font-size: clamp(1.6rem, 2.8vw + 0.6rem, 2.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
 }
 
 .fluid-section-title {
-  font-size: clamp(1.4rem, 1.8vw + 0.75rem, 1.875rem);
-  line-height: 1.22;
+  font-size: clamp(1.5rem, 2.2vw + 0.65rem, 2.35rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
 }
 
-.gradient-primary {
-  background: linear-gradient(135deg, #031540 0%, #0047c2 52%, #0061d8 100%);
+/* SMMin Futuristic Design System Utilities */
+.smm-surface {
+  background-color: #191629;
+  border: 1px solid rgba(167, 139, 250, 0.14);
+}
+
+.smm-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(25, 22, 41, 0.82) 0%,
+    rgba(25, 22, 41, 0.58) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(167, 139, 250, 0.16);
+}
+
+.smm-card-hover {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.smm-card-hover:hover {
+  transform: translateY(-3px);
+  border-color: rgba(139, 92, 246, 0.55);
+  box-shadow: 0 20px 45px -20px rgba(139, 92, 246, 0.45),
+    0 0 0 1px rgba(167, 139, 250, 0.18);
+}
+
+.gradient-primary,
+.smm-btn-primary {
+  background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 50%, #A78BFA 100%);
+  background-size: 180% 180%;
+  background-position: 0% 50%;
+  color: #F8FAFC;
+  box-shadow: 0 10px 30px -10px rgba(139, 92, 246, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: background-position 0.4s ease, transform 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+.gradient-primary:hover,
+.smm-btn-primary:hover {
+  background-position: 100% 50%;
+  transform: translateY(-1px);
+  box-shadow: 0 16px 38px -10px rgba(139, 92, 246, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
 .gradient-gold {
-  background: linear-gradient(135deg, #facc15 0%, #f59e0b 60%, #ea580c 100%);
+  background: linear-gradient(135deg, #8B5CF6 0%, #A78BFA 60%, #10B981 100%);
 }
 
-.gradient-text {
-  background: linear-gradient(135deg, #003cb3 0%, #0066ff 55%, #0284c7 100%);
+.gradient-text,
+.smm-gradient-text {
+  background: linear-gradient(135deg, #F8FAFC 0%, #DDD6FE 42%, #8B5CF6 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .gradient-text-gold {
-  background: linear-gradient(135deg, #fde047 0%, #facc15 50%, #f59e0b 100%);
+  background: linear-gradient(135deg, #A78BFA 0%, #C4B5FD 45%, #8B5CF6 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
+.smm-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(167, 139, 250, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(167, 139, 250, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 65% at 50% 0%, #000 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 0%, #000 40%, transparent 100%);
+}
+
 .brand-hero-bg {
-  background: radial-gradient(circle at 75% 30%, rgba(0, 128, 255, 0.28), transparent 48%),
-    radial-gradient(circle at 20% 20%, rgba(250, 204, 21, 0.14), transparent 45%),
-    linear-gradient(145deg, #020b24 0%, #061c4a 55%, #072866 100%);
+  background:
+    radial-gradient(60% 50% at 15% 15%, rgba(139, 92, 246, 0.28), transparent 60%),
+    radial-gradient(50% 45% at 85% 20%, rgba(167, 139, 250, 0.2), transparent 62%),
+    radial-gradient(45% 40% at 60% 90%, rgba(16, 185, 129, 0.1), transparent 65%),
+    linear-gradient(180deg, #100D1C 0%, #141024 55%, #100D1C 100%);
+}
+
+/* Animated gradient blobs */
+@keyframes smmAuroraFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.65;
+  }
+  33% {
+    transform: translate3d(4%, -5%, 0) scale(1.08);
+    opacity: 0.85;
+  }
+  66% {
+    transform: translate3d(-4%, 4%, 0) scale(0.95);
+    opacity: 0.55;
+  }
+}
+
+@keyframes smmAuroraFloatAlt {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate3d(-5%, -4%, 0) scale(1.1);
+    opacity: 0.78;
+  }
+}
+
+@keyframes smmShimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.smm-aurora-1 {
+  animation: smmAuroraFloat 14s ease-in-out infinite;
+}
+
+.smm-aurora-2 {
+  animation: smmAuroraFloatAlt 18s ease-in-out infinite;
+}
+
+.smm-shimmer-line {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(167, 139, 250, 0.6) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: smmShimmer 4s linear infinite;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #100D1C;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2E2949;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8B5CF6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .smm-aurora-1,
+  .smm-aurora-2,
+  .smm-shimmer-line {
+    animation: none;
+  }
+  .smm-card-hover,
+  .smm-btn-primary,
+  .gradient-primary {
+    transition: none;
+  }
 }

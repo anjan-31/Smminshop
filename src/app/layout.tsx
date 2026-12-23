@@ -118,7 +118,7 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       className={`${plusJakarta.variable} ${jetbrainsMono.variable} h-full scroll-smooth antialiased`}
     >
-      <body className="min-h-full bg-slate-50 text-slate-900 font-sans selection:bg-indigo-100 selection:text-indigo-900">
+      <body className="min-h-full bg-[#100D1C] text-[#F8FAFC] font-sans selection:bg-[#8B5CF6]/35 selection:text-[#F8FAFC]">
         {gtmId && (
           <>
             <Script

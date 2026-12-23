@@ -50,7 +50,7 @@ export default function OpenGraphImage() {
               alt="IND SMM"
               width={84}
               height={84}
-              style={{ borderRadius: "999px" }}
+              style={{ borderRadius: "18px" }}
             />
           ) : null}
           <div

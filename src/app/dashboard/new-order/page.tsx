@@ -652,17 +652,17 @@ function NewOrderInner({
           {/* Order Form */}
           <form
             onSubmit={handleSubmitOrder}
-            className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 shadow-xs space-y-5 lg:col-span-7"
+            className="min-w-0 rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-6 shadow-xs space-y-3.5 sm:space-y-5 lg:col-span-7"
           >
             <div>
-              <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-slate-500">
+              <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-slate-500 sm:mb-2 sm:text-xs">
                 1. Choose Social Platform
               </label>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-1.5 sm:gap-2">
                 <button
                   type="button"
                   onClick={() => handlePlatformChange("All")}
-                  className={`rounded-xl px-3 py-1.5 text-xs font-bold transition ${
+                  className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition sm:rounded-xl sm:px-3 sm:py-1.5 sm:text-xs ${
                     platform === "All"
                       ? "gradient-primary text-white shadow-xs"
                       : "border border-slate-200 bg-slate-50 text-slate-700 hover:bg-white"
@@ -675,7 +675,7 @@ function NewOrderInner({
                     key={p}
                     type="button"
                     onClick={() => handlePlatformChange(p)}
-                    className={`rounded-xl px-3 py-1.5 text-xs font-bold transition ${
+                    className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition sm:rounded-xl sm:px-3 sm:py-1.5 sm:text-xs ${
                       platform === p
                         ? "gradient-primary text-white shadow-xs"
                         : "border border-slate-200 bg-slate-50 text-slate-700 hover:bg-white"
@@ -689,10 +689,10 @@ function NewOrderInner({
 
             {showServerSelector && (
               <div>
-                <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-slate-500">
+                <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-slate-500 sm:mb-2 sm:text-xs">
                   Choose Server
                 </label>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-1.5 sm:gap-2">
                   {(
                     [
                       { key: "server1", label: "Server 1", has: platformHasServer1 },
@@ -704,7 +704,7 @@ function NewOrderInner({
                       type="button"
                       disabled={!srv.has}
                       onClick={() => handleServerChange(srv.key)}
-                      className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
+                      className={`rounded-lg px-3 py-1.5 text-[11px] font-bold transition sm:rounded-xl sm:px-4 sm:py-2 sm:text-xs ${
                         (platform === "All" ? allServerFilter : server) === srv.key
                           ? "gradient-primary text-white shadow-xs"
                           : srv.has
@@ -721,7 +721,7 @@ function NewOrderInner({
             )}
 
             {platform === "Combo Offer" && (
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-indigo-200 bg-indigo-50/70 px-3.5 py-2.5 text-xs text-indigo-950">
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-indigo-200 bg-indigo-50/70 px-3 py-2 text-xs text-indigo-950 sm:px-3.5 sm:py-2.5">
                 <span>
                   Want automatic Views + Likes matched to your profile&apos;s
                   average views?
@@ -739,7 +739,7 @@ function NewOrderInner({
 
             {categoriesForPlatform.length > 0 && (
               <div>
-                <label className="mb-1.5 block text-xs font-bold text-slate-700">
+                <label className="mb-1 block text-xs font-bold text-slate-700 sm:mb-1.5">
                   2. Category
                 </label>
                 <select
@@ -756,7 +756,7 @@ function NewOrderInner({
                       setQuantity(String(nextFirst.minQuantity));
                     }
                   }}
-                  className="w-full max-w-full min-w-0 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500 focus:bg-white"
+                  className="w-full max-w-full min-w-0 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 outline-none focus:border-indigo-500 focus:bg-white sm:px-3.5 sm:py-2.5 sm:text-sm"
                 >
                   <option value="all">
                   {platform === "All" ? "All Categories" : `All ${platform} Categories`}

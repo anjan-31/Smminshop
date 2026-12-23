@@ -137,26 +137,26 @@ function RegisterFormInner() {
   }
 
   return (
-    <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-5 shadow-xl shadow-slate-900/5 sm:p-9">
+    <div className="w-full max-w-sm rounded-3xl border border-[#A78BFA]/20 bg-[#191629]/92 p-5 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)] backdrop-blur-xl sm:max-w-md sm:p-7">
       <div className="text-center">
         <div className="flex justify-center">
-          <BrandLogo size="lg" />
+          <BrandLogo size="md" variant="dark-bg" showTagline />
         </div>
-        <h1 className="mt-4 text-2xl font-extrabold text-slate-900">
+        <h1 className="mt-3 text-xl font-extrabold tracking-tight text-[#F8FAFC] sm:text-2xl">
           {step === "details"
             ? "Create Free Account"
             : "Verify Mobile Number"}
         </h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-xs text-[#9C9AB8] sm:text-sm">
           {step === "details"
-            ? "Enter your details and mobile number to activate your account."
+            ? "Enter your details and mobile number to activate."
             : otpTargetText || `Enter the 6-digit OTP sent to ${maskedPhone}`}
         </p>
       </div>
 
       {errorMsg && (
-        <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3 text-xs font-medium text-rose-800">
-          <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+        <div className="mt-4 flex items-start gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2.5 text-xs font-medium text-rose-200">
+          <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-rose-400" />
           <span>{errorMsg}</span>
         </div>
       )}
@@ -164,12 +164,12 @@ function RegisterFormInner() {
       {step === "details" ? (
         <>
           {googleEnabled && (
-            <div className="mt-6">
+            <div className="mt-4">
               <a
                 href={`/api/auth/google${
                   referralCode ? `?ref=${encodeURIComponent(referralCode)}` : ""
                 }`}
-                className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 transition hover:bg-slate-50"
+                className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/[0.12] bg-[#100D1C] px-4 py-2 text-xs font-semibold text-[#F8FAFC] transition hover:border-[#A78BFA]/50 hover:bg-[#211D35] sm:py-2.5 sm:text-sm"
               >
                 <svg className="h-4 w-4" viewBox="0 0 24 24">
                   <path
@@ -191,24 +191,24 @@ function RegisterFormInner() {
                 </svg>
                 Sign up with Google
               </a>
-              <div className="relative my-5 text-center">
+              <div className="relative my-3.5 text-center">
                 <div className="absolute inset-0 flex items-center">
-                  <div className="w-full border-t border-slate-200" />
+                  <div className="w-full border-t border-white/[0.08]" />
                 </div>
-                <span className="relative bg-white px-3 text-xs font-medium text-slate-400">
+                <span className="relative bg-[#191629] px-2.5 text-[11px] font-medium text-[#8E8BA8]">
                   or register with mobile OTP
                 </span>
               </div>
             </div>
           )}
 
-          <form onSubmit={handleSendOtp} className="space-y-3.5">
+          <form onSubmit={handleSendOtp} className="space-y-2.5 sm:space-y-3">
             <div>
-              <label className="mb-1 block text-xs font-bold text-slate-700">
+              <label className="mb-1 block text-[11px] font-semibold text-[#C4C2D8]">
                 Full Name
               </label>
               <div className="relative">
-                <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <User className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#7F7C99]" />
                 <input
                   type="text"
                   required
@@ -216,52 +216,52 @@ function RegisterFormInner() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Aarav Sharma"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-4 py-2.5 text-sm outline-none focus:border-indigo-500 focus:bg-white"
+                  className="w-full rounded-xl border border-white/[0.1] bg-[#100D1C] pl-9 pr-3 py-2 text-xs text-[#F8FAFC] placeholder-[#6B6885] outline-none transition focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/25 sm:text-sm"
                 />
               </div>
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-bold text-slate-700">
+              <label className="mb-1 block text-[11px] font-semibold text-[#C4C2D8]">
                 Email Address
               </label>
               <div className="relative">
-                <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <Mail className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#7F7C99]" />
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-4 py-2.5 text-sm outline-none focus:border-indigo-500 focus:bg-white"
+                  className="w-full rounded-xl border border-white/[0.1] bg-[#100D1C] pl-9 pr-3 py-2 text-xs text-[#F8FAFC] placeholder-[#6B6885] outline-none transition focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/25 sm:text-sm"
                 />
               </div>
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-bold text-slate-700">
+              <label className="mb-1 block text-[11px] font-semibold text-[#C4C2D8]">
                 Mobile Number (OTP Verification)
               </label>
               <div className="relative">
-                <Phone className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <Phone className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#7F7C99]" />
                 <input
                   type="tel"
                   required
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+91 9876543210"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-4 py-2.5 text-sm outline-none focus:border-indigo-500 focus:bg-white"
+                  className="w-full rounded-xl border border-white/[0.1] bg-[#100D1C] pl-9 pr-3 py-2 text-xs text-[#F8FAFC] placeholder-[#6B6885] outline-none transition focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/25 sm:text-sm"
                 />
               </div>
             </div>
 
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid grid-cols-2 gap-2.5">
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700">
+                <label className="mb-1 block text-[11px] font-semibold text-[#C4C2D8]">
                   Password
                 </label>
                 <div className="relative">
-                  <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <Lock className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#7F7C99]" />
                   <input
                     type="password"
                     required
@@ -269,54 +269,54 @@ function RegisterFormInner() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Min 8 chars"
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 py-2.5 text-sm outline-none focus:border-indigo-500 focus:bg-white"
+                    className="w-full rounded-xl border border-white/[0.1] bg-[#100D1C] pl-8 pr-2.5 py-2 text-xs text-[#F8FAFC] placeholder-[#6B6885] outline-none transition focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/25 sm:text-sm"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700">
+                <label className="mb-1 block text-[11px] font-semibold text-[#C4C2D8]">
                   Confirm
                 </label>
                 <div className="relative">
-                  <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <Lock className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#7F7C99]" />
                   <input
                     type="password"
                     required
                     minLength={8}
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
-                    placeholder="Repeat password"
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 py-2.5 text-sm outline-none focus:border-indigo-500 focus:bg-white"
+                    placeholder="Repeat"
+                    className="w-full rounded-xl border border-white/[0.1] bg-[#100D1C] pl-8 pr-2.5 py-2 text-xs text-[#F8FAFC] placeholder-[#6B6885] outline-none transition focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/25 sm:text-sm"
                   />
                 </div>
               </div>
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-bold text-slate-700">
+              <label className="mb-1 block text-[11px] font-semibold text-[#C4C2D8]">
                 Referral Code{" "}
-                <span className="font-normal text-slate-400">(Optional)</span>
+                <span className="font-normal text-[#7F7C99]">(Optional)</span>
               </label>
               <div className="relative">
-                <Gift className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <Gift className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#7F7C99]" />
                 <input
                   type="text"
                   value={referralCode}
                   onChange={(e) => setReferralCode(e.target.value.toUpperCase())}
                   placeholder="FRIEND123"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-4 py-2.5 text-sm uppercase outline-none focus:border-indigo-500 focus:bg-white"
+                  className="w-full rounded-xl border border-white/[0.1] bg-[#100D1C] pl-9 pr-3 py-2 text-xs uppercase text-[#F8FAFC] placeholder-[#6B6885] outline-none transition focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/25 sm:text-sm"
                 />
               </div>
             </div>
 
-            <p className="text-[11px] text-slate-500">
+            <p className="pt-0.5 text-[10px] text-[#8E8BA8]">
               By continuing, you agree to our{" "}
-              <Link href="/terms" className="text-indigo-600 underline">
+              <Link href="/terms" className="text-[#A78BFA] underline">
                 Terms
               </Link>{" "}
               and{" "}
-              <Link href="/privacy-policy" className="text-indigo-600 underline">
+              <Link href="/privacy-policy" className="text-[#A78BFA] underline">
                 Privacy Policy
               </Link>
               .
@@ -325,7 +325,7 @@ function RegisterFormInner() {
             <button
               type="submit"
               disabled={loading}
-              className="flex w-full items-center justify-center gap-2 rounded-xl gradient-primary px-5 py-3 text-sm font-bold text-white shadow-md shadow-indigo-500/20 transition hover:opacity-95 disabled:opacity-60"
+              className="smm-btn-primary flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold disabled:opacity-60 sm:py-3 sm:text-sm"
             >
               {loading ? "Sending OTP..." : "Send OTP to Phone"}
               <ArrowRight className="h-4 w-4" />
@@ -333,16 +333,16 @@ function RegisterFormInner() {
           </form>
         </>
       ) : (
-        <form onSubmit={handleVerifyOtp} className="mt-6 space-y-4">
+        <form onSubmit={handleVerifyOtp} className="mt-5 space-y-3.5">
           {devOtpHint && (
-            <div className="rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-900">
+            <div className="rounded-xl border border-amber-400/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
               <strong>Local Dev Mode (SMS Gateway Not Set):</strong> Your test
               OTP is <span className="font-mono font-extrabold">{devOtpHint}</span>
             </div>
           )}
 
           <div>
-            <label className="mb-1.5 block text-xs font-bold text-slate-700">
+            <label className="mb-1.5 block text-xs font-semibold text-[#C4C2D8]">
               6-Digit Mobile OTP
             </label>
             <input
@@ -355,20 +355,20 @@ function RegisterFormInner() {
               value={otp}
               onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
               placeholder="123456"
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-center font-mono text-xl sm:text-2xl font-extrabold tracking-[0.2em] sm:tracking-[0.4em] text-slate-900 outline-none focus:border-indigo-500 focus:bg-white"
+              className="w-full rounded-xl border border-white/[0.12] bg-[#100D1C] px-4 py-2.5 text-center font-mono text-xl font-extrabold tracking-[0.25em] text-[#F8FAFC] outline-none focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/25 sm:text-2xl"
             />
           </div>
 
           <button
             type="submit"
             disabled={loading || otp.length !== 6}
-            className="flex w-full items-center justify-center gap-2 rounded-xl gradient-primary px-5 py-3 text-sm font-bold text-white shadow-md shadow-indigo-500/20 transition hover:opacity-95 disabled:opacity-60"
+            className="smm-btn-primary flex w-full items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold disabled:opacity-60"
           >
             {loading ? "Verifying & Creating Account..." : "Verify OTP & Create Account"}
             <ArrowRight className="h-4 w-4" />
           </button>
 
-          <div className="flex items-center justify-between pt-2 text-xs">
+          <div className="flex items-center justify-between pt-1 text-xs">
             <button
               type="button"
               onClick={() => {
@@ -376,7 +376,7 @@ function RegisterFormInner() {
                 setOtp("");
                 setErrorMsg("");
               }}
-              className="font-semibold text-slate-500 hover:text-slate-800"
+              className="font-medium text-[#A1A1BC] hover:text-[#F8FAFC]"
             >
               Change Number
             </button>
@@ -385,7 +385,7 @@ function RegisterFormInner() {
               type="button"
               disabled={cooldown > 0 || loading}
               onClick={() => handleSendOtp()}
-              className="inline-flex items-center gap-1 font-bold text-indigo-600 disabled:text-slate-400"
+              className="inline-flex items-center gap-1 font-semibold text-[#A78BFA] disabled:text-[#6B6885]"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               {cooldown > 0 ? `Resend in ${cooldown}s` : "Resend OTP"}
@@ -394,9 +394,9 @@ function RegisterFormInner() {
         </form>
       )}
 
-      <p className="mt-5 text-center text-xs text-slate-500">
+      <p className="mt-4 text-center text-xs text-[#9C9AB8]">
         Already registered?{" "}
-        <Link href="/login" className="font-bold text-indigo-600 hover:underline">
+        <Link href="/login" className="font-semibold text-[#A78BFA] hover:underline">
           Sign In
         </Link>
       </p>
@@ -406,12 +406,14 @@ function RegisterFormInner() {
 
 export default function RegisterPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50">
+    <div className="relative min-h-screen flex flex-col bg-[#100D1C] text-[#F8FAFC] overflow-hidden">
+      <div className="pointer-events-none absolute -top-32 left-1/4 h-[360px] w-[360px] rounded-full bg-[#8B5CF6]/20 blur-[120px] smm-aurora-1" />
+      <div className="pointer-events-none absolute bottom-0 right-1/4 h-[300px] w-[300px] rounded-full bg-[#A78BFA]/15 blur-[120px] smm-aurora-2" />
       <Navbar />
-      <main className="flex-1 flex items-center justify-center px-4 py-10">
+      <main className="relative flex-1 flex items-center justify-center px-3 py-6 sm:px-4 sm:py-10">
         <Suspense
           fallback={
-            <div className="h-[480px] w-full max-w-md animate-pulse rounded-3xl bg-slate-200" />
+            <div className="h-[420px] w-full max-w-sm animate-pulse rounded-3xl bg-[#191629] sm:max-w-md" />
           }
         >
           <RegisterFormInner />

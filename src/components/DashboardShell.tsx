@@ -181,10 +181,10 @@ export function DashboardShell({
 
   if (loading || !user || !wallet) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50">
+      <div className="flex min-h-screen items-center justify-center bg-[#100D1C]">
         <div className="flex flex-col items-center gap-3">
-          <div className="h-10 w-10 animate-spin rounded-full border-4 border-indigo-200 border-t-indigo-600" />
-          <p className="text-sm font-medium text-slate-500">
+          <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#8B5CF6]/25 border-t-[#8B5CF6]" />
+          <p className="text-sm font-medium text-[#A1A1BC]">
             Loading your workspace...
           </p>
         </div>
@@ -198,39 +198,39 @@ export function DashboardShell({
       {sidebarOpen && (
         <div
           onClick={() => setSidebarOpen(false)}
-          className="fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-xs lg:hidden"
+          className="fixed inset-0 z-40 bg-[#0B0914]/70 backdrop-blur-xs lg:hidden"
         />
       )}
 
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-64 border-r border-slate-200 bg-white flex flex-col transition-transform lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 w-64 border-r border-[#A78BFA]/15 bg-[#100D1C] text-[#F8FAFC] flex flex-col transition-transform lg:static lg:translate-x-0 ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3.5">
+        <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-3.5">
           <Link href="/" className="flex items-center gap-2">
-            <BrandLogo alt={siteName} size="md" />
+            <BrandLogo alt={siteName} size="md" variant="dark-bg" />
           </Link>
           <button
             type="button"
             onClick={() => setSidebarOpen(false)}
-            className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 lg:hidden"
+            className="rounded-lg p-1 text-[#A1A1BC] hover:bg-white/[0.08] hover:text-[#F8FAFC] lg:hidden"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="mx-4 mt-4 rounded-2xl gradient-primary p-4 text-white shadow-md shadow-indigo-500/20">
-          <div className="text-[11px] font-medium text-indigo-100">
+        <div className="mx-4 mt-4 rounded-2xl border border-[#A78BFA]/30 bg-gradient-to-br from-[#8B5CF6] via-[#7C3AED] to-[#5B21B6] p-4 text-[#F8FAFC] shadow-[0_14px_30px_-10px_rgba(139,92,246,0.6)]">
+          <div className="text-[11px] font-medium text-violet-100/90">
             Available Wallet
           </div>
-          <div className="mt-0.5 text-2xl font-extrabold">
+          <div className="mt-0.5 font-mono text-2xl font-extrabold">
             {formatInr(wallet.balance)}
           </div>
           <Link
             href="/dashboard/add-funds"
-            className="mt-3 block rounded-xl bg-white/15 px-3 py-1.5 text-center text-xs font-bold text-white backdrop-blur hover:bg-white/25"
+            className="mt-3 block rounded-xl bg-white/15 px-3 py-1.5 text-center text-xs font-bold text-[#F8FAFC] backdrop-blur transition hover:bg-white/25"
           >
             + Add Funds (UPI)
           </Link>
@@ -244,15 +244,15 @@ export function DashboardShell({
                 key={item.href}
                 href={item.href}
                 onClick={() => setSidebarOpen(false)}
-                className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition ${
+                className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
                   active
-                    ? "bg-indigo-50 text-indigo-700"
-                    : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                    ? "bg-[#8B5CF6]/20 text-[#F8FAFC] shadow-[inset_0_0_0_1px_rgba(167,139,250,0.3)]"
+                    : "text-[#A8A6C2] hover:bg-[#191629] hover:text-[#F8FAFC]"
                 }`}
               >
                 <item.icon
                   className={`h-4 w-4 ${
-                    active ? "text-indigo-600" : "text-slate-400"
+                    active ? "text-[#A78BFA]" : "text-[#7F7C99]"
                   }`}
                 />
                 {item.label}
@@ -263,19 +263,19 @@ export function DashboardShell({
           {user.role === "admin" && (
             <Link
               href="/admin"
-              className="mt-3 flex items-center gap-3 rounded-xl border border-indigo-200 bg-indigo-50/60 px-3.5 py-2.5 text-sm font-bold text-indigo-700 hover:bg-indigo-100"
+              className="mt-3 flex items-center gap-3 rounded-xl border border-[#A78BFA]/30 bg-[#8B5CF6]/15 px-3.5 py-2.5 text-sm font-bold text-[#DDD6FE] transition hover:bg-[#8B5CF6]/25"
             >
-              <Shield className="h-4 w-4" />
+              <Shield className="h-4 w-4 text-[#A78BFA]" />
               Admin Console
             </Link>
           )}
         </nav>
 
-        <div className="border-t border-slate-100 p-3">
+        <div className="border-t border-white/[0.08] p-3">
           <button
             type="button"
             onClick={handleLogout}
-            className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-rose-600 transition hover:bg-rose-50"
+            className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-rose-400 transition hover:bg-rose-500/10 hover:text-rose-300"
           >
             <LogOut className="h-4 w-4" />
             Logout
@@ -285,19 +285,19 @@ export function DashboardShell({
 
       {/* Main Content */}
       <div className="flex flex-1 flex-col min-w-0">
-        <header className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-slate-200 bg-white/90 px-4 py-3 backdrop-blur-md sm:px-6">
+        <header className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-[#A78BFA]/15 bg-[#191629]/95 px-4 py-3 text-[#F8FAFC] backdrop-blur-md sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="shrink-0 rounded-xl border border-slate-200 p-2 text-slate-600 lg:hidden"
+              className="shrink-0 rounded-xl border border-white/[0.12] bg-[#100D1C] p-2 text-[#F8FAFC] hover:border-[#8B5CF6]/60 lg:hidden"
               aria-label="Open menu"
             >
               <Menu className="h-5 w-5" />
             </button>
             <div className="min-w-0 sm:hidden">
-              <div className="text-[11px] font-semibold text-slate-500">Wallet</div>
-              <div className="truncate text-sm font-extrabold text-slate-900">
+              <div className="text-[11px] font-medium text-[#A1A1BC]">Wallet</div>
+              <div className="truncate font-mono text-sm font-extrabold text-[#F8FAFC]">
                 {formatInr(wallet.balance)}
               </div>
             </div>
@@ -307,8 +307,8 @@ export function DashboardShell({
             >
               <UserAvatar src={user.avatarUrl} name={user.name} size="sm" />
               <div className="min-w-0">
-                <div className="text-xs text-slate-500">Signed in as</div>
-                <div className="truncate text-sm font-bold text-slate-900 group-hover:text-indigo-700">
+                <div className="text-xs text-[#9C9AB8]">Signed in as</div>
+                <div className="truncate text-sm font-bold text-[#F8FAFC] group-hover:text-[#A78BFA]">
                   {user.name}
                 </div>
               </div>
@@ -318,7 +318,7 @@ export function DashboardShell({
           <div className="flex items-center gap-2 sm:gap-3">
             <Link
               href="/services"
-              className="hidden rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50 sm:inline-flex"
+              className="hidden rounded-xl border border-white/[0.12] bg-[#100D1C] px-3 py-1.5 text-xs font-semibold text-[#DDD6FE] transition hover:border-[#8B5CF6]/60 hover:text-[#F8FAFC] sm:inline-flex"
             >
               Services List
             </Link>
@@ -326,7 +326,7 @@ export function DashboardShell({
             <Link
               href="/dashboard/settings"
               aria-label="Account profile & settings"
-              className="shrink-0 rounded-full ring-1 ring-slate-200 hover:ring-indigo-400 transition sm:hidden"
+              className="shrink-0 rounded-full ring-1 ring-[#A78BFA]/30 hover:ring-[#8B5CF6] transition sm:hidden"
             >
               <UserAvatar src={user.avatarUrl} name={user.name} size="sm" />
             </Link>
@@ -335,7 +335,7 @@ export function DashboardShell({
               <button
                 type="button"
                 onClick={openNotifications}
-                className="relative rounded-xl border border-slate-200 bg-white p-2 text-slate-600 hover:bg-slate-50"
+                className="relative rounded-xl border border-white/[0.12] bg-[#100D1C] p-2 text-[#DDD6FE] transition hover:border-[#8B5CF6]/60 hover:text-[#F8FAFC]"
                 aria-label="Notifications"
               >
                 <Bell className="h-5 w-5" />
@@ -347,15 +347,15 @@ export function DashboardShell({
               </button>
 
               {notifOpen && (
-                <div className="absolute right-0 mt-2 w-[calc(100vw-2rem)] max-w-80 sm:w-80 rounded-2xl border border-slate-200 bg-white p-3 shadow-xl z-50">
-                  <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                    <span className="text-xs font-bold text-slate-900">
+                <div className="absolute right-0 mt-2 w-[calc(100vw-2rem)] max-w-80 sm:w-80 rounded-2xl border border-[#A78BFA]/20 bg-[#191629] p-3 text-[#F8FAFC] shadow-2xl z-50">
+                  <div className="flex items-center justify-between border-b border-white/[0.08] pb-2">
+                    <span className="text-xs font-bold text-[#F8FAFC]">
                       Notifications
                     </span>
                     <button
                       type="button"
                       onClick={markAllRead}
-                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 hover:underline"
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#A78BFA] hover:underline"
                     >
                       <CheckCheck className="h-3.5 w-3.5" />
                       Mark all read
@@ -363,7 +363,7 @@ export function DashboardShell({
                   </div>
                   <div className="mt-2 max-h-72 space-y-2 overflow-y-auto">
                     {notifications.length === 0 ? (
-                      <p className="py-6 text-center text-xs text-slate-500">
+                      <p className="py-6 text-center text-xs text-[#9C9AB8]">
                         No notifications yet.
                       </p>
                     ) : (
@@ -371,12 +371,14 @@ export function DashboardShell({
                         <div
                           key={n._id}
                           className={`rounded-xl p-2.5 text-xs ${
-                            n.isRead ? "bg-slate-50" : "bg-indigo-50/70"
+                            n.isRead
+                              ? "bg-[#100D1C]/70"
+                              : "border border-[#8B5CF6]/30 bg-[#8B5CF6]/15"
                           }`}
                         >
-                          <div className="font-bold text-slate-900">{n.title}</div>
-                          <p className="mt-0.5 text-slate-600">{n.message}</p>
-                          <div className="mt-1 text-[10px] text-slate-400">
+                          <div className="font-bold text-[#F8FAFC]">{n.title}</div>
+                          <p className="mt-0.5 text-[#B4B2CC]">{n.message}</p>
+                          <div className="mt-1 text-[10px] text-[#7F7C99]">
                             {formatDateTime(n.createdAt)}
                           </div>
                         </div>
@@ -404,7 +406,7 @@ export function DashboardShell({
           </div>
         )}
 
-        <main className="flex-1 min-w-0 p-3.5 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
+        <main className="flex-1 min-w-0 p-3 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto text-slate-900">
           {!user.phone && (
             <CompletePhoneModal
               userEmail={user.email}

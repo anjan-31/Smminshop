@@ -308,8 +308,35 @@ export function PlatformIcon({
   }
 }
 
-export function PlatformBadge({ platform }: { platform: string }) {
-  const style = PLATFORM_STYLES[platform] || PLATFORM_STYLES.Other;
+const PLATFORM_DARK_STYLES: Record<
+  string,
+  { bg: string; text: string; border: string }
+> = {
+  Instagram: { bg: "bg-pink-500/12", text: "text-pink-300", border: "border-pink-400/25" },
+  YouTube: { bg: "bg-red-500/12", text: "text-red-300", border: "border-red-400/25" },
+  Facebook: { bg: "bg-blue-500/12", text: "text-blue-300", border: "border-blue-400/25" },
+  Telegram: { bg: "bg-sky-500/12", text: "text-sky-300", border: "border-sky-400/25" },
+  TikTok: { bg: "bg-white/10", text: "text-slate-100", border: "border-white/20" },
+  "Twitter/X": { bg: "bg-zinc-500/15", text: "text-zinc-200", border: "border-zinc-400/25" },
+  LinkedIn: { bg: "bg-sky-500/12", text: "text-sky-200", border: "border-sky-400/25" },
+  Snapchat: { bg: "bg-yellow-500/12", text: "text-yellow-200", border: "border-yellow-400/25" },
+  Spotify: { bg: "bg-emerald-500/12", text: "text-emerald-300", border: "border-emerald-400/25" },
+  Pinterest: { bg: "bg-rose-500/12", text: "text-rose-300", border: "border-rose-400/25" },
+  "Combo Offer": { bg: "bg-amber-500/12", text: "text-amber-300", border: "border-amber-400/25" },
+  "Best Service": { bg: "bg-emerald-500/12", text: "text-emerald-300", border: "border-emerald-400/25" },
+  "Instagram Comment": { bg: "bg-fuchsia-500/12", text: "text-fuchsia-300", border: "border-fuchsia-400/25" },
+  Other: { bg: "bg-[#8B5CF6]/15", text: "text-[#A78BFA]", border: "border-[#A78BFA]/25" },
+};
+
+export function PlatformBadge({
+  platform,
+  variant = "light",
+}: {
+  platform: string;
+  variant?: "light" | "dark";
+}) {
+  const palette = variant === "dark" ? PLATFORM_DARK_STYLES : PLATFORM_STYLES;
+  const style = palette[platform] || palette.Other;
   return (
     <span
       className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${style.bg} ${style.text} ${style.border}`}
