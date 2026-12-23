@@ -204,16 +204,16 @@ export default function AddFundsPage() {
               showToast(
                 verifyData.error ||
                   "Verification pending webhook confirmation.",
-                "info"
+                "error"
               );
             }
+            setProcessing(false);
             await Promise.all([loadData(), refreshMe()]);
           } catch {
             showToast(
               "Awaiting Razorpay webhook verification. Balance updates automatically once confirmed.",
               "info"
             );
-          } finally {
             setProcessing(false);
           }
         },

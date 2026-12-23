@@ -91,11 +91,15 @@ export function verifyRazorpayCheckoutSignature(params: {
 }): boolean {
   const secret = process.env.RAZORPAY_KEY_SECRET?.trim();
   if (!secret) return false;
+  const orderId = String(params.razorpayOrderId || "").trim();
+  const paymentId = String(params.razorpayPaymentId || "").trim();
+  const signature = String(params.razorpaySignature || "").trim().toLowerCase();
+  if (!orderId || !paymentId || !signature) return false;
   const expected = crypto
     .createHmac("sha256", secret)
-    .update(`${params.razorpayOrderId}|${params.razorpayPaymentId}`)
+    .update(`${orderId}|${paymentId}`)
     .digest("hex");
-  return safeEqual(expected, params.razorpaySignature);
+  return safeEqual(expected, signature);
 }
 
 export function verifyRazorpayWebhookSignature(

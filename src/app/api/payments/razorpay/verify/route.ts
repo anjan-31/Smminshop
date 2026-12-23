@@ -73,19 +73,33 @@ export async function POST(req: NextRequest) {
     });
 
     if (!sigValid) {
-      return NextResponse.json(
-        { error: "Payment signature verification failed." },
-        { status: 400 }
+      console.warn(
+        "[Razorpay:Verify] Checkout signature mismatch; falling back to authoritative server-to-server Razorpay API verification.",
+        { orderId: razorpay_order_id, paymentId: razorpay_payment_id }
       );
     }
 
-    // Step 2: Server-to-server Razorpay API verification (NEVER trust frontend success alone)
+    // Step 2: Authoritative server-to-server Razorpay API verification (NEVER trust frontend success alone)
     const remotePayment = await fetchRazorpayPayment(razorpay_payment_id);
-    if (
-      remotePayment.order_id !== razorpay_order_id ||
-      remotePayment.currency !== "INR" ||
-      remotePayment.status !== "captured"
-    ) {
+    if (remotePayment.order_id !== razorpay_order_id) {
+      return NextResponse.json(
+        { error: "Payment order ID mismatch. Verification rejected." },
+        { status: 400 }
+      );
+    }
+    if (remotePayment.currency !== "INR") {
+      return NextResponse.json(
+        { error: "Invalid payment currency." },
+        { status: 400 }
+      );
+    }
+    if (remotePayment.status !== "captured") {
+      if (!sigValid && remotePayment.status === "failed") {
+        return NextResponse.json(
+          { error: "Payment signature verification failed." },
+          { status: 400 }
+        );
+      }
       return NextResponse.json(
         {
           error: `Payment is currently "${remotePayment.status}". Funds will be credited automatically once captured via Razorpay webhook.`,
