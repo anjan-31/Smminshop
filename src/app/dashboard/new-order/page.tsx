@@ -191,19 +191,41 @@ function NewOrderInner({
   }, [servicesForPlatformAndServer]);
 
   const servicesForSelection = useMemo(() => {
-    const q = svcSearch.trim().toLowerCase();
+    const raw = svcSearch.trim();
+    const q = raw.toLowerCase();
+    const cleanIdQuery = q.replace(/^#/, "");
+
+    if (q) {
+      // Search across ALL providers, servers, platforms & categories
+      const matches = services.filter((s) => {
+        const idStr = String(s.serviceId);
+        return (
+          idStr === cleanIdQuery ||
+          idStr.includes(cleanIdQuery) ||
+          s.name.toLowerCase().includes(q) ||
+          s.platform.toLowerCase().includes(q) ||
+          (s.categoryId?.name || "").toLowerCase().includes(q)
+        );
+      });
+      // Exact serviceId match always comes first
+      matches.sort((a, b) => {
+        const aExact = String(a.serviceId) === cleanIdQuery ? 1 : 0;
+        const bExact = String(b.serviceId) === cleanIdQuery ? 1 : 0;
+        if (aExact !== bExact) return bExact - aExact;
+        const aStarts = String(a.serviceId).startsWith(cleanIdQuery) ? 1 : 0;
+        const bStarts = String(b.serviceId).startsWith(cleanIdQuery) ? 1 : 0;
+        return bStarts - aStarts;
+      });
+      return matches;
+    }
+
     return servicesForPlatformAndServer.filter((s) => {
       if (categoryId !== "all" && s.categoryId?._id !== categoryId) {
         return false;
       }
-      if (!q) return true;
-      return (
-        String(s.serviceId).includes(q) ||
-        s.name.toLowerCase().includes(q) ||
-        s.platform.toLowerCase().includes(q)
-      );
+      return true;
     });
-  }, [servicesForPlatformAndServer, categoryId, svcSearch]);
+  }, [services, servicesForPlatformAndServer, categoryId, svcSearch]);
 
   const activeService = useMemo(() => {
     return (
@@ -242,6 +264,24 @@ function NewOrderInner({
     ? roundInr(appliedCoupon.discount * linkCount, 4)
     : 0;
   const finalTotal = roundInr(unitTotal * linkCount, 4);
+
+  function handleGlobalSearchChange(value: string) {
+    setSvcSearch(value);
+    const q = value.trim().toLowerCase().replace(/^#/, "");
+    if (!q) return;
+    const exactMatch = services.find((s) => String(s.serviceId) === q);
+    if (exactMatch) {
+      setPlatform(exactMatch.platform);
+      if (exactMatch.server === "server1" || exactMatch.server === "server2") {
+        setServer(exactMatch.server);
+        setAllServerFilter(null);
+      }
+      setCategoryId("all");
+      setSelectedServiceId(exactMatch._id);
+      setQuantity(String(exactMatch.minQuantity));
+      setAppliedCoupon(null);
+    }
+  }
 
   function handlePlatformChange(nextPlatform: string) {
     setPlatform(nextPlatform);
@@ -655,6 +695,111 @@ function NewOrderInner({
             onSubmit={handleSubmitOrder}
             className="min-w-0 rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-6 shadow-xs space-y-3.5 sm:space-y-5 lg:col-span-7"
           >
+            {/* Global Search Box — Top of form, searches across ALL providers & servers */}
+            <div>
+              <div className="mb-1.5 flex items-center justify-between gap-2">
+                <label
+                  htmlFor="global-service-search"
+                  className="block text-[11px] font-bold uppercase tracking-wider text-indigo-700 sm:text-xs"
+                >
+                  Quick Search (Any Provider Service ID / Name)
+                </label>
+                {svcSearch.trim() && (
+                  <button
+                    type="button"
+                    onClick={() => setSvcSearch("")}
+                    className="text-[11px] font-semibold text-slate-500 hover:text-indigo-700"
+                  >
+                    Clear
+                  </button>
+                )}
+              </div>
+              <div className="relative">
+                <Search
+                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-indigo-500"
+                />
+                <input
+                  id="global-service-search"
+                  type="text"
+                  value={svcSearch}
+                  onChange={(e) => handleGlobalSearchChange(e.target.value)}
+                  placeholder="Enter any Service ID (e.g. 6290) or service name..."
+                  className="w-full rounded-xl border border-indigo-200 bg-indigo-50/40 pl-10 pr-4 py-2.5 text-xs text-slate-900 placeholder-slate-500 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-200 sm:text-sm"
+                />
+              </div>
+              {svcSearch.trim() && (
+                <div className="mt-2">
+                  <p className="mb-1.5 text-[11px] font-medium text-slate-600">
+                    {servicesForSelection.length === 0
+                      ? "No matching service found across all providers."
+                      : `Found ${servicesForSelection.length} matching service${servicesForSelection.length === 1 ? "" : "s"} across all providers — tap to select:`}
+                  </p>
+                  {servicesForSelection.length > 0 && (
+                    <div className="max-h-60 overflow-y-auto rounded-xl border border-indigo-200 bg-white shadow-sm divide-y divide-slate-100">
+                      {servicesForSelection.slice(0, 15).map((svc) => {
+                        const rate = getServiceDisplayRate(svc);
+                        const isSelected = activeService?._id === svc._id;
+                        return (
+                          <button
+                            key={svc._id}
+                            type="button"
+                            onClick={() => {
+                              setPlatform(svc.platform);
+                              if (svc.server === "server1" || svc.server === "server2") {
+                                setServer(svc.server);
+                                setAllServerFilter(null);
+                              }
+                              setCategoryId("all");
+                              setSelectedServiceId(svc._id);
+                              setQuantity(String(svc.minQuantity));
+                              setAppliedCoupon(null);
+                            }}
+                            className={`flex w-full items-start justify-between gap-2.5 px-3 py-2.5 text-left transition ${
+                              isSelected
+                                ? "bg-indigo-50/90"
+                                : "hover:bg-slate-50"
+                            }`}
+                          >
+                            <div className="min-w-0 flex-1">
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <span className="rounded bg-indigo-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-indigo-800">
+                                  #{svc.serviceId}
+                                </span>
+                                <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-700">
+                                  {svc.platform}
+                                </span>
+                                {svc.server === "server1" || svc.server === "server2" ? (
+                                  <span className="text-[10px] font-medium text-slate-500">
+                                    {svc.server === "server1" ? "Server 1" : "Server 2"}
+                                  </span>
+                                ) : null}
+                              </div>
+                              <p className="mt-1 text-xs font-semibold leading-snug text-slate-900 line-clamp-2">
+                                {svc.name}
+                              </p>
+                            </div>
+                            <div className="shrink-0 text-right">
+                              <div className="font-mono text-xs font-bold text-indigo-700">
+                                {formatPrice(rate.price)}
+                              </div>
+                              <div className="text-[10px] text-slate-500">
+                                {rate.shortLabel}
+                              </div>
+                              {isSelected && (
+                                <div className="mt-0.5 text-[10px] font-bold text-emerald-700">
+                                  Selected ✓
+                                </div>
+                              )}
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
             <div>
               <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-slate-500 sm:mb-2 sm:text-xs">
                 1. Choose Social Platform
@@ -775,23 +920,11 @@ function NewOrderInner({
               <label className="mb-1.5 block text-xs font-bold text-slate-700">
                 3. Select Service
               </label>
-              <div className="relative">
-                <Search
-                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
-                />
-                <input
-                  type="text"
-                  value={svcSearch}
-                  onChange={(e) => setSvcSearch(e.target.value)}
-                  placeholder="Search service by ID or name..."
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-4 py-2.5 text-sm outline-none focus:border-indigo-500 focus:bg-white"
-                />
-              </div>
               <select
                 required
                 value={activeService ? activeService._id : ""}
                 onChange={(e) => handleServiceChange(e.target.value)}
-                className="w-full max-w-full min-w-0 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500 focus:bg-white"
+                className="w-full max-w-full min-w-0 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-indigo-500 focus:bg-white"
               >
                 {servicesForSelection.length === 0 ? (
                   <option value="">No active services in this category</option>
