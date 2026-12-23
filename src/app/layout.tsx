@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import { ToastProvider } from "@/components/ToastProvider";
+import { CurrencyProvider } from "@/components/CurrencyProvider";
 import { AnalyticsScripts } from "@/components/AnalyticsScripts";
 import { LiveRecentOrders } from "@/components/LiveRecentOrders";
 import { WhatsAppFloatButton } from "@/components/WhatsAppFloatButton";
@@ -147,7 +148,9 @@ export default function RootLayout({
           </>
         )}
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
-        <ToastProvider>{children}</ToastProvider>
+        <CurrencyProvider>
+          <ToastProvider>{children}</ToastProvider>
+        </CurrencyProvider>
         <Script
           id="adsbygoogle"
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9653363475199270"

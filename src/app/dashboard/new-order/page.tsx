@@ -22,10 +22,10 @@ import { PlatformBadge } from "@/components/PlatformBadge";
 import { SmartComboWidget } from "@/components/SmartComboWidget";
 import { StatusBadge } from "@/components/StatusBadge";
 import { useToast } from "@/components/ToastProvider";
+import { useCurrency } from "@/components/CurrencyProvider";
 import { trackEvent } from "@/lib/analytics";
 import {
   calculateOrderPrice,
-  formatInr,
   formatNumber,
   getServiceDisplayRate,
   isServiceRefillEnabled,
@@ -60,6 +60,7 @@ function NewOrderInner({
   balance: number;
   refreshMe: () => Promise<void>;
 }) {
+  const { formatPrice } = useCurrency();
   const searchParams = useSearchParams();
   const preselectedServiceId = searchParams.get("serviceId");
   const initialTab = searchParams.get("tab") === "smart-combo" ? "smart_combo" : "standard";
@@ -626,12 +627,12 @@ function NewOrderInner({
                 {(placedOrder.ordersCount ?? 1) > 1
                   ? `Orders ${placedOrder.orderNumbers?.map((n) => `#${n}`).join(", ")} · ${
                       placedOrder.serviceName
-                    } · Total Charged ${formatInr(
+                    } · Total Charged ${formatPrice(
                       placedOrder.totalCharged ?? placedOrder.totalPrice
                     )}`
                   : `${placedOrder.serviceName} · Qty ${formatNumber(
                       placedOrder.quantity
-                    )} · Charged ${formatInr(placedOrder.totalPrice)}`}
+                    )} · Charged ${formatPrice(placedOrder.totalPrice)}`}
               </p>
             </div>
           </div>
@@ -798,8 +799,8 @@ function NewOrderInner({
                     servicesForSelection.map((svc) => {
                       const rate = getServiceDisplayRate(svc);
                       const displayRate = rate.isFixedPackage
-                        ? `${formatInr(rate.price)} ${rate.shortLabel}`
-                        : `${formatInr(rate.price)}${rate.shortLabel}`;
+                        ? `${formatPrice(rate.price)} ${rate.shortLabel}`
+                        : `${formatPrice(rate.price)}${rate.shortLabel}`;
                       return (
                         <option key={svc._id} value={svc._id}>
                           #{svc.serviceId} {svc.name} ({displayRate})
@@ -1080,7 +1081,7 @@ function NewOrderInner({
                 <span>
                   Subtotal{linkCount > 1 ? ` (${linkCount} links)` : ""}
                 </span>
-                <span>{formatInr(totalSubtotal)}</span>
+                <span>{formatPrice(totalSubtotal)}</span>
               </div>
               {appliedCoupon && (
                 <div className="flex justify-between text-emerald-700 font-semibold">
@@ -1088,20 +1089,20 @@ function NewOrderInner({
                     Coupon ({appliedCoupon.code}
                     {linkCount > 1 ? ` × ${linkCount}` : ""})
                   </span>
-                  <span>-{formatInr(totalDiscount)}</span>
+                  <span>-{formatPrice(totalDiscount)}</span>
                 </div>
               )}
               <div className="flex justify-between border-t border-slate-200 pt-2 text-base font-extrabold text-slate-900">
                 <span>
                   Total Charge{linkCount > 1 ? ` (${linkCount} orders)` : ""}
                 </span>
-                <span>{formatInr(finalTotal)}</span>
+                <span>{formatPrice(finalTotal)}</span>
               </div>
               {balance < finalTotal && (
                 <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700">
                   <span className="inline-flex items-center gap-1.5">
                     <AlertCircle className="h-4 w-4 shrink-0" />
-                    Insufficient balance ({formatInr(balance)})
+                    Insufficient balance ({formatPrice(balance)})
                   </span>
                   <Link href="/dashboard/add-funds" className="underline shrink-0">
                     Add Funds
@@ -1119,8 +1120,8 @@ function NewOrderInner({
               {submitting
                 ? "Processing Order..."
                 : linkCount > 1
-                ? `Confirm ${linkCount} Orders (${formatInr(finalTotal)})`
-                : `Confirm Order (${formatInr(finalTotal)})`}
+                ? `Confirm ${linkCount} Orders (${formatPrice(finalTotal)})`
+                : `Confirm Order (${formatPrice(finalTotal)})`}
             </button>
           </form>
 
@@ -1152,7 +1153,7 @@ function NewOrderInner({
                               : "Price / 1,000"}
                           </div>
                           <div className="mt-1 text-base font-extrabold text-slate-900">
-                            {formatInr(activeRate.price)}
+                            {formatPrice(activeRate.price)}
                           </div>
                         </div>
                         <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-3">

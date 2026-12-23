@@ -27,12 +27,12 @@ import {
 } from "lucide-react";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
+import { useCurrency } from "./CurrencyProvider";
 import { PlatformBadge, PlatformIcon } from "./PlatformBadge";
 import { buildWhatsappHref, WhatsAppIcon } from "./WhatsAppIcon";
 import { BLOG_POSTS } from "@/lib/blogData";
 import { getSlugForPlatform } from "@/lib/platformsSeo";
 import {
-  formatInr,
   getServiceDisplayRate,
   isServiceRefillEnabled,
   SUPPORTED_PLATFORMS,
@@ -114,6 +114,7 @@ export function LandingPageClient({
   ytBonusInr?: number;
   faqs?: { q: string; a: string }[];
 }) {
+  const { formatPrice, currency } = useCurrency();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [selectedPlatform, setSelectedPlatform] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -222,7 +223,7 @@ export function LandingPageClient({
                   </span>
                   <span className="hidden text-[#A78BFA]/60 sm:inline">|</span>
                   <span className="inline-flex shrink-0 items-center rounded-full border border-[#10B981]/40 bg-[#10B981]/20 px-2 py-0.5 font-mono text-[10px] font-bold text-[#34D399] sm:text-[11px]">
-                    Starting ₹0.12
+                    Starting {currency === "INR" ? "₹0.12" : formatPrice(0.12)}
                   </span>
                 </div>
 
@@ -415,7 +416,7 @@ export function LandingPageClient({
                                   Rate {getServiceDisplayRate(heroService).unitLabel}
                                 </p>
                                 <p className="mt-1 font-mono text-lg font-bold text-[#F8FAFC]">
-                                  {formatInr(getServiceDisplayRate(heroService).price)}
+                                  {formatPrice(getServiceDisplayRate(heroService).price)}
                                 </p>
                               </div>
                               <div className="rounded-xl border border-white/[0.06] bg-[#191629] p-3">
@@ -509,8 +510,8 @@ export function LandingPageClient({
                   label: "Starting Rate",
                   value:
                     lowestDisplayRate !== null
-                      ? formatInr(lowestDisplayRate)
-                      : "₹1+",
+                      ? formatPrice(lowestDisplayRate)
+                      : `${formatPrice(1)}+`,
                   sub: "Direct INR billing",
                   icon: Gauge,
                   accent: "text-[#10B981]",
@@ -729,7 +730,7 @@ export function LandingPageClient({
                               Rate {rate.unitLabel}
                             </p>
                             <p className="font-mono text-xs font-bold text-[#F8FAFC] sm:mt-0.5 sm:text-xl">
-                              {formatInr(rate.price)}
+                              {formatPrice(rate.price)}
                             </p>
                           </div>
 

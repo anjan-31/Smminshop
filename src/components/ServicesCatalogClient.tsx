@@ -12,10 +12,10 @@ import {
 } from "lucide-react";
 import { PlatformBadge, PlatformIcon } from "./PlatformBadge";
 import { StatusBadge } from "./StatusBadge";
+import { useCurrency } from "./CurrencyProvider";
 import { getSlugForPlatform } from "@/lib/platformsSeo";
 import { PublicServiceDTO } from "@/lib/catalog";
 import {
-  formatInr,
   formatNumber,
   getServiceDisplayRate,
   isServiceRefillEnabled,
@@ -35,6 +35,7 @@ export function ServicesCatalogClient({
   lockPlatform?: boolean;
   initialQuery?: string;
 }) {
+  const { formatPrice } = useCurrency();
   const [search, setSearch] = useState(initialQuery);
   const [refillOnly, setRefillOnly] = useState(false);
   const [statusFilter, setStatusFilter] = useState("all");
@@ -237,7 +238,7 @@ export function ServicesCatalogClient({
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600">
                     <span className="font-extrabold text-slate-900">
                       {rate.isFixedPackage ? "Package " : "Rate / 1K "}
-                      {formatInr(rate.price)}
+                      {formatPrice(rate.price)}
                       {rate.isFixedPackage && (
                         <span className="ml-1 text-[10px] font-semibold text-indigo-600">
                           / pkg
@@ -333,7 +334,7 @@ export function ServicesCatalogClient({
                         #{svc.serviceId}
                       </td>
                       <td className="px-4 py-4 font-extrabold text-slate-900 whitespace-nowrap">
-                        {formatInr(rate.price)}
+                        {formatPrice(rate.price)}
                         {rate.isFixedPackage && (
                           <span className="ml-1 text-[11px] font-semibold text-indigo-600">
                             / pkg

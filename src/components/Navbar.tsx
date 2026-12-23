@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Menu, X, LayoutDashboard, ArrowUpRight, Shield } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 import { UserAvatar } from "./UserAvatar";
+import { CurrencySwitcher } from "./CurrencySwitcher";
 
 interface NavAuthUser {
   role: "user" | "admin";
@@ -106,6 +107,7 @@ export function Navbar({ siteName = "SMMin" }: { siteName?: string }) {
 
         {/* Right Actions */}
         <div className="hidden items-center gap-2.5 lg:flex">
+          <CurrencySwitcher />
           {authUser ? (
             <>
               {authUser.role === "admin" && (
@@ -153,21 +155,24 @@ export function Navbar({ siteName = "SMMin" }: { siteName?: string }) {
           )}
         </div>
 
-        {/* Mobile Menu Toggle */}
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.1] bg-[#191629] text-[#F8FAFC] transition hover:border-[#8B5CF6]/50 lg:hidden"
-          aria-label={open ? "Close main menu" : "Open main menu"}
-          aria-expanded={open}
-          aria-controls="mobile-main-menu"
-        >
-          {open ? (
-            <X aria-hidden="true" className="h-5 w-5" />
-          ) : (
-            <Menu aria-hidden="true" className="h-5 w-5" />
-          )}
-        </button>
+        {/* Mobile Controls */}
+        <div className="flex items-center gap-2 lg:hidden">
+          <CurrencySwitcher compact />
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.1] bg-[#191629] text-[#F8FAFC] transition hover:border-[#8B5CF6]/50"
+            aria-label={open ? "Close main menu" : "Open main menu"}
+            aria-expanded={open}
+            aria-controls="mobile-main-menu"
+          >
+            {open ? (
+              <X aria-hidden="true" className="h-5 w-5" />
+            ) : (
+              <Menu aria-hidden="true" className="h-5 w-5" />
+            )}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Drawer */}

@@ -22,6 +22,8 @@ import {
 } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 import { UserAvatar } from "./UserAvatar";
+import { CurrencySwitcher } from "./CurrencySwitcher";
+import { useCurrency } from "./CurrencyProvider";
 import { CompletePhoneModal } from "./CompletePhoneModal";
 import { InstagramFollowModal } from "./InstagramFollowModal";
 import { YoutubeSubscribeModal } from "./YoutubeSubscribeModal";
@@ -77,6 +79,7 @@ export function DashboardShell({
   const router = useRouter();
   const { showToast } = useToast();
 
+  const { formatPrice } = useCurrency();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const [igModalOpen, setIgModalOpen] = useState(false);
@@ -226,7 +229,7 @@ export function DashboardShell({
             Available Wallet
           </div>
           <div className="mt-0.5 font-mono text-2xl font-extrabold">
-            {formatInr(wallet.balance)}
+            {formatPrice(wallet.balance)}
           </div>
           <Link
             href="/dashboard/add-funds"
@@ -298,7 +301,7 @@ export function DashboardShell({
             <div className="min-w-0 sm:hidden">
               <div className="text-[11px] font-medium text-[#A1A1BC]">Wallet</div>
               <div className="truncate font-mono text-sm font-extrabold text-[#F8FAFC]">
-                {formatInr(wallet.balance)}
+                {formatPrice(wallet.balance)}
               </div>
             </div>
             <Link
@@ -316,6 +319,7 @@ export function DashboardShell({
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3">
+            <CurrencySwitcher compact />
             <Link
               href="/services"
               className="hidden rounded-xl border border-white/[0.12] bg-[#100D1C] px-3 py-1.5 text-xs font-semibold text-[#DDD6FE] transition hover:border-[#8B5CF6]/60 hover:text-[#F8FAFC] sm:inline-flex"
