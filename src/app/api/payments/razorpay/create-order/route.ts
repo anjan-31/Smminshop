@@ -113,11 +113,11 @@ export async function POST(req: NextRequest) {
         name: auth.ctx.user.name,
         email: auth.ctx.user.email,
       },
-      siteName: settings.siteName || "IND SMM",
+      siteName: settings.siteName || "SMMin",
       logoUrl:
         process.env.NEXT_PUBLIC_APP_URL?.trim().startsWith("https://")
           ? `${process.env.NEXT_PUBLIC_APP_URL.trim().replace(/\/+$/, "")}/logo.png`
-          : "https://indsmm.shop/logo.png",
+          : "https://smmin.shop/logo.png",
     });
   } catch (err) {
     console.error("[Razorpay:CreateOrder]", err);

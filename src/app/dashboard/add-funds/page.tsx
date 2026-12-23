@@ -172,12 +172,12 @@ export default function AddFundsPage() {
         key: orderData.keyId,
         amount: orderData.amount,
         currency: orderData.currency,
-        name: orderData.siteName || "IND SMM",
+        name: orderData.siteName || "SMMin",
         description: `Wallet Deposit (${method.toUpperCase()})`,
-        image: orderData.logoUrl || "https://indsmm.shop/logo.png",
+        image: orderData.logoUrl || "https://smmin.shop/logo.png",
         order_id: orderData.orderId,
         prefill: orderData.prefill,
-        theme: { color: "#0057e7" },
+        theme: { color: "#8B5CF6" },
         handler: async (response: {
           razorpay_order_id: string;
           razorpay_payment_id: string;
