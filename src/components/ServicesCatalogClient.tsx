@@ -128,7 +128,7 @@ export function ServicesCatalogClient({
       )}
 
       {/* Search & Filters */}
-      <div className="mt-6 grid grid-cols-1 gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:grid-cols-2 lg:grid-cols-12">
+      <div className="mt-6 grid grid-cols-1 gap-3 rounded-2xl border border-slate-200 bg-white p-4 text-slate-900 shadow-sm md:grid-cols-2 lg:grid-cols-12">
         <div className="relative min-w-0 md:col-span-2 lg:col-span-5">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-600" />
           <input

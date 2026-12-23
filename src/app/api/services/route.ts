@@ -114,6 +114,7 @@ export async function GET(req: NextRequest) {
       const num = Number(search);
       if (Number.isFinite(num)) {
         orConditions.push({ serviceId: num });
+        orConditions.push({ providerServiceId: search.trim() });
       }
       svcQuery.$or = orConditions;
     }
@@ -122,7 +123,7 @@ export async function GET(req: NextRequest) {
       Category.find(catQuery).sort({ sortOrder: 1, name: 1 }).lean(),
       Service.find(svcQuery)
         .select(
-          "serviceId name description categoryId platform type minQuantity maxQuantity pricePer1000 averageTime estimatedDelivery providerId refillAvailable refillDays cancelAvailable status isPopular sortOrder"
+          "serviceId providerServiceId name description categoryId platform type minQuantity maxQuantity pricePer1000 averageTime estimatedDelivery providerId refillAvailable refillDays cancelAvailable status isPopular sortOrder"
         )
         .populate("categoryId", "name slug platform")
         .sort({ name: 1 })

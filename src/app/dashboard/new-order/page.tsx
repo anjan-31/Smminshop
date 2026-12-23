@@ -36,6 +36,7 @@ import {
 interface ServiceItem {
   _id: string;
   serviceId: number;
+  providerServiceId?: string;
   name: string;
   description: string;
   platform: string;
@@ -199,18 +200,28 @@ function NewOrderInner({
       // Search across ALL providers, servers, platforms & categories
       const matches = services.filter((s) => {
         const idStr = String(s.serviceId);
+        const provIdStr = String(s.providerServiceId || "").toLowerCase();
         return (
           idStr === cleanIdQuery ||
           idStr.includes(cleanIdQuery) ||
+          (provIdStr && (provIdStr === cleanIdQuery || provIdStr.includes(cleanIdQuery))) ||
           s.name.toLowerCase().includes(q) ||
           s.platform.toLowerCase().includes(q) ||
           (s.categoryId?.name || "").toLowerCase().includes(q)
         );
       });
-      // Exact serviceId match always comes first
+      // Exact serviceId or providerServiceId match always comes first
       matches.sort((a, b) => {
-        const aExact = String(a.serviceId) === cleanIdQuery ? 1 : 0;
-        const bExact = String(b.serviceId) === cleanIdQuery ? 1 : 0;
+        const aExact =
+          String(a.serviceId) === cleanIdQuery ||
+          String(a.providerServiceId || "").toLowerCase() === cleanIdQuery
+            ? 1
+            : 0;
+        const bExact =
+          String(b.serviceId) === cleanIdQuery ||
+          String(b.providerServiceId || "").toLowerCase() === cleanIdQuery
+            ? 1
+            : 0;
         if (aExact !== bExact) return bExact - aExact;
         const aStarts = String(a.serviceId).startsWith(cleanIdQuery) ? 1 : 0;
         const bStarts = String(b.serviceId).startsWith(cleanIdQuery) ? 1 : 0;
@@ -269,7 +280,11 @@ function NewOrderInner({
     setSvcSearch(value);
     const q = value.trim().toLowerCase().replace(/^#/, "");
     if (!q) return;
-    const exactMatch = services.find((s) => String(s.serviceId) === q);
+    const exactMatch = services.find(
+      (s) =>
+        String(s.serviceId) === q ||
+        String(s.providerServiceId || "").toLowerCase() === q
+    );
     if (exactMatch) {
       setPlatform(exactMatch.platform);
       if (exactMatch.server === "server1" || exactMatch.server === "server2") {
@@ -763,7 +778,7 @@ function NewOrderInner({
                             <div className="min-w-0 flex-1">
                               <div className="flex flex-wrap items-center gap-1.5">
                                 <span className="rounded bg-indigo-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-indigo-800">
-                                  #{svc.serviceId}
+                                  #{svc.providerServiceId || svc.serviceId}
                                 </span>
                                 <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-700">
                                   {svc.platform}
@@ -936,7 +951,7 @@ function NewOrderInner({
                         : `${formatPrice(rate.price)}${rate.shortLabel}`;
                       return (
                         <option key={svc._id} value={svc._id}>
-                          #{svc.serviceId} {svc.name} ({displayRate})
+                          #{svc.providerServiceId || svc.serviceId} {svc.name} ({displayRate})
                         </option>
                       );
                     })
@@ -1267,7 +1282,7 @@ function NewOrderInner({
                   <StatusBadge status={activeService.status} />
                 </div>
                 <h2 className="mt-3 break-words text-lg font-extrabold text-slate-900">
-                  {activeService.name} <span className="text-[11px] text-slate-400 font-normal ml-1">ID #{activeService.serviceId}</span>
+                  {activeService.name} <span className="text-[11px] text-slate-400 font-normal ml-1">ID #{activeService.providerServiceId || activeService.serviceId}</span>
                 </h2>
                 <p className="mt-3 break-words rounded-xl bg-slate-50 p-3.5 text-xs leading-relaxed text-slate-600">
                   {activeService.description || "Direct high-quality delivery."}

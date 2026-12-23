@@ -392,6 +392,7 @@ export default function AdminServicesPage() {
         {tab === "services" ? (
           (() => {
             const q = svcSearch.trim().toLowerCase();
+            const cleanQ = q.replace(/^#/, "");
             const filteredSvcs = services.filter((s) => {
               if (platformFilter !== "All" && s.platform !== platformFilter) {
                 return false;
@@ -400,10 +401,17 @@ export default function AdminServicesPage() {
                 return false;
               }
               if (!q) return true;
+              const provName =
+                typeof s.providerId === "object" && s.providerId?.name
+                  ? s.providerId.name.toLowerCase()
+                  : "";
+              const provSvcId = String(s.providerServiceId || "").toLowerCase();
               return (
                 s.name.toLowerCase().includes(q) ||
                 s.platform.toLowerCase().includes(q) ||
-                String(s.serviceId).includes(q)
+                String(s.serviceId).includes(cleanQ) ||
+                (provSvcId && provSvcId.includes(cleanQ)) ||
+                (provName && provName.includes(q))
               );
             });
             const pageItems = filteredSvcs.slice(
@@ -424,8 +432,8 @@ export default function AdminServicesPage() {
                       setSvcSearch(e.target.value);
                       setSvcPage(1);
                     }}
-                    placeholder="Search by service ID, name, or platform..."
-                    className="w-full sm:flex-1 sm:min-w-[220px] max-w-md rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs outline-none focus:border-indigo-500"
+                    placeholder="Search by service ID, provider ID, name, or platform..."
+                    className="w-full sm:flex-1 sm:min-w-[220px] max-w-md rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs text-slate-900 placeholder-slate-400 outline-none focus:border-indigo-500"
                   />
                   <select
                     value={platformFilter}
@@ -541,7 +549,7 @@ export default function AdminServicesPage() {
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <div className="flex items-center gap-2 min-w-0">
                               <span className="font-mono font-bold text-slate-500">
-                                #{s.serviceId}
+                                #{s.providerServiceId || s.serviceId}
                               </span>
                               <PlatformBadge platform={s.platform} />
                             </div>
@@ -709,7 +717,7 @@ export default function AdminServicesPage() {
                                 />
                               </td>
                               <td className="px-4 py-3 font-mono font-bold text-slate-500">
-                                #{s.serviceId}
+                                #{s.providerServiceId || s.serviceId}
                               </td>
                               <td className="px-4 py-3 max-w-sm">
                                 <PlatformBadge platform={s.platform} />
