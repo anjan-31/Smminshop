@@ -32,7 +32,9 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const googleVerify = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+const googleVerify =
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() ||
+  "NNKJy1xDein5fxb52r2wvlzjJHvFF_t-7RbHntws1i0";
 const bingVerify = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION?.trim();
 
 export const viewport: Viewport = {
