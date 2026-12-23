@@ -8,6 +8,7 @@ import { LiveRecentOrders } from "@/components/LiveRecentOrders";
 import { WhatsAppFloatButton } from "@/components/WhatsAppFloatButton";
 import { TrafficTracker } from "@/components/TrafficTracker";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { JsonLd } from "@/components/JsonLd";
 import { getConfiguredGtmId } from "@/lib/analytics";
 import {
@@ -162,6 +163,7 @@ export default function RootLayout({
         <AnalyticsScripts />
         <TrafficTracker />
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
