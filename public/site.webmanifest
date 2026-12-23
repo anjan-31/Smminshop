@@ -1,0 +1,32 @@
+{
+  "name": "IND SMM — SMM Panel India",
+  "short_name": "IND SMM",
+  "description": "SMM Panel India by IND SMM (indsmm.shop): Starting ₹1 Main IG Provider ✓ 10rs free for new user ✓ Genuine Profile Quality ✓ Instant UPI & Reseller API.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#020b24",
+  "theme_color": "#0066ff",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/favicon-16x16.png",
+      "sizes": "16x16",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
+    }
+  ]
+}
