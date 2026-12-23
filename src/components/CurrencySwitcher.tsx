@@ -87,7 +87,7 @@ export function CurrencySwitcher({
               </button>
             );
           })}
-          <p className="border-t border-white/[0.06] px-2.5 pt-1.5 pb-1 text-[10px] text-[#7F7C99]">
+          <p className="border-t border-white/[0.06] px-2.5 pt-1.5 pb-1 text-[10px] text-[#A8A6C2]">
             Payments processed in INR
           </p>
         </div>

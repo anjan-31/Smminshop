@@ -195,7 +195,7 @@ export function LandingPageClient({
 
       <Navbar siteName={brandLabel} />
 
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         {/* ============================================================
             SECTION 1: FUTURISTIC HERO WITH ANIMATED AURORA + LIVE PREVIEW
             ============================================================ */}
@@ -209,13 +209,8 @@ export function LandingPageClient({
 
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-              {/* Left: Editorial SaaS Headline */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                className="lg:col-span-7 min-w-0"
-              >
+              {/* Left: Editorial SaaS Headline (rendered immediately at opacity: 1 for optimal LCP) */}
+              <div className="lg:col-span-7 min-w-0">
                 <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#8B5CF6]/45 bg-gradient-to-r from-[#8B5CF6]/20 via-[#191629]/90 to-[#10B981]/15 px-3 py-1.5 text-[11px] font-semibold text-[#F8FAFC] shadow-[0_0_24px_-6px_rgba(139,92,246,0.55)] backdrop-blur-md sm:gap-2.5 sm:px-4 sm:text-xs">
                   <span className="h-2 w-2 shrink-0 rounded-full bg-[#10B981] shadow-[0_0_10px_#10B981] animate-pulse" />
                   <span className="truncate">
@@ -328,11 +323,11 @@ export function LandingPageClient({
                   </span>
                   <span className="text-[#4A4668]" aria-hidden="true">•</span>
                   <span className="inline-flex items-center gap-1.5">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-[#10B981]" />
+                    <CheckCircle2 aria-hidden="true" className="h-3.5 w-3.5 text-[#10B981]" />
                     24/7 Order Access
                   </span>
                 </div>
-              </motion.div>
+              </div>
 
               {/* Right: Interactive Live Catalog Command Card */}
               <motion.div
@@ -406,13 +401,13 @@ export function LandingPageClient({
                               </span>
                             </div>
 
-                            <h3 className="mt-3 text-sm font-semibold leading-snug text-[#F8FAFC] line-clamp-2">
+                            <p className="mt-3 text-sm font-semibold leading-snug text-[#F8FAFC] line-clamp-2">
                               {heroService.name}
-                            </h3>
+                            </p>
 
                             <div className="mt-4 grid grid-cols-2 gap-3">
                               <div className="rounded-xl border border-white/[0.06] bg-[#191629] p-3">
-                                <p className="text-[10px] uppercase tracking-wider text-[#8E8BA8]">
+                                <p className="text-[10px] uppercase tracking-wider text-[#A8A6C2]">
                                   Rate {getServiceDisplayRate(heroService).unitLabel}
                                 </p>
                                 <p className="mt-1 font-mono text-lg font-bold text-[#F8FAFC]">
@@ -420,7 +415,7 @@ export function LandingPageClient({
                                 </p>
                               </div>
                               <div className="rounded-xl border border-white/[0.06] bg-[#191629] p-3">
-                                <p className="text-[10px] uppercase tracking-wider text-[#8E8BA8]">
+                                <p className="text-[10px] uppercase tracking-wider text-[#A8A6C2]">
                                   Min / Max
                                 </p>
                                 <p className="mt-1 font-mono text-sm font-semibold text-[#DDD6FE]">
@@ -469,7 +464,7 @@ export function LandingPageClient({
                     )}
 
                     {/* Mini Footer Telemetry */}
-                    <div className="mt-4 flex items-center justify-between text-[11px] text-[#8E8BA8]">
+                    <div className="mt-4 flex items-center justify-between text-[11px] text-[#A8A6C2]">
                       <span className="inline-flex items-center gap-1.5">
                         <Lock className="h-3 w-3 text-[#10B981]" />
                         Encrypted Razorpay UPI
@@ -546,7 +541,7 @@ export function LandingPageClient({
                     <p className="mt-3 font-mono text-2xl font-bold tracking-tight text-[#F8FAFC] sm:text-3xl">
                       {stat.value}
                     </p>
-                    <p className="mt-1 text-xs text-[#7F7C99]">{stat.sub}</p>
+                    <p className="mt-1 text-xs text-[#A8A6C2]">{stat.sub}</p>
                   </div>
                 );
               })}
@@ -604,7 +599,7 @@ export function LandingPageClient({
                       <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-[#100D1C] transition group-hover:border-[#8B5CF6]/50 sm:h-11 sm:w-11">
                         <PlatformIcon platform={platform} className="h-5 w-5 sm:h-6 sm:w-6" />
                       </div>
-                      <ArrowUpRight className="hidden h-4 w-4 text-[#7F7C99] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#A78BFA] sm:block" />
+                      <ArrowUpRight className="hidden h-4 w-4 text-[#A8A6C2] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#A78BFA] sm:block" />
                     </div>
                     <div className="mt-2.5 sm:mt-5">
                       <h3 className="text-[11px] font-semibold leading-tight text-[#F8FAFC] sm:text-base">
@@ -651,7 +646,7 @@ export function LandingPageClient({
 
               {/* Search Input */}
               <div className="relative w-full lg:w-80">
-                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8E8BA8]" />
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#A8A6C2]" />
                 <input
                   type="search"
                   value={searchQuery}
@@ -726,7 +721,7 @@ export function LandingPageClient({
                       <div className="mt-2.5 border-t border-white/[0.06] pt-2 sm:mt-5 sm:pt-4">
                         <div className="flex items-end justify-between gap-1 sm:gap-3">
                           <div className="min-w-0">
-                            <p className="hidden text-[10px] font-medium uppercase tracking-wider text-[#8E8BA8] sm:block">
+                            <p className="hidden text-[10px] font-medium uppercase tracking-wider text-[#A8A6C2] sm:block">
                               Rate {rate.unitLabel}
                             </p>
                             <p className="font-mono text-xs font-bold text-[#F8FAFC] sm:mt-0.5 sm:text-xl">
@@ -741,7 +736,7 @@ export function LandingPageClient({
                                 Refill
                               </span>
                             )}
-                            <span className="text-[11px] text-[#8E8BA8]">
+                            <span className="text-[11px] text-[#A8A6C2]">
                               {svc.minQuantity.toLocaleString("en-IN")} –{" "}
                               {svc.maxQuantity.toLocaleString("en-IN")}
                             </span>
@@ -1008,7 +1003,7 @@ export function LandingPageClient({
                       <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" />
                       <span className="h-2.5 w-2.5 rounded-full bg-[#10B981]/80" />
                     </div>
-                    <span className="font-mono text-[11px] text-[#8E8BA8]">
+                    <span className="font-mono text-[11px] text-[#A8A6C2]">
                       POST /api/v2
                     </span>
                   </div>

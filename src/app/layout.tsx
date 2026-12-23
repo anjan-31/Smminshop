@@ -127,9 +127,9 @@ export default function RootLayout({
             <Script
               id="gtm-tag-src"
               src={`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`}
-              strategy="afterInteractive"
+              strategy="lazyOnload"
             />
-            <Script id="gtm-gtag-init" strategy="beforeInteractive">
+            <Script id="gtm-gtag-init" strategy="lazyOnload">
               {`
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}
@@ -155,7 +155,7 @@ export default function RootLayout({
           id="adsbygoogle"
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9653363475199270"
           async
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
         <WhatsAppFloatButton />
         <LiveRecentOrders />

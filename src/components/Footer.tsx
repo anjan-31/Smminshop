@@ -236,13 +236,13 @@ export function Footer({ siteName = "SMMin" }: { siteName?: string }) {
               <ExternalLink className="h-3 w-3 opacity-70" />
             </a>
           </div>
-          <span className="text-[11px] text-[#8E8BA8]">
+          <span className="text-[11px] text-[#A8A6C2]">
             GPay · PhonePe · Paytm · UPI QR · Zero Password Access
           </span>
         </div>
 
         {/* Bottom Copyright */}
-        <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-white/[0.06] pt-6 text-xs text-[#7F7C99] sm:flex-row sm:items-center">
+        <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-white/[0.06] pt-6 text-xs text-[#A8A6C2] sm:flex-row sm:items-center">
           <p>
             © {new Date().getFullYear()} {siteName} — India&apos;s Growth Partner. All rights reserved.
           </p>

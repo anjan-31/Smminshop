@@ -56,7 +56,14 @@ export function Navbar({ siteName = "SMMin" }: { siteName?: string }) {
   }, []);
 
   return (
-    <header
+    <>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-xl focus:bg-[#8B5CF6] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#F8FAFC] focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
+      <header
       className={`sticky top-0 z-50 transition-all duration-300 ${
         scrolled
           ? "border-b border-[#A78BFA]/15 bg-[#100D1C]/88 backdrop-blur-xl shadow-[0_8px_32px_-12px_rgba(0,0,0,0.65)]"
@@ -93,6 +100,7 @@ export function Navbar({ siteName = "SMMin" }: { siteName?: string }) {
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={isActive ? "page" : undefined}
                 className={`rounded-full px-4 py-1.5 text-[13px] font-medium transition-all duration-200 ${
                   isActive
                     ? "bg-[#8B5CF6]/20 text-[#F8FAFC] shadow-[inset_0_0_0_1px_rgba(167,139,250,0.35)]"
@@ -252,5 +260,6 @@ export function Navbar({ siteName = "SMMin" }: { siteName?: string }) {
         </div>
       )}
     </header>
+    </>
   );
 }

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://indsmm.shop/sitemap.xml
+Sitemap: https://smmin.shop/sitemap.xml

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_APP_URL?.trim() || "https://indsmm.shop"
+  process.env.NEXT_PUBLIC_APP_URL?.trim() || "https://smmin.shop"
 ).replace(/\/+$/, "");
 
-export const BRAND_NAME = "IND SMM";
+export const BRAND_NAME = "SMMin";
 
 export const SITE_NAME =
   process.env.NEXT_PUBLIC_SITE_NAME?.trim() || BRAND_NAME;
@@ -112,6 +112,12 @@ export function organizationJsonLd() {
     new Set(
       [
         SITE_NAME,
+        "SMMin",
+        "SMMIN",
+        "smmin",
+        "SMMin Panel",
+        "smmin.shop",
+        "smmin.vercel.app",
         "IND SMM PANEL",
         "IndSmm",
         "AS IndSmm",
@@ -159,6 +165,12 @@ export function localBusinessJsonLd() {
     new Set(
       [
         SITE_NAME,
+        "SMMin",
+        "SMMIN",
+        "smmin",
+        "SMMin Panel",
+        "smmin.shop",
+        "smmin.vercel.app",
         "IND SMM PANEL",
         "IndSmm",
         "AS IndSmm",
@@ -230,6 +242,12 @@ export function websiteJsonLd() {
     new Set(
       [
         SITE_NAME,
+        "SMMin",
+        "SMMIN",
+        "smmin",
+        "SMMin Panel",
+        "smmin.shop",
+        "smmin.vercel.app",
         "IND SMM PANEL",
         "IndSmm",
         "AS IndSmm",
