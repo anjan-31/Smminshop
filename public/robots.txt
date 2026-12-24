@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://smmin.shop/sitemap.xml
+Sitemap: https://www.smmin.shop/sitemap.xml

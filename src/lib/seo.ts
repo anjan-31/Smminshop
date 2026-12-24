@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
 
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_APP_URL?.trim() || "https://smmin.shop"
+  process.env.NEXT_PUBLIC_APP_URL?.trim() || "https://www.smmin.shop"
 ).replace(/\/+$/, "");
 
-export const BRAND_NAME = "SMMin";
+export const BRAND_NAME = "SM-MIN";
 
 export const SITE_NAME =
   process.env.NEXT_PUBLIC_SITE_NAME?.trim() || BRAND_NAME;
 
 export const HOMEPAGE_SEO_TITLE =
-  "SMMIN - Social Media Growth | Grow Smarter. Grow Faster.";
+  "SM-MIN | India's Affordable SMM Panel – Cheap Instagram & YouTube Services";
 
 export const HOMEPAGE_SEO_DESCRIPTION =
-  "SMMIN is a modern social media services platform with affordable pricing, seamless ordering and a powerful customer dashboard. Grow Smarter. Grow Faster.";
+  "Buy Instagram Followers, Likes, Views & YouTube Subscribers at Affordable Prices. Discover Budget-Friendly Social Media Services with Easy Ordering and a Powerful Dashboard. Start Growing with SM-MIN!";
 
 export const SOCIAL_PROFILES = [
   process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK?.trim(),
@@ -112,10 +112,13 @@ export function organizationJsonLd() {
     new Set(
       [
         SITE_NAME,
+        "SM-MIN",
         "SMMin",
         "SMMIN",
         "smmin",
+        "SM-MIN Panel",
         "SMMin Panel",
+        "www.smmin.shop",
         "smmin.shop",
         "smmin.vercel.app",
         "IND SMM PANEL",
@@ -165,10 +168,13 @@ export function localBusinessJsonLd() {
     new Set(
       [
         SITE_NAME,
+        "SM-MIN",
         "SMMin",
         "SMMIN",
         "smmin",
+        "SM-MIN Panel",
         "SMMin Panel",
+        "www.smmin.shop",
         "smmin.shop",
         "smmin.vercel.app",
         "IND SMM PANEL",
@@ -242,10 +248,13 @@ export function websiteJsonLd() {
     new Set(
       [
         SITE_NAME,
+        "SM-MIN",
         "SMMin",
         "SMMIN",
         "smmin",
+        "SM-MIN Panel",
         "SMMin Panel",
+        "www.smmin.shop",
         "smmin.shop",
         "smmin.vercel.app",
         "IND SMM PANEL",
