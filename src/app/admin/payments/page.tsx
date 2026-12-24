@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { Search, Wallet } from "lucide-react";
+import { CheckCircle2, Search, Wallet } from "lucide-react";
 import { AdminPagination } from "@/components/AdminPagination";
 import { AdminShell } from "@/components/AdminShell";
 import { StatusBadge } from "@/components/StatusBadge";
+import { useToast } from "@/components/ToastProvider";
 import { formatDateTime, formatInr } from "@/lib/utils";
 
 interface TxnRow {
@@ -25,12 +26,30 @@ interface TxnRow {
 }
 
 export default function AdminPaymentsPage() {
+  const { showToast } = useToast();
   const [txns, setTxns] = useState<TxnRow[]>([]);
   const [search, setSearch] = useState("");
   const [typeFilter, setTypeFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
   const [page, setPage] = useState(1);
   const [pagination, setPagination] = useState({ page: 1, pages: 1, total: 0 });
+  const [approvingId, setApprovingId] = useState<string | null>(null);
+
+  const loadTxns = useCallback(async () => {
+    const p = new URLSearchParams();
+    if (search.trim()) p.set("q", search.trim());
+    if (typeFilter !== "all") p.set("type", typeFilter);
+    if (statusFilter !== "all") p.set("status", statusFilter);
+    p.set("page", String(page));
+
+    const res = await fetch(`/api/admin/payments?${p.toString()}`, {
+      cache: "no-store",
+    });
+    if (!res.ok) return;
+    const d = await res.json();
+    setTxns(d.transactions || []);
+    if (d.pagination) setPagination(d.pagination);
+  }, [search, typeFilter, statusFilter, page]);
 
   useEffect(() => {
     let active = true;
@@ -51,6 +70,34 @@ export default function AdminPaymentsPage() {
       active = false;
     };
   }, [search, typeFilter, statusFilter, page]);
+
+  async function handleApproveDeposit(t: TxnRow) {
+    const userLabel = t.userId?.email || t.userId?.name || "this user";
+    if (
+      !confirm(
+        `Approve deposit ${t.transactionId} (${formatInr(t.amount)}) and credit wallet for ${userLabel}?`
+      )
+    ) {
+      return;
+    }
+    setApprovingId(t._id);
+    try {
+      const res = await fetch(`/api/admin/payments/${t._id}/approve`, {
+        method: "POST",
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        showToast(data.error || "Unable to approve payment", "error");
+        return;
+      }
+      showToast(data.message || "Payment approved and wallet credited!", "success");
+      await loadTxns();
+    } catch {
+      showToast("Network error while approving payment.", "error");
+    } finally {
+      setApprovingId(null);
+    }
+  }
 
   return (
     <AdminShell>
@@ -134,13 +181,14 @@ export default function AdminPaymentsPage() {
                   <th className="px-4 py-3">Amount</th>
                   <th className="px-4 py-3">Status</th>
                   <th className="px-4 py-3">Date</th>
+                  <th className="px-4 py-3 text-right">Action</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {txns.length === 0 && (
                   <tr>
                     <td
-                      colSpan={7}
+                      colSpan={8}
                       className="px-4 py-10 text-center text-sm text-slate-500"
                     >
                       No matching transactions found.
@@ -184,6 +232,22 @@ export default function AdminPaymentsPage() {
                     </td>
                     <td className="px-4 py-3 text-slate-500 whitespace-nowrap">
                       {formatDateTime(t.createdAt)}
+                    </td>
+                    <td className="px-4 py-3 text-right whitespace-nowrap">
+                      {t.type === "deposit" &&
+                      (t.status === "pending" || t.status === "failed") ? (
+                        <button
+                          type="button"
+                          disabled={approvingId === t._id}
+                          onClick={() => handleApproveDeposit(t)}
+                          className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-[11px] font-bold text-white shadow-xs transition hover:bg-emerald-700 disabled:opacity-60"
+                        >
+                          <CheckCircle2 className="h-3.5 w-3.5" />
+                          {approvingId === t._id ? "Approving..." : "Approve"}
+                        </button>
+                      ) : (
+                        <span className="text-slate-300">—</span>
+                      )}
                     </td>
                   </tr>
                 ))}
