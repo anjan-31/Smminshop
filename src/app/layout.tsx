@@ -160,6 +160,7 @@ export default function RootLayout({
           id="adsbygoogle"
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9653363475199270"
           async
+          crossOrigin="anonymous"
           strategy="lazyOnload"
         />
         <WhatsAppFloatButton />
