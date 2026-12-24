@@ -91,7 +91,7 @@ export default function OpenGraphImage() {
               color: "#F8FAFC",
             }}
           >
-            SM-MIN | Cheap Instagram &amp; YouTube Services Starting at ₹0.12
+            SMMIN – India&apos;s #1 Cheap SMM Panel | Lowest Price Guaranteed
           </div>
           <div
             style={{

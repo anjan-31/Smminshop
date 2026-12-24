@@ -10,7 +10,7 @@ export const SITE_NAME =
   process.env.NEXT_PUBLIC_SITE_NAME?.trim() || BRAND_NAME;
 
 export const HOMEPAGE_SEO_TITLE =
-  "SM-MIN | India's Affordable SMM Panel – Cheap Instagram & YouTube Services";
+  "SMMIN – India's #1 Cheap SMM Panel | Lowest Price Guaranteed";
 
 export const HOMEPAGE_SEO_DESCRIPTION =
   "Buy Instagram Followers, Likes, Views & YouTube Subscribers at Affordable Prices. Discover Budget-Friendly Social Media Services with Easy Ordering and a Powerful Dashboard. Start Growing with SM-MIN!";
