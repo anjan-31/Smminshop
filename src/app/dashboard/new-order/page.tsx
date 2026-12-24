@@ -52,6 +52,7 @@ interface ServiceItem {
   refillDays: number;
   cancelAvailable: boolean;
   status: string;
+  isPopular?: boolean;
 }
 
 function NewOrderInner({
@@ -167,12 +168,16 @@ function NewOrderInner({
   const showServerSelector =
     platform !== "Combo Offer" &&
     platform !== "Instagram Comment" &&
+    platform !== "Best Service" &&
     (platformHasServer1 || platformHasServer2);
 
   const servicesForPlatformAndServer = useMemo(() => {
     if (platform === "All") {
       if (allServerFilter) return services.filter((s) => s.server === allServerFilter);
       return services;
+    }
+    if (platform === "Best Service") {
+      return services.filter((s) => s.platform === "Best Service");
     }
     return services.filter((s) => {
       if (s.platform !== platform) return false;
@@ -308,12 +313,15 @@ function NewOrderInner({
     const pool =
       nextPlatform === "All"
         ? services
+        : nextPlatform === "Best Service"
+        ? services.filter((s) => s.platform === "Best Service")
         : services.filter((s) => s.platform === nextPlatform);
     const hasS1 = pool.some((s) => s.server === "server1");
     const hasS2 = pool.some((s) => s.server === "server2");
     const usesServerSplit =
       nextPlatform !== "Combo Offer" &&
       nextPlatform !== "Instagram Comment" &&
+      nextPlatform !== "Best Service" &&
       (hasS1 || hasS2);
     let targetServer = server;
     if (nextPlatform === "All") {
@@ -331,7 +339,9 @@ function NewOrderInner({
     const first = pool.find(
       (s) =>
         (!usesServerSplit || s.server === targetServer) &&
-        (nextPlatform === "All" || s.platform === nextPlatform)
+        (nextPlatform === "All" ||
+          nextPlatform === "Best Service" ||
+          s.platform === nextPlatform)
     );
     if (first) {
       setSelectedServiceId(first._id);

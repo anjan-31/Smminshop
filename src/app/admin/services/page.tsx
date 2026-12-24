@@ -48,7 +48,7 @@ interface ServiceRow {
 
 export default function AdminServicesPage() {
   const { showToast } = useToast();
-  const [tab, setTab] = useState<"services" | "categories">("services");
+  const [tab, setTab] = useState<"services" | "favorites" | "categories">("services");
   const [services, setServices] = useState<ServiceRow[]>([]);
   const [categories, setCategories] = useState<CategoryRow[]>([]);
   const [providers, setProviders] = useState<ProviderRow[]>([]);
@@ -270,10 +270,11 @@ export default function AdminServicesPage() {
       showToast("Unable to update Best Service status", "error");
       return;
     }
+    const displayId = s.providerServiceId || s.serviceId;
     showToast(
       !isBest
-        ? `Service #${s.serviceId} added to Best Service!`
-        : `Service #${s.serviceId} moved back to ${nextPlatform}`,
+        ? `Service #${displayId} added to Best Service!`
+        : `Service #${displayId} moved back to ${nextPlatform}`,
       "success"
     );
     loadAll();
@@ -364,37 +365,68 @@ export default function AdminServicesPage() {
           </div>
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <button
             type="button"
-            onClick={() => setTab("services")}
-            className={`rounded-xl px-4 py-2 text-xs font-bold ${
+            onClick={() => {
+              setTab("services");
+              setSvcPage(1);
+            }}
+            className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
               tab === "services"
                 ? "bg-slate-900 text-white"
-                : "border border-slate-200 bg-white text-slate-700"
+                : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
             }`}
           >
             Services ({services.length})
           </button>
           <button
             type="button"
+            onClick={() => {
+              setTab("favorites");
+              setPlatformFilter("All");
+              setSvcPage(1);
+            }}
+            className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition ${
+              tab === "favorites"
+                ? "bg-amber-500 text-white shadow-sm"
+                : "border border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100"
+            }`}
+          >
+            <Star
+              className={`h-3.5 w-3.5 ${
+                tab === "favorites" ? "fill-white" : "fill-amber-400 text-amber-500"
+              }`}
+            />
+            Favorites ({services.filter((s) => s.platform === "Best Service").length})
+          </button>
+          <button
+            type="button"
             onClick={() => setTab("categories")}
-            className={`rounded-xl px-4 py-2 text-xs font-bold ${
+            className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
               tab === "categories"
                 ? "bg-slate-900 text-white"
-                : "border border-slate-200 bg-white text-slate-700"
+                : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
             }`}
           >
             Categories ({categories.length})
           </button>
         </div>
 
-        {tab === "services" ? (
+        {tab === "services" || tab === "favorites" ? (
           (() => {
             const q = svcSearch.trim().toLowerCase();
             const cleanQ = q.replace(/^#/, "");
-            const filteredSvcs = services.filter((s) => {
-              if (platformFilter !== "All" && s.platform !== platformFilter) {
+            const baseList =
+              tab === "favorites"
+                ? services.filter((s) => s.platform === "Best Service")
+                : services;
+            const filteredSvcs = baseList.filter((s) => {
+              if (
+                tab !== "favorites" &&
+                platformFilter !== "All" &&
+                s.platform !== platformFilter
+              ) {
                 return false;
               }
               if (statusFilter !== "All" && s.status !== statusFilter) {
@@ -435,6 +467,7 @@ export default function AdminServicesPage() {
                     placeholder="Search by service ID, provider ID, name, or platform..."
                     className="w-full sm:flex-1 sm:min-w-[220px] max-w-md rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs text-slate-900 placeholder-slate-400 outline-none focus:border-indigo-500"
                   />
+                  {tab !== "favorites" && (
                   <select
                     value={platformFilter}
                     onChange={(e) => {
@@ -450,6 +483,7 @@ export default function AdminServicesPage() {
                       </option>
                     ))}
                   </select>
+                  )}
                   <select
                     value={statusFilter}
                     onChange={(e) => {

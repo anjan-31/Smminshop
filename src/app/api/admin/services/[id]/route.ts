@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/auth";
+import { cacheDel } from "@/lib/db";
 import { createAuditLog } from "@/lib/settings";
 import { getClientIp, isValidObjectId } from "@/lib/utils";
 import { serviceSchema } from "@/lib/validation";
@@ -26,10 +27,21 @@ export async function PATCH(
     );
   }
 
-  const updateData = {
-    ...parsed.data,
-    ...(parsed.data.providerId === "" ? { providerId: null } : {}),
-  };
+  // Only persist fields explicitly sent in the PATCH body so Zod .default()
+  // values never overwrite existing providerServiceId, description, rates, etc.
+  const allowedKeys = new Set(Object.keys(body || {}));
+  const updateData: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(parsed.data)) {
+    if (!allowedKeys.has(key)) continue;
+    updateData[key] = key === "providerId" && value === "" ? null : value;
+  }
+
+  if (Object.keys(updateData).length === 0) {
+    return NextResponse.json(
+      { error: "No valid fields provided to update." },
+      { status: 400 }
+    );
+  }
 
   const service = await Service.findByIdAndUpdate(
     id,
@@ -39,6 +51,8 @@ export async function PATCH(
   if (!service) {
     return NextResponse.json({ error: "Service not found" }, { status: 404 });
   }
+
+  cacheDel("homepage:catalog:snapshot");
 
   await createAuditLog({
     actorId: auth.ctx.user._id,
@@ -70,6 +84,8 @@ export async function DELETE(
   if (!deleted) {
     return NextResponse.json({ error: "Service not found" }, { status: 404 });
   }
+
+  cacheDel("homepage:catalog:snapshot");
 
   await createAuditLog({
     actorId: auth.ctx.user._id,
