@@ -58,9 +58,11 @@ interface ServiceItem {
 
 function NewOrderInner({
   balance,
+  isAdmin = false,
   refreshMe,
 }: {
   balance: number;
+  isAdmin?: boolean;
   refreshMe: () => Promise<void>;
 }) {
   const { formatPrice } = useCurrency();
@@ -697,6 +699,7 @@ function NewOrderInner({
         <AutoOrderWidget
           services={services}
           walletBalance={balance}
+          isAdmin={isAdmin}
           onUpdated={refreshMe}
         />
       ) : (
@@ -1280,16 +1283,22 @@ function NewOrderInner({
                 </span>
                 <span>{formatPrice(finalTotal)}</span>
               </div>
-              {balance < finalTotal && (
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700">
-                  <span className="inline-flex items-center gap-1.5">
-                    <AlertCircle className="h-4 w-4 shrink-0" />
-                    Insufficient balance ({formatPrice(balance)})
-                  </span>
-                  <Link href="/dashboard/add-funds" className="underline shrink-0">
-                    Add Funds
-                  </Link>
+              {isAdmin ? (
+                <div className="flex items-center justify-between gap-2 rounded-xl bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-800">
+                  <span>Admin Unlimited Mode — No wallet balance deducted</span>
                 </div>
+              ) : (
+                balance < finalTotal && (
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700">
+                    <span className="inline-flex items-center gap-1.5">
+                      <AlertCircle className="h-4 w-4 shrink-0" />
+                      Insufficient balance ({formatPrice(balance)})
+                    </span>
+                    <Link href="/dashboard/add-funds" className="underline shrink-0">
+                      Add Funds
+                    </Link>
+                  </div>
+                )
               )}
             </div>
 
@@ -1396,13 +1405,17 @@ function NewOrderInner({
 export default function NewOrderPage() {
   return (
     <DashboardShell>
-      {({ wallet, refreshMe }) => (
+      {({ user, wallet, refreshMe }) => (
         <Suspense
           fallback={
             <div className="h-80 animate-pulse rounded-2xl bg-slate-200" />
           }
         >
-          <NewOrderInner balance={wallet.balance} refreshMe={refreshMe} />
+          <NewOrderInner
+            balance={wallet.balance}
+            isAdmin={user.role === "admin"}
+            refreshMe={refreshMe}
+          />
         </Suspense>
       )}
     </DashboardShell>

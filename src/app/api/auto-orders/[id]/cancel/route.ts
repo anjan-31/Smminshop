@@ -31,7 +31,10 @@ export async function POST(
   }
 
   const remainingRuns = Math.max(0, cancelled.totalRuns - cancelled.runsCompleted);
-  const refundAmount = roundInr(remainingRuns * cancelled.pricePerRun, 2);
+  const isAdminUser = auth.ctx.user.role === "admin";
+  const refundAmount = isAdminUser
+    ? 0
+    : roundInr(remainingRuns * cancelled.pricePerRun, 2);
 
   let balanceAfter: number | undefined;
   if (refundAmount > 0) {

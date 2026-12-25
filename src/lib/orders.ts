@@ -1,5 +1,5 @@
 import { Types } from "mongoose";
-import { IOrder, IProvider, IService, Coupon, Order, Provider, Service, Wallet } from "@/models";
+import { IOrder, IProvider, IService, Coupon, Order, Provider, Service, User, Wallet } from "@/models";
 import { withOptionalTransaction } from "./db";
 import {
   fetchProviderBalance,
@@ -640,21 +640,37 @@ export async function placeSmmOrder(params: {
       { session: session ?? undefined }
     );
 
-    const debit = await debitWalletAtomic({
-      userId: params.userId,
-      amount: finalCharge,
-      type: "order_debit",
-      paymentMethod: "wallet",
-      relatedOrderId: order._id,
-      description: `Order #${orderNumber} - ${service.name} (Qty: ${quantity})`,
-      session,
-    });
+    // Admin accounts have unlimited free ordering (no wallet balance check or deduction)
+    const userDoc = await User.findById(params.userId)
+      .select("role")
+      .session(session ?? null)
+      .lean();
+    const isAdminUser = userDoc?.role === "admin";
 
-    if (!debit) {
-      throw new OrderError(
-        `Insufficient wallet balance. Order total is ${formatInr(finalCharge)}.`,
-        402
-      );
+    let newBalance = 0;
+    if (isAdminUser) {
+      const existingWallet = await Wallet.findOne({ userId: params.userId })
+        .session(session ?? null)
+        .lean();
+      newBalance = existingWallet?.balance ?? 0;
+    } else {
+      const debit = await debitWalletAtomic({
+        userId: params.userId,
+        amount: finalCharge,
+        type: "order_debit",
+        paymentMethod: "wallet",
+        relatedOrderId: order._id,
+        description: `Order #${orderNumber} - ${service.name} (Qty: ${quantity})`,
+        session,
+      });
+
+      if (!debit) {
+        throw new OrderError(
+          `Insufficient wallet balance. Order total is ${formatInr(finalCharge)}.`,
+          402
+        );
+      }
+      newBalance = debit.wallet.balance;
     }
 
     if (appliedCouponId) {
@@ -673,7 +689,7 @@ export async function placeSmmOrder(params: {
       }
     }
 
-    return { order, newBalance: debit.wallet.balance };
+    return { order, newBalance };
   });
 
   // External SMM Provider Dispatch (non-blocking against order creation failure;
@@ -749,9 +765,13 @@ export async function placeMultipleSmmOrders(params: {
   });
 
   const totalRequired = roundInr(resolved.finalCharge * cleanLinks.length, 4);
-  const wallet = await Wallet.findOne({ userId: params.userId }).lean();
+  const [wallet, userDoc] = await Promise.all([
+    Wallet.findOne({ userId: params.userId }).lean(),
+    User.findById(params.userId).select("role").lean(),
+  ]);
   const availableBalance = wallet?.balance ?? 0;
-  if (availableBalance < totalRequired) {
+  const isAdminUser = userDoc?.role === "admin";
+  if (!isAdminUser && availableBalance < totalRequired) {
     throw new OrderError(
       `Insufficient wallet balance for ${cleanLinks.length} links. Need ${formatInr(
         totalRequired

@@ -109,27 +109,34 @@ export async function POST(req: NextRequest) {
         ? `${parsed.data.intervalMinutes / 60}h`
         : `${parsed.data.intervalMinutes}m`;
 
-    const debit = await debitWalletAtomic({
-      userId: auth.ctx.user._id,
-      amount: plan.totalPrepaid,
-      type: "order_debit",
-      description: `Auto Order: ${service.name} (${plan.totalRuns} runs × ${parsed.data.quantityPerRun} every ${intervalLabel})`,
-      metadata: {
-        serviceId: service.serviceId,
-        totalRuns: plan.totalRuns,
-        intervalMinutes: parsed.data.intervalMinutes,
-        startAt: startAt.toISOString(),
-        endAt: endAt.toISOString(),
-      },
-    });
+    // Admin accounts have unlimited free Auto Orders (skip wallet debit)
+    const isAdminUser = auth.ctx.user.role === "admin";
+    let balanceAfter: number | undefined;
 
-    if (!debit) {
-      return NextResponse.json(
-        {
-          error: `Insufficient wallet balance. Need ${formatInr(plan.totalPrepaid)} upfront for ${plan.totalRuns} scheduled runs.`,
+    if (!isAdminUser) {
+      const debit = await debitWalletAtomic({
+        userId: auth.ctx.user._id,
+        amount: plan.totalPrepaid,
+        type: "order_debit",
+        description: `Auto Order: ${service.name} (${plan.totalRuns} runs × ${parsed.data.quantityPerRun} every ${intervalLabel})`,
+        metadata: {
+          serviceId: service.serviceId,
+          totalRuns: plan.totalRuns,
+          intervalMinutes: parsed.data.intervalMinutes,
+          startAt: startAt.toISOString(),
+          endAt: endAt.toISOString(),
         },
-        { status: 402 }
-      );
+      });
+
+      if (!debit) {
+        return NextResponse.json(
+          {
+            error: `Insufficient wallet balance. Need ${formatInr(plan.totalPrepaid)} upfront for ${plan.totalRuns} scheduled runs.`,
+          },
+          { status: 402 }
+        );
+      }
+      balanceAfter = debit.wallet.balance;
     }
 
     const autoOrder = await AutoOrder.create({
@@ -173,7 +180,7 @@ export async function POST(req: NextRequest) {
       {
         autoOrder: fresh,
         firstRun,
-        balanceAfter: debit.wallet.balance,
+        balanceAfter,
         message: firstRun?.executed
           ? `Auto Order active! Run #1 placed as Order #${firstRun.orderNumber} (${plan.totalRuns - 1} remaining).`
           : `Auto Order active! ${plan.totalRuns} runs scheduled starting ${startAt.toLocaleString("en-IN")}.`,

@@ -70,10 +70,12 @@ function toLocalDatetimeInput(date: Date): string {
 export function AutoOrderWidget({
   services,
   walletBalance,
+  isAdmin = false,
   onUpdated,
 }: {
   services: ServiceItem[];
   walletBalance: number;
+  isAdmin?: boolean;
   onUpdated: () => Promise<void>;
 }) {
   const { formatPrice } = useCurrency();
@@ -200,7 +202,7 @@ export function AutoOrderWidget({
     };
   }, [activeService, quantityPerRun, startAt, endAt, intervalMinutes]);
 
-  const insufficientBalance = plan.valid && walletBalance < plan.totalPrepaid;
+  const insufficientBalance = !isAdmin && plan.valid && walletBalance < plan.totalPrepaid;
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -401,7 +403,9 @@ export function AutoOrderWidget({
             {submitting
               ? "Activating Auto Order..."
               : plan.valid
-              ? `Pay ${formatPrice(plan.totalPrepaid)} & Start Auto Order (${plan.totalRuns} runs)`
+              ? isAdmin
+                ? `Start Auto Order — Admin Unlimited (${plan.totalRuns} runs)`
+                : `Pay ${formatPrice(plan.totalPrepaid)} & Start Auto Order (${plan.totalRuns} runs)`
               : "Set Valid Schedule"}
           </button>
 
