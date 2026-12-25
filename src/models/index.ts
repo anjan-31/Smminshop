@@ -41,3 +41,8 @@ export {
 } from "./YoutubeSubscribeClaim";
 export { TrafficEvent, type ITrafficEvent } from "./TrafficEvent";
 export { Announcement, type IAnnouncement } from "./Announcement";
+export {
+  AutoOrder,
+  type IAutoOrder,
+  type AutoOrderStatus,
+} from "./AutoOrder";

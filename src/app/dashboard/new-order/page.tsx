@@ -20,6 +20,7 @@ import {
 import { DashboardShell } from "@/components/DashboardShell";
 import { PlatformBadge } from "@/components/PlatformBadge";
 import { SmartComboWidget } from "@/components/SmartComboWidget";
+import { AutoOrderWidget } from "@/components/AutoOrderWidget";
 import { StatusBadge } from "@/components/StatusBadge";
 import { useToast } from "@/components/ToastProvider";
 import { useCurrency } from "@/components/CurrencyProvider";
@@ -65,10 +66,15 @@ function NewOrderInner({
   const { formatPrice } = useCurrency();
   const searchParams = useSearchParams();
   const preselectedServiceId = searchParams.get("serviceId");
-  const initialTab = searchParams.get("tab") === "smart-combo" ? "smart_combo" : "standard";
+  const initialTab =
+    searchParams.get("tab") === "smart-combo"
+      ? "smart_combo"
+      : searchParams.get("tab") === "auto-order"
+      ? "auto_order"
+      : "standard";
   const { showToast } = useToast();
 
-  const [orderMode, setOrderMode] = useState<"standard" | "smart_combo">(initialTab);
+  const [orderMode, setOrderMode] = useState<"standard" | "smart_combo" | "auto_order">(initialTab);
   const [services, setServices] = useState<ServiceItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [svcSearch, setSvcSearch] = useState("");
@@ -642,11 +648,11 @@ function NewOrderInner({
           </p>
         </div>
 
-        <div className="inline-flex rounded-2xl border border-slate-200 bg-white p-1 shadow-xs">
+        <div className="inline-flex flex-wrap rounded-2xl border border-slate-200 bg-white p-1 shadow-xs">
           <button
             type="button"
             onClick={() => setOrderMode("standard")}
-            className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
+            className={`rounded-xl px-3.5 py-2 text-xs font-bold transition ${
               orderMode === "standard"
                 ? "gradient-primary text-white shadow-xs"
                 : "text-slate-600 hover:text-slate-900"
@@ -656,8 +662,20 @@ function NewOrderInner({
           </button>
           <button
             type="button"
+            onClick={() => setOrderMode("auto_order")}
+            className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition ${
+              orderMode === "auto_order"
+                ? "gradient-primary text-white shadow-xs"
+                : "text-slate-700 hover:text-indigo-700"
+            }`}
+          >
+            <Clock className="h-3.5 w-3.5" />
+            Auto Order
+          </button>
+          <button
+            type="button"
             onClick={() => setOrderMode("smart_combo")}
-            className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition ${
+            className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition ${
               orderMode === "smart_combo"
                 ? "gradient-primary text-white shadow-xs"
                 : "text-slate-700 hover:text-indigo-700"
@@ -674,6 +692,12 @@ function NewOrderInner({
           mode="user"
           walletBalance={balance}
           onOrderCompleted={refreshMe}
+        />
+      ) : orderMode === "auto_order" ? (
+        <AutoOrderWidget
+          services={services}
+          walletBalance={balance}
+          onUpdated={refreshMe}
         />
       ) : (
         <>

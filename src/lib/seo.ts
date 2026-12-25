@@ -13,7 +13,7 @@ export const HOMEPAGE_SEO_TITLE =
   "SMMIN – India's #1 Cheap SMM Panel | Lowest Price Guaranteed";
 
 export const HOMEPAGE_SEO_DESCRIPTION =
-  "Buy Instagram Followers, Likes, Views & YouTube Subscribers at Affordable Prices. Discover Budget-Friendly Social Media Services with Easy Ordering and a Powerful Dashboard. Start Growing with SM-MIN!";
+  "Buy cheap Instagram followers, likes, views & YouTube subscribers at affordable INR prices with instant UPI & easy ordering. Start growing with SMMIN!";
 
 export const SOCIAL_PROFILES = [
   process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK?.trim(),

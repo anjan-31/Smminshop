@@ -44,13 +44,13 @@ export function Footer({ siteName = "SMMin" }: { siteName?: string }) {
                 WhatsApp Support
                 <ArrowUpRight className="h-3 w-3" />
               </a>
-              <a
-                href="mailto:indsmmshop@gmail.com"
+              <Link
+                href="/contact"
                 className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.1] bg-[#191629] px-3 py-1.5 text-xs font-medium text-[#F8FAFC] transition hover:border-[#A78BFA]/50 hover:text-[#A78BFA]"
               >
                 <Mail className="h-3 w-3" />
-                indsmmshop@gmail.com
-              </a>
+                Email Support
+              </Link>
             </div>
 
             <SocialLinks className="mt-5" variant="dark-bg" />

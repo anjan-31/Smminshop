@@ -47,8 +47,7 @@ export function BrandLogo({
       >
         <Image
           src="/logo.png"
-          alt={showText ? "" : alt}
-          aria-hidden={showText ? true : undefined}
+          alt={alt || "SMMIN logo"}
           width={320}
           height={320}
           sizes="48px"

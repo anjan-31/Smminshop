@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { processDueAutoOrders } from "@/lib/autoOrders";
 import { safeEqual } from "@/lib/crypto";
 import { connectDB } from "@/lib/db";
 import { retryPendingProviderOrders } from "@/lib/orders";
@@ -23,6 +24,14 @@ async function handleSync(req: NextRequest) {
 
   await connectDB();
 
+  // Run any due prepaid scheduled Auto Orders
+  const autoOrders = await processDueAutoOrders({ limit: 100 }).catch(() => ({
+    checked: 0,
+    executed: 0,
+    completed: 0,
+    errors: 0,
+  }));
+
   // First, auto-dispatch any Pending orders waiting for provider API funds
   const autoRetry = await retryPendingProviderOrders({ limit: 100 }).catch(
     () => ({ checked: 0, dispatched: 0, stillWaiting: 0, failed: 0 })
@@ -42,7 +51,7 @@ async function handleSync(req: NextRequest) {
 
   const syncedServices = await syncDueProvidersIfNeeded().catch(() => []);
 
-  return NextResponse.json({ ok: true, autoRetry, synced, syncedServices });
+  return NextResponse.json({ ok: true, autoOrders, autoRetry, synced, syncedServices });
 }
 
 export async function GET(req: NextRequest) {
