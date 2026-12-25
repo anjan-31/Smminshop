@@ -566,7 +566,7 @@ export function LandingPageClient({
                   Multi-Platform Coverage
                 </p>
                 <h2 className="fluid-section-title mt-2 font-bold text-[#F8FAFC]">
-                  Choose your growth channel.
+                  Instagram, YouTube &amp; Social Media Services.
                 </h2>
                 <p className="mt-2 max-w-xl text-sm text-[#9C9AB8] sm:text-base">
                   Dedicated INR service hubs engineered for creators, agencies,
@@ -636,7 +636,7 @@ export function LandingPageClient({
                   Live Catalog Preview
                 </p>
                 <h2 className="fluid-section-title mt-2 font-bold text-[#F8FAFC]">
-                  Transparent INR rates, zero surprises.
+                  Affordable SMM Panel Prices in INR.
                 </h2>
                 <p className="mt-2 max-w-xl text-sm text-[#9C9AB8] sm:text-base">
                   Filter live database services by platform or search by name
@@ -810,7 +810,7 @@ export function LandingPageClient({
                 Infrastructure
               </p>
               <h2 className="fluid-section-title mt-2 font-bold text-[#F8FAFC]">
-                Engineered like modern fintech.
+                Why Creators Choose SMMIN Panel.
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[#9C9AB8] sm:text-base">
                 No cluttered legacy panels or guesswork. Every deposit, order,
