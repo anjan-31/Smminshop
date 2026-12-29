@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, Mail, Lock, Save, Phone } from "lucide-react";
+import { CheckCircle2, Mail, Lock, Save, Phone, Globe } from "lucide-react";
 import { DashboardShell, DashboardUser } from "@/components/DashboardShell";
 import { UserAvatar } from "@/components/UserAvatar";
+import { CurrencySwitcher } from "@/components/CurrencySwitcher";
+import { useCurrency } from "@/components/CurrencyProvider";
 import { useToast } from "@/components/ToastProvider";
 
 function SettingsForm({
@@ -14,6 +16,7 @@ function SettingsForm({
   refreshMe: () => Promise<void>;
 }) {
   const { showToast } = useToast();
+  const { currency, meta, currencies } = useCurrency();
   const [name, setName] = useState(user.name);
   const [phoneInput, setPhoneInput] = useState(user.phone || "");
   const [savingPhone, setSavingPhone] = useState(false);
@@ -135,6 +138,29 @@ function SettingsForm({
             )}
           </div>
         </div>
+      </div>
+
+      {/* Display Currency */}
+      <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs flex flex-wrap items-center justify-between gap-4">
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+            <Globe className="h-5 w-5" />
+          </div>
+          <div className="min-w-0">
+            <div className="text-sm font-bold text-slate-900">
+              Display Currency
+            </div>
+            <div className="text-xs text-slate-500">
+              Currently showing prices in{" "}
+              <strong className="text-slate-800">
+                {meta.flag} {currency} ({meta.symbol})
+              </strong>{" "}
+              · {currencies.length} currencies available. Payments are processed
+              in INR.
+            </div>
+          </div>
+        </div>
+        <CurrencySwitcher />
       </div>
 
       {/* Email Verification */}

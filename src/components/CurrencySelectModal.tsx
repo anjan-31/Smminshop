@@ -77,8 +77,8 @@ export function CurrencySelectModal({
             Choose Your Currency
           </h2>
           <p className="mt-1 text-xs text-[#A8A6C2]">
-            {currencies.length}+ world currencies supported. Change anytime from
-            the top bar.
+            {currencies.length}+ world currencies supported. You can change this
+            anytime later from Settings.
           </p>
         </div>
 
