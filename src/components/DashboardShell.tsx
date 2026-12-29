@@ -23,6 +23,7 @@ import {
 import { BrandLogo } from "./BrandLogo";
 import { UserAvatar } from "./UserAvatar";
 import { CurrencySwitcher } from "./CurrencySwitcher";
+import { CurrencySelectModal } from "./CurrencySelectModal";
 import { useCurrency } from "./CurrencyProvider";
 import { CompletePhoneModal } from "./CompletePhoneModal";
 import { InstagramFollowModal } from "./InstagramFollowModal";
@@ -417,6 +418,10 @@ export function DashboardShell({
               onPhoneSaved={loadMe}
             />
           )}
+          <CurrencySelectModal
+            userId={user.id}
+            waitForPhone={!user.phone}
+          />
           <InstagramFollowModal
             waitForPhone={!user.phone}
             onWalletCredited={loadMe}
