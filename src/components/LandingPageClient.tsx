@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -85,13 +84,6 @@ const CORE_PLATFORM_ORDER = [
   "LinkedIn",
   "Spotify",
 ];
-
-const fadeUp = {
-  initial: { opacity: 0, y: 18 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.2 },
-  transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as const },
-};
 
 export function LandingPageClient({
   siteName,
@@ -330,14 +322,7 @@ export function LandingPageClient({
               </div>
 
               {/* Right: Interactive Live Catalog Command Card */}
-              <motion.div
-                initial={{ opacity: 0, y: 26, scale: 0.98 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{
-                  duration: 0.65,
-                  delay: 0.1,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
+              <div
                 className="lg:col-span-5 min-w-0"
               >
                 <div className="relative">
@@ -382,13 +367,8 @@ export function LandingPageClient({
                         </div>
 
                         {/* Active Service Preview */}
-                        <AnimatePresence mode="wait">
-                          <motion.div
+                                                  <div
                             key={heroService._id}
-                            initial={{ opacity: 0, y: 8 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -8 }}
-                            transition={{ duration: 0.22 }}
                             className="mt-4 rounded-2xl border border-white/[0.08] bg-[#100D1C]/80 p-4"
                           >
                             <div className="flex items-start justify-between gap-3">
@@ -445,9 +425,8 @@ export function LandingPageClient({
                               Order Service #{heroService.serviceId}
                               <ArrowRight className="h-3.5 w-3.5" />
                             </Link>
-                          </motion.div>
-                        </AnimatePresence>
-                      </>
+                          </div>
+                                              </>
                     ) : (
                       <div className="mt-5 rounded-2xl border border-white/[0.08] bg-[#100D1C]/80 p-6 text-center">
                         <p className="text-sm font-medium text-[#F8FAFC]">
@@ -478,14 +457,13 @@ export function LandingPageClient({
                     </div>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             </div>
 
             {/* ============================================================
                 SECTION 2: FLOATING BENTO STATISTICS BAR
                 ============================================================ */}
-            <motion.div
-              {...fadeUp}
+            <div
               className="mt-16 grid grid-cols-2 gap-3 sm:gap-4 lg:mt-20 lg:grid-cols-4"
             >
               {[
@@ -545,7 +523,7 @@ export function LandingPageClient({
                   </div>
                 );
               })}
-            </motion.div>
+            </div>
           </div>
         </section>
 
@@ -557,8 +535,7 @@ export function LandingPageClient({
           className="relative border-t border-white/[0.06] py-20 sm:py-24"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <motion.div
-              {...fadeUp}
+            <div
               className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end"
             >
               <div>
@@ -580,16 +557,12 @@ export function LandingPageClient({
                 Full Rate Card
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
-            </motion.div>
+            </div>
 
             <div className="mt-8 grid grid-cols-3 gap-2.5 sm:mt-10 sm:gap-3.5 md:grid-cols-4">
               {orderedPlatforms.map((platform, idx) => (
-                <motion.div
+                <div
                   key={platform}
-                  initial={{ opacity: 0, y: 14 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.35, delay: Math.min(idx * 0.03, 0.24) }}
                 >
                   <Link
                     href={getPlatformHref(platform)}
@@ -611,7 +584,7 @@ export function LandingPageClient({
                       </p>
                     </div>
                   </Link>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
@@ -627,8 +600,7 @@ export function LandingPageClient({
           <div className="pointer-events-none absolute right-0 top-1/3 h-[340px] w-[340px] rounded-full bg-[#8B5CF6]/12 blur-[120px]" />
 
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <motion.div
-              {...fadeUp}
+            <div
               className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between"
             >
               <div>
@@ -656,7 +628,7 @@ export function LandingPageClient({
                   className="w-full rounded-full border border-white/[0.1] bg-[#191629] py-2.5 pl-10 pr-4 text-sm text-[#F8FAFC] placeholder-[#7F7C99] transition focus:border-[#8B5CF6] focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]/25"
                 />
               </div>
-            </motion.div>
+            </div>
 
             {/* Filter Pills — Single Clean Line */}
             <div className="mt-6 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:mt-7 sm:gap-2">
@@ -686,12 +658,8 @@ export function LandingPageClient({
                   const rate = getServiceDisplayRate(svc);
                   const refillOn = isServiceRefillEnabled(svc);
                   return (
-                    <motion.div
-                      layout
+                    <div
                       key={svc._id}
-                      initial={{ opacity: 0, y: 12 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.25 }}
                       className="group flex flex-col justify-between rounded-xl smm-surface smm-card-hover p-2.5 sm:rounded-2xl sm:p-5"
                     >
                       <div>
@@ -752,7 +720,7 @@ export function LandingPageClient({
                           <ArrowRight className="hidden h-3.5 w-3.5 sm:inline" />
                         </Link>
                       </div>
-                    </motion.div>
+                    </div>
                   );
                 })}
               </div>
@@ -805,7 +773,7 @@ export function LandingPageClient({
             ============================================================ */}
         <section className="relative border-t border-white/[0.06] py-20 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <motion.div {...fadeUp} className="max-w-2xl">
+            <div className="max-w-2xl">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#A78BFA]">
                 Infrastructure
               </p>
@@ -816,7 +784,7 @@ export function LandingPageClient({
                 No cluttered legacy panels or guesswork. Every deposit, order,
                 and refill runs through verified server-side automation.
               </p>
-            </motion.div>
+            </div>
 
             <div className="mt-8 grid grid-cols-2 gap-2.5 sm:mt-12 sm:gap-4 lg:grid-cols-3">
               {[
@@ -865,12 +833,8 @@ export function LandingPageClient({
               ].map((feat, idx) => {
                 const Icon = feat.icon;
                 return (
-                  <motion.div
+                  <div
                     key={feat.title}
-                    initial={{ opacity: 0, y: 16 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.15 }}
-                    transition={{ duration: 0.4, delay: idx * 0.05 }}
                     className="rounded-2xl smm-surface smm-card-hover p-3.5 sm:p-6"
                   >
                     <div className="flex items-center justify-between gap-2">
@@ -889,7 +853,7 @@ export function LandingPageClient({
                     <p className="mt-1.5 text-[11px] leading-relaxed text-[#9C9AB8] line-clamp-3 sm:mt-2 sm:line-clamp-none sm:text-sm">
                       {feat.desc}
                     </p>
-                  </motion.div>
+                  </div>
                 );
               })}
             </div>
@@ -901,14 +865,14 @@ export function LandingPageClient({
             ============================================================ */}
         <section className="relative border-t border-white/[0.06] bg-[#141024]/50 py-20 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <motion.div {...fadeUp} className="text-center">
+            <div className="text-center">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#A78BFA]">
                 How It Works
               </p>
               <h2 className="fluid-section-title mt-2 font-bold text-[#F8FAFC]">
                 From signup to live delivery in minutes.
               </h2>
-            </motion.div>
+            </div>
 
             <div className="mt-8 grid grid-cols-2 gap-2.5 sm:mt-12 sm:gap-4 lg:grid-cols-4">
               {[
@@ -933,12 +897,8 @@ export function LandingPageClient({
                   desc: "Monitor progress, start count, and trigger refills from dashboard.",
                 },
               ].map((item, idx) => (
-                <motion.div
+                <div
                   key={item.step}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.4, delay: idx * 0.06 }}
                   className="relative rounded-2xl smm-surface p-3.5 sm:p-6"
                 >
                   <span className="font-mono text-lg font-bold text-[#8B5CF6]/80 sm:text-2xl">
@@ -950,7 +910,7 @@ export function LandingPageClient({
                   <p className="mt-1.5 text-[11px] leading-relaxed text-[#9C9AB8] sm:mt-2 sm:text-sm">
                     {item.desc}
                   </p>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
@@ -962,7 +922,7 @@ export function LandingPageClient({
         <section className="relative border-t border-white/[0.06] py-20 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid items-center gap-7 overflow-hidden rounded-3xl border border-[#A78BFA]/20 bg-gradient-to-br from-[#191629] via-[#17122B] to-[#100D1C] p-5 sm:p-10 lg:grid-cols-12 lg:gap-10 lg:p-12">
-              <motion.div {...fadeUp} className="min-w-0 lg:col-span-6">
+              <div className="min-w-0 lg:col-span-6">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-[#A78BFA]/25 bg-[#8B5CF6]/15 px-3 py-1 text-xs font-semibold text-[#C4B5FD]">
                   <Code2 className="h-3.5 w-3.5" />
                   Reseller API v2
@@ -993,9 +953,9 @@ export function LandingPageClient({
                     View API Docs
                   </Link>
                 </div>
-              </motion.div>
+              </div>
 
-              <motion.div {...fadeUp} className="min-w-0 lg:col-span-6">
+              <div className="min-w-0 lg:col-span-6">
                 <div className="w-full max-w-full overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0B0914] shadow-2xl">
                   <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-3">
                     <div className="flex items-center gap-1.5">
@@ -1024,7 +984,7 @@ export function LandingPageClient({
 }`}</code>
                   </pre>
                 </div>
-              </motion.div>
+              </div>
             </div>
           </div>
         </section>
@@ -1035,8 +995,7 @@ export function LandingPageClient({
         {BLOG_POSTS.length > 0 && (
           <section className="relative border-t border-white/[0.06] py-20 sm:py-24">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-              <motion.div
-                {...fadeUp}
+              <div
                 className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end"
               >
                 <div>
@@ -1054,7 +1013,7 @@ export function LandingPageClient({
                   All Articles
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
-              </motion.div>
+              </div>
 
               <div className="mt-8 grid grid-cols-2 gap-2.5 sm:mt-10 sm:gap-4 md:grid-cols-3">
                 {BLOG_POSTS.slice(0, 3).map((post) => (
@@ -1091,14 +1050,14 @@ export function LandingPageClient({
             ============================================================ */}
         <section className="relative border-t border-white/[0.06] bg-[#141024]/50 py-20 sm:py-24">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-            <motion.div {...fadeUp} className="text-center">
+            <div className="text-center">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#A78BFA]">
                 FAQ
               </p>
               <h2 className="fluid-section-title mt-2 font-bold text-[#F8FAFC]">
                 Frequently asked questions.
               </h2>
-            </motion.div>
+            </div>
 
             <div className="mt-10 space-y-3">
               {faqs.map((faq, idx) => {
@@ -1125,22 +1084,16 @@ export function LandingPageClient({
                         }`}
                       />
                     </button>
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.22 }}
+                                          {isOpen && (
+                        <div
                           className="overflow-hidden"
                         >
                           <p className="border-t border-white/[0.06] px-5 pt-3.5 pb-5 text-sm leading-relaxed text-[#A8A6C2] sm:px-6">
                             {faq.a}
                           </p>
-                        </motion.div>
+                        </div>
                       )}
-                    </AnimatePresence>
-                  </div>
+                                      </div>
                 );
               })}
             </div>
@@ -1152,8 +1105,7 @@ export function LandingPageClient({
             ============================================================ */}
         <section className="relative py-20 sm:py-28">
           <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-            <motion.div
-              {...fadeUp}
+            <div
               className="relative overflow-hidden rounded-3xl border border-[#A78BFA]/30 bg-gradient-to-br from-[#231B45] via-[#191629] to-[#100D1C] px-6 py-14 text-center sm:px-12 sm:py-16 shadow-[0_30px_90px_-30px_rgba(139,92,246,0.5)]"
             >
               <div className="pointer-events-none absolute -top-20 left-1/2 h-56 w-[480px] -translate-x-1/2 rounded-full bg-[#8B5CF6]/35 blur-[90px]" />
@@ -1188,7 +1140,7 @@ export function LandingPageClient({
                   </a>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </section>
       </main>
