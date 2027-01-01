@@ -5,17 +5,22 @@ import {
   isEligibleForYoutubePromo,
 } from "@/lib/youtubeSubscribe";
 import { getGlobalSettings } from "@/lib/settings";
-import { YoutubeSubscribeClaim } from "@/models";
+import { Order, YoutubeSubscribeClaim } from "@/models";
 
 export async function GET() {
   const auth = await requireUser();
   if (!auth.ok) return auth.response;
 
   const { user } = auth.ctx;
-  const [settings, existingClaim] = await Promise.all([
+  const [settings, existingClaim, orderCount] = await Promise.all([
     getGlobalSettings(),
     YoutubeSubscribeClaim.findOne({ userId: user._id }).lean(),
+    Order.countDocuments({
+      userId: user._id,
+      status: { $nin: ["Cancelled", "Refunded"] },
+    }),
   ]);
+  const hasPlacedOrder = orderCount >= 1;
 
   const creds = getYoutubeCredentials(settings);
   const rewardAmountInr = Math.max(
@@ -47,7 +52,8 @@ export async function GET() {
     claimed,
     dismissed,
     isNewUser: eligible,
-    shouldShowPopup: enabled && !claimed && !dismissed && eligible,
+    hasPlacedOrder,
+    shouldShowPopup: enabled && !claimed && !dismissed && eligible && hasPlacedOrder,
     pendingClaim:
       existingClaim && existingClaim.status === "pending"
         ? {

@@ -7,17 +7,22 @@ import {
   isEligibleForInstagramPromo,
 } from "@/lib/instagramFollow";
 import { getGlobalSettings } from "@/lib/settings";
-import { InstagramFollowClaim } from "@/models";
+import { InstagramFollowClaim, Order } from "@/models";
 
 export async function GET() {
   const auth = await requireUser();
   if (!auth.ok) return auth.response;
 
   const { user } = auth.ctx;
-  const [settings, existingClaim] = await Promise.all([
+  const [settings, existingClaim, orderCount] = await Promise.all([
     getGlobalSettings(),
     InstagramFollowClaim.findOne({ userId: user._id }).lean(),
+    Order.countDocuments({
+      userId: user._id,
+      status: { $nin: ["Cancelled", "Refunded"] },
+    }),
   ]);
+  const hasPlacedOrder = orderCount >= 1;
 
   const instagramUrl = settings.instagramUrl || DEFAULT_INSTAGRAM_URL;
   const instagramUsername = extractInstagramUsername(instagramUrl);
@@ -42,7 +47,8 @@ export async function GET() {
     claimed,
     dismissed,
     isNewUser: eligible,
-    shouldShowPopup: enabled && !claimed && !dismissed && eligible,
+    hasPlacedOrder,
+    shouldShowPopup: enabled && !claimed && !dismissed && eligible && hasPlacedOrder,
     pendingClaim:
       existingClaim && existingClaim.status === "pending"
         ? {

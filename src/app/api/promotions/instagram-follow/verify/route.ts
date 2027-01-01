@@ -12,7 +12,7 @@ import { checkRateLimit } from "@/lib/rateLimit";
 import { getGlobalSettings } from "@/lib/settings";
 import { formatInr, roundInr } from "@/lib/utils";
 import { createNotification, creditWalletAtomic } from "@/lib/wallet";
-import { AdminSetting, InstagramFollowClaim, User } from "@/models";
+import { AdminSetting, InstagramFollowClaim, Order, User } from "@/models";
 
 const CONCURRENT_CONSUMED_ERR = "CONCURRENT_FOLLOWER_CONSUMED";
 const ALREADY_CLAIMED_ERR = "ALREADY_CLAIMED";
@@ -56,6 +56,22 @@ export async function POST(req: NextRequest) {
         alreadyClaimed: true,
         message: "Your Instagram follow reward has already been credited.",
       });
+    }
+
+    const orderCount = await Order.countDocuments({
+      userId: user._id,
+      status: { $nin: ["Cancelled", "Refunded"] },
+    });
+    if (orderCount < 1) {
+      return NextResponse.json(
+        {
+          verified: false,
+          credited: false,
+          requiresOrder: true,
+          error: `Place at least 1 order first to redeem your ${formatInr(rewardInr)} Instagram follow bonus.`,
+        },
+        { status: 403 }
+      );
     }
 
     if (user.phone) {

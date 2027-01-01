@@ -12,7 +12,7 @@ import {
   YT_ALREADY_CLAIMED_ERR,
   YT_CONCURRENT_CONSUMED_ERR,
 } from "@/lib/youtubeSubscribe";
-import { YoutubeSubscribeClaim } from "@/models";
+import { Order, YoutubeSubscribeClaim } from "@/models";
 
 export async function POST(req: NextRequest) {
   const auth = await requireUser();
@@ -45,6 +45,22 @@ export async function POST(req: NextRequest) {
         alreadyClaimed: true,
         message: "Your YouTube subscribe reward has already been credited.",
       });
+    }
+
+    const orderCount = await Order.countDocuments({
+      userId: user._id,
+      status: { $nin: ["Cancelled", "Refunded"] },
+    });
+    if (orderCount < 1) {
+      return NextResponse.json(
+        {
+          verified: false,
+          credited: false,
+          requiresOrder: true,
+          error: `Place at least 1 order first to redeem your ${formatInr(rewardInr)} YouTube subscribe bonus.`,
+        },
+        { status: 403 }
+      );
     }
 
     if (user.phone) {

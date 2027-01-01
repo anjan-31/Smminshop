@@ -5,7 +5,7 @@ import { generateRandomToken } from "@/lib/crypto";
 import { resolveOAuthOrigin } from "@/lib/googleOAuth";
 import { getGlobalSettings } from "@/lib/settings";
 import { getYoutubeCredentials } from "@/lib/youtubeSubscribe";
-import { YoutubeSubscribeClaim } from "@/models";
+import { Order, YoutubeSubscribeClaim } from "@/models";
 
 export async function GET(req: NextRequest) {
   const origin = resolveOAuthOrigin(req);
@@ -30,6 +30,20 @@ export async function GET(req: NextRequest) {
   if (user.youtubeSubscribeBonusClaimed) {
     const dest = new URL("/dashboard", origin);
     dest.searchParams.set("yt_bonus", "already_claimed");
+    return NextResponse.redirect(dest);
+  }
+
+  const orderCount = await Order.countDocuments({
+    userId: user._id,
+    status: { $nin: ["Cancelled", "Refunded"] },
+  });
+  if (orderCount < 1) {
+    const dest = new URL("/dashboard/new-order", origin);
+    dest.searchParams.set("yt_bonus", "error");
+    dest.searchParams.set(
+      "yt_msg",
+      "Place at least 1 order first to redeem your YouTube subscribe bonus."
+    );
     return NextResponse.redirect(dest);
   }
 
