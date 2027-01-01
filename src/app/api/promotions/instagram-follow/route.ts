@@ -48,7 +48,7 @@ export async function GET() {
     dismissed,
     isNewUser: eligible,
     hasPlacedOrder,
-    shouldShowPopup: enabled && !claimed && !dismissed && eligible && hasPlacedOrder,
+    shouldShowPopup: enabled && !claimed && !dismissed && eligible,
     pendingClaim:
       existingClaim && existingClaim.status === "pending"
         ? {

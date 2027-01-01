@@ -22,6 +22,7 @@ interface PromoState {
   claimed: boolean;
   dismissed: boolean;
   isNewUser: boolean;
+  hasPlacedOrder?: boolean;
   shouldShowPopup: boolean;
   pendingClaim: {
     baselineFollowers: number;
@@ -245,6 +246,13 @@ export function InstagramFollowModal({
             </div>
 
             <div className="space-y-4 p-5 sm:p-6">
+              {promo.hasPlacedOrder === false && (
+                <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+                  Place at least <strong>1 order</strong> first to redeem this{" "}
+                  {formatInr(promo.rewardAmountInr)} Instagram follow bonus.
+                </div>
+              )}
+
               {!promo.configured && (
                 <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
                   Live auto-verification requires connecting the official Meta
@@ -285,7 +293,12 @@ export function InstagramFollowModal({
 
                 <button
                   type="button"
-                  disabled={!step1Done || verifying || !promo.configured}
+                  disabled={
+                    !step1Done ||
+                    verifying ||
+                    !promo.configured ||
+                    promo.hasPlacedOrder === false
+                  }
                   onClick={() => void handleVerifyFollow()}
                   className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#15803d] px-4 py-3 text-sm font-extrabold text-white shadow-sm hover:bg-[#166534] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
                 >
