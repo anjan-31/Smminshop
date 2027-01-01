@@ -213,11 +213,23 @@ summary:focus-visible,
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(167, 139, 250, 0.6) 50%,
+    rgba(167, 139, 250, 0.55) 50%,
     transparent 100%
   );
-  background-size: 200% 100%;
-  animation: smmShimmer 4s linear infinite;
+  will-change: transform, opacity;
+  animation: smmShimmerPulse 4s ease-in-out infinite;
+}
+
+@keyframes smmShimmerPulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translate3d(-12%, 0, 0);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translate3d(12%, 0, 0);
+  }
 }
 
 .no-scrollbar {
