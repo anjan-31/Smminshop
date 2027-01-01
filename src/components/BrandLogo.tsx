@@ -37,9 +37,7 @@ export function BrandLogo({
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <span
-        className={`relative inline-flex shrink-0 overflow-hidden ${
-          size === "sm" ? "rounded-lg" : "rounded-xl"
-        } ring-1 ${
+        className={`relative inline-flex shrink-0 overflow-hidden rounded-full ring-1 ${
           isLight
             ? "ring-[#8B5CF6]/40 shadow-sm shadow-[#8B5CF6]/20"
             : "ring-[#A78BFA]/45 shadow-[0_0_20px_-4px_rgba(139,92,246,0.55)]"

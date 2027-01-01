@@ -50,7 +50,7 @@ export default function OpenGraphImage() {
               alt="SM-MIN"
               width={88}
               height={88}
-              style={{ borderRadius: "20px", border: "2px solid rgba(167,139,250,0.5)" }}
+              style={{ borderRadius: "9999px", border: "2px solid rgba(167,139,250,0.5)" }}
             />
           ) : null}
           <div
