@@ -31,9 +31,9 @@ const AEO_FAQS = [
       "You create a free account, add balance to your wallet using UPI or Razorpay, choose a service from the catalog, paste your public social URL, and enter a quantity. The panel deducts the calculated INR price, submits the job automatically, and displays live status and start counts.",
   },
   {
-    question: "What makes IND SMM a strong choice for Best SMM Panel in India?",
+    question: "What makes SMMIN a strong choice for Best SMM Panel in India?",
     answer:
-      "IND SMM is built specifically for Indian billing in INR, supports UPI, Google Pay, PhonePe, Paytm, and QR Code deposits verified via Razorpay webhooks, lists clear refill warranties before ordering, and provides full Reseller API v2 endpoints.",
+      "SMMIN is built specifically for Indian billing in INR, supports UPI, Google Pay, PhonePe, Paytm, and QR Code deposits verified via Razorpay webhooks, lists clear refill warranties before ordering, and provides full Reseller API v2 endpoints.",
   },
   {
     question: "How do I find the cheapest SMM Panel in India without sacrificing reliability?",
@@ -97,7 +97,7 @@ export default function FaqPage() {
             <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
               Clear, direct answers on how automated social media marketing
               services, INR UPI deposits, refill warranties, and Reseller API v2
-              work on IND SMM.
+              work on SMMIN.
             </p>
           </header>
 

@@ -40,7 +40,7 @@ export default async function ServicesPage({
       path: "/services",
     }),
     serviceCatalogJsonLd({
-      name: "IND SMM Wholesale Social Media Marketing Services",
+      name: "SMMIN Wholesale Social Media Marketing Services",
       description:
         "Automated wholesale SMM services in Indian Rupees across 11 platforms.",
       path: "/services",

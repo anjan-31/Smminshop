@@ -25,7 +25,7 @@ export default function BlogIndexPage() {
     <div className="min-h-screen flex flex-col bg-slate-50">
       <JsonLd
         data={webPageJsonLd({
-          title: "IND SMM Growth Blog",
+          title: "SMMIN Growth Blog",
           description:
             "Guides for Indian creators, agencies, and SMM resellers.",
           path: "/blog",

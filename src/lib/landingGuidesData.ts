@@ -45,13 +45,13 @@ export const SERVICE_LANDING_GUIDES: Record<string, ServiceLandingGuide> = {
     badge: "Instagram Growth Guide & INR Catalog",
     h1: "Instagram Services India — Followers, Reels Views & Likes",
     heroSummary:
-      "AS IndSmm gives Indian creators, D2C brands, and digital agencies direct INR access to Instagram followers, high-speed Reels views, post likes, comments, and story views—funded via UPI without ever sharing your Instagram login password.",
+      "AS SMMIN gives Indian creators, D2C brands, and digital agencies direct INR access to Instagram followers, high-speed Reels views, post likes, comments, and story views—funded via UPI without ever sharing your Instagram login password.",
     sections: [
       {
         h2: "Why Creators & Indian Agencies Use Structured Instagram SMM Services",
         body: [
           "Organic reach on Instagram in India depends heavily on early engagement velocity—especially during the first two hours after publishing a Reel or carousel. New storefronts and creators often combine strong content hooks with measured baseline engagement so visiting users see active credibility.",
-          "With IND SMM PANEL, every Instagram package displays live INR pricing per 1,000 units, explicit minimum and maximum order sizes, refill indicators, and start time expectations before you confirm wallet deduction.",
+          "With SMMIN Panel, every Instagram package displays live INR pricing per 1,000 units, explicit minimum and maximum order sizes, refill indicators, and start time expectations before you confirm wallet deduction.",
         ],
         h3Groups: [
           {
@@ -94,7 +94,7 @@ export const SERVICE_LANDING_GUIDES: Record<string, ServiceLandingGuide> = {
     ],
     faqs: [
       {
-        question: "How do I buy Instagram followers in India safely on IND SMM PANEL?",
+        question: "How do I buy Instagram followers in India safely on SMMIN Panel?",
         answer:
           "Switch your Instagram account to Public, select an Instagram follower service in our INR catalog, paste your profile URL (never your password), confirm quantity within min/max limits, and pay via your UPI-funded wallet.",
       },
@@ -184,7 +184,7 @@ export const SERVICE_LANDING_GUIDES: Record<string, ServiceLandingGuide> = {
       {
         question: "Do YouTube views or subscriber orders require my Google login?",
         answer:
-          "Never. Only paste your public YouTube video link or channel link. AS IndSmm never requests Google passwords or studio permissions.",
+          "Never. Only paste your public YouTube video link or channel link. AS SMMIN never requests Google passwords or studio permissions.",
       },
       {
         question: "How fast do YouTube watch-hour or AdWords view orders start?",
@@ -221,7 +221,7 @@ export const SERVICE_LANDING_GUIDES: Record<string, ServiceLandingGuide> = {
         h2: "Growing Active Optics on Public Telegram Channels & Groups",
         body: [
           "In India, Telegram serves as a high-trust direct broadcast channel where audiences inspect member counts and recent post view ratios before tapping Join. Balanced member and view ordering preserves healthy channel engagement proportions.",
-          "With IND SMM PANEL, every Telegram order tracks start count and remaining units transparently while syncing updated wholesale INR packages every hour.",
+          "With SMMIN Panel, every Telegram order tracks start count and remaining units transparently while syncing updated wholesale INR packages every hour.",
         ],
         h3Groups: [
           {
@@ -289,7 +289,7 @@ export const SERVICE_LANDING_GUIDES: Record<string, ServiceLandingGuide> = {
         h2: "Why Indian SMBs Pair Ad Campaigns With Facebook Social Proof",
         body: [
           "Prospects discovering an Indian retail brand, coaching center, or local dealership through Facebook Lead Ads frequently check the Page's follower count and recent post reactions before messaging on WhatsApp.",
-          "IND SMM PANEL provides structured Page follower + like bundles, Reels view boosts, and profile follower tiers payable instantly via UPI, GPay, PhonePe, or Paytm.",
+          "SMMIN Panel provides structured Page follower + like bundles, Reels view boosts, and profile follower tiers payable instantly via UPI, GPay, PhonePe, or Paytm.",
         ],
         h3Groups: [
           {
@@ -358,7 +358,7 @@ export const SERVICE_LANDING_GUIDES: Record<string, ServiceLandingGuide> = {
         h2: "Scaling Credibility on Official WhatsApp Broadcast Channels",
         body: [
           "Indian news portals, creator clubs, and local stores rely on WhatsApp Channels to share instant deals and updates without inbox fatigue. Channels showcasing strong subscriber counts and responsive emoji reactions attract higher organic link clicks.",
-          "With IND SMM PANEL, every WhatsApp Channel package displays min/max quantities, geographic mix (India & Global), and live per-1,000 INR pricing upfront.",
+          "With SMMIN Panel, every WhatsApp Channel package displays min/max quantities, geographic mix (India & Global), and live per-1,000 INR pricing upfront.",
         ],
         h3Groups: [
           {
@@ -425,7 +425,7 @@ export const SERVICE_LANDING_GUIDES: Record<string, ServiceLandingGuide> = {
       {
         h2: "Global TikTok Campaign Automation With Indian INR Billing",
         body: [
-          "Digital marketing agencies in India serving creators and DTC brands in the US, UK, UAE, and Southeast Asia often lose 3%–5% on USD payment conversions. AS IndSmm settles all international TikTok packages directly in INR.",
+          "Digital marketing agencies in India serving creators and DTC brands in the US, UK, UAE, and Southeast Asia often lose 3%–5% on USD payment conversions. AS SMMIN settles all international TikTok packages directly in INR.",
           "Connect child panels via POST /api/v2 or order directly from your dashboard with transparent min/max bounds and real-time order synchronization.",
         ],
         h3Groups: [

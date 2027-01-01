@@ -36,7 +36,7 @@ export function WhatsAppFloatButton() {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`Chat with IND SMM support on WhatsApp (${whatsappNumber})`}
+      aria-label={`Chat with SMMIN support on WhatsApp (${whatsappNumber})`}
       title={`WhatsApp Support: ${whatsappNumber}`}
       className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 sm:bottom-5 sm:right-5 z-40 inline-flex items-center gap-2.5 rounded-full bg-[#166534] p-3 sm:px-4 sm:py-3 text-white shadow-lg shadow-emerald-950/30 ring-2 ring-white/95 transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#14532d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#166534] print:hidden"
     >

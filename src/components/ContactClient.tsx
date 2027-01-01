@@ -73,10 +73,10 @@ rel="noopener noreferrer nofollow"
             24/7 ticket &amp; email support for order and billing queries.
           </p>
           <a
-            href="mailto:indsmmshop@gmail.com"
+            href="mailto:SMMINshop@gmail.com"
             className="mt-2 inline-block break-all text-sm font-bold text-indigo-700 underline-offset-2 hover:underline"
           >
-            indsmmshop@gmail.com
+            SMMINshop@gmail.com
           </a>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm">
@@ -89,18 +89,18 @@ rel="noopener noreferrer nofollow"
             <path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm4.5 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm5.5-2.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2z" />
           </svg>
           <h2 className="mt-3 text-base font-bold text-slate-900">
-            Official Instagram (@indsmm.shop)
+            Official Instagram (@SMMIN.shop)
           </h2>
           <p className="mt-1 text-sm text-slate-600">
             Follow our official Instagram page for updates and claim a one-time
             ₹5 wallet bonus on login after verified follow!
           </p>
           <a
-            href="https://www.instagram.com/indsmm.shop/"
+            href="https://www.instagram.com/SMMIN.shop/"
 rel="noopener noreferrer nofollow"
             className="mt-2 inline-flex items-center gap-1.5 text-sm font-bold text-[#9d174d] underline-offset-2 hover:underline"
           >
-            @indsmm.shop (Follow on Instagram)
+            @SMMIN.shop (Follow on Instagram)
           </a>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm">

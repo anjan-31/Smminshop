@@ -9,9 +9,9 @@ import { buildMetadata, SITE_NAME, webPageJsonLd } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: `About ${SITE_NAME} — SMM Platform India`,
   description:
-    "Learn about IND SMM: our mission for transparent INR SMM pricing, Razorpay-verified UPI deposits, no-password order safety, and Reseller API v2.",
+    "Learn about SMMIN: our mission for transparent INR SMM pricing, Razorpay-verified UPI deposits, no-password order safety, and Reseller API v2.",
   path: "/about",
-  keywords: ["About IND SMM", "SMM Panel India", "SMM Provider India"],
+  keywords: ["About SMMIN", "SMM Panel India", "SMM Provider India"],
 });
 
 export default function AboutPage() {

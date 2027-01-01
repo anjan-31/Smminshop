@@ -8,9 +8,9 @@ import { buildMetadata, SITE_NAME, localBusinessJsonLd, webPageJsonLd } from "@/
 export const metadata = buildMetadata({
   title: "Contact 24/7 Support & Reseller Desk",
   description:
-    "Reach IND SMM support for bulk agency rates, Reseller API v2 integration help, or UPI/Razorpay payment reconciliation across India.",
+    "Reach SMMIN support for bulk agency rates, Reseller API v2 integration help, or UPI/Razorpay payment reconciliation across India.",
   path: "/contact",
-  keywords: ["Contact IND SMM", "SMM Panel Support India"],
+  keywords: ["Contact SMMIN", "SMM Panel Support India"],
 });
 
 export default function ContactPage() {
@@ -20,7 +20,7 @@ export default function ContactPage() {
         data={[
           webPageJsonLd({
             title: `Contact Support — ${SITE_NAME}`,
-            description: "24/7 support and reseller desk for IND SMM India.",
+            description: "24/7 support and reseller desk for SMMIN India.",
             path: "/contact",
           }),
           localBusinessJsonLd(),

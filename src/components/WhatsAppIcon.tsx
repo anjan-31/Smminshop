@@ -1,6 +1,6 @@
 export const DEFAULT_WHATSAPP_NUMBER = "+91 94046 74152";
 export const DEFAULT_WHATSAPP_MESSAGE =
-  "Hello IND SMM Support, I need assistance with my account or order.";
+  "Hello SMMIN Support, I need assistance with my account or order.";
 
 export function buildWhatsappHref(
   phoneNumber: string = DEFAULT_WHATSAPP_NUMBER,

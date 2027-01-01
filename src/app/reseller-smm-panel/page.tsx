@@ -32,7 +32,7 @@ export const metadata = buildMetadata({
 
 const RESELLER_FAQS = [
   {
-    question: "Is the IND SMM PANEL Reseller API compatible with child panels?",
+    question: "Is the SMMIN Panel Reseller API compatible with child panels?",
     answer:
       "Yes. POST /api/v2 accepts standard application/x-www-form-urlencoded and JSON parameters (`key`, `action`, `service`, `link`, `quantity`, `order`, `orders`) matching industry-standard SMM panel scripts.",
   },
@@ -71,7 +71,7 @@ export default async function ResellerSmmPanelPage() {
       serviceType: "SMM Reseller API Platform",
     }),
     howToJsonLd({
-      name: "How to Connect Your Panel to IND SMM PANEL API v2",
+      name: "How to Connect Your Panel to SMMIN Panel API v2",
       description: "Three quick steps to integrate automated wholesale INR SMM reselling.",
       steps: [
         {
@@ -112,7 +112,7 @@ export default async function ResellerSmmPanelPage() {
               Reseller SMM Panel India &amp; SMM Panel API (API v2)
             </h1>
             <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">
-              Run your own SMM storefront or agency portal powered by AS IndSmm.
+              Run your own SMM storefront or agency portal powered by AS SMMIN.
               Connect seamlessly over HTTPS to{" "}
               <code className="break-all rounded bg-slate-100 px-1.5 py-0.5 text-xs font-bold">
                 POST {SITE_URL}/api/v2

@@ -47,11 +47,11 @@ export const HOMEPAGE_FAQS = [
     a: "An SMM (Social Media Marketing) Panel is an automated self-serve platform where creators, businesses, and digital agencies order social engagement services—such as followers, video views, likes, and channel members—using public URLs without sharing account passwords.",
   },
   {
-    q: "Why choose IND SMM as your main IG Services Provider & SMM Panel in India?",
-    a: "IND SMM is built for both retail buyers and resellers in India: we bill directly in INR (no USD conversion markup), list genuine profile quality and refill-protected Instagram & social tiers starting from ₹1 on select packages, accept Razorpay-verified UPI/GPay/PhonePe/Paytm deposits, and provide Reseller API v2 automation.",
+    q: "Why choose SMMIN as your main IG Services Provider & SMM Panel in India?",
+    a: "SMMIN is built for both retail buyers and resellers in India: we bill directly in INR (no USD conversion markup), list genuine profile quality and refill-protected Instagram & social tiers starting from ₹0.12 on select packages, accept Razorpay-verified UPI/GPay/PhonePe/Paytm deposits, and provide Reseller API v2 automation.",
   },
   {
-    q: "Is IndSmm an SMM Panel with UPI?",
+    q: "Is SMMIN an SMM Panel with UPI?",
     a: "Yes. You top up your INR wallet with UPI, Google Pay, PhonePe, Paytm, or a merchant QR code through Razorpay. Funds are credited only after server-side signature and webhook verification, and the wallet balance is then spent per order—there is no monthly subscription.",
   },
   {
@@ -166,7 +166,7 @@ export default async function HomePage() {
   });
 
   const howToSchema = howToJsonLd({
-    name: "How to Place an Order on IND SMM Panel",
+    name: "How to Place an Order on SMMIN Panel",
     description:
       "Four simple steps to add funds via Indian UPI and launch an automated SMM order without sharing social passwords.",
     steps: [
