@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 
+const rawEnvSiteUrl = process.env.NEXT_PUBLIC_APP_URL?.trim() || "";
+const isLocalhostUrl =
+  /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(rawEnvSiteUrl);
+
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_APP_URL?.trim() || "https://www.smmin.shop"
+  !rawEnvSiteUrl || (process.env.NODE_ENV === "production" && isLocalhostUrl)
+    ? "https://www.smmin.shop"
+    : rawEnvSiteUrl
 ).replace(/\/+$/, "");
 
 export const BRAND_NAME = "SM-MIN";
