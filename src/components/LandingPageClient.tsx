@@ -29,6 +29,8 @@ import { Footer } from "./Footer";
 import { useCurrency } from "./CurrencyProvider";
 import { PlatformBadge, PlatformIcon } from "./PlatformBadge";
 import { buildWhatsappHref, WhatsAppIcon } from "./WhatsAppIcon";
+import { BLOG_POSTS } from "@/lib/blogData";
+import { getSlugForPlatform } from "@/lib/platformsSeo";
 import {
   getServiceDisplayRate,
   isServiceRefillEnabled,
@@ -49,22 +51,6 @@ interface ServiceItem {
   refillAvailable: boolean;
   refillDays?: number;
   status: string;
-}
-
-const PLATFORM_SLUGS: Record<string, string> = {
-  Instagram: "instagram-services",
-  YouTube: "youtube-services",
-  Telegram: "telegram-services",
-  Facebook: "facebook-services",
-  WhatsApp: "whatsapp-services",
-  TikTok: "tiktok-services",
-};
-
-interface BlogPreview {
-  slug: string;
-  title: string;
-  description: string;
-  readTime?: string;
 }
 
 const DEFAULT_FAQS = [
@@ -109,7 +95,6 @@ export function LandingPageClient({
   igBonusInr = 5,
   ytBonusInr = 5,
   faqs = DEFAULT_FAQS,
-  featuredPosts = [],
 }: {
   siteName: string;
   tagline: string;
@@ -120,7 +105,6 @@ export function LandingPageClient({
   igBonusInr?: number;
   ytBonusInr?: number;
   faqs?: { q: string; a: string }[];
-  featuredPosts?: BlogPreview[];
 }) {
   const { formatPrice, currency } = useCurrency();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -177,7 +161,7 @@ export function LandingPageClient({
   const brandLabel = siteName === "IND SMM" ? "SMMin" : siteName;
 
   const getPlatformHref = (platform: string) => {
-    const slug = PLATFORM_SLUGS[platform];
+    const slug = getSlugForPlatform(platform);
     if (slug) return `/${slug}`;
     return `/services?platform=${encodeURIComponent(platform)}`;
   };
@@ -1008,7 +992,7 @@ export function LandingPageClient({
         {/* ============================================================
             SECTION 8: GROWTH GUIDES (BLOG)
             ============================================================ */}
-        {featuredPosts.length > 0 && (
+        {BLOG_POSTS.length > 0 && (
           <section className="relative border-t border-white/[0.06] py-20 sm:py-24">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
               <div
@@ -1032,7 +1016,7 @@ export function LandingPageClient({
               </div>
 
               <div className="mt-8 grid grid-cols-2 gap-2.5 sm:mt-10 sm:gap-4 md:grid-cols-3">
-                {featuredPosts.map((post) => (
+                {BLOG_POSTS.slice(0, 3).map((post) => (
                   <Link
                     key={post.slug}
                     href={`/blog/${post.slug}`}
