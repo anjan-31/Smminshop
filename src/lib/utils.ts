@@ -107,12 +107,13 @@ export function isServiceIdHidden(platform?: string): boolean {
   return true;
 }
 
-export type ServerKey = "server1" | "server2" | "direct";
+export type ServerKey = "server1" | "server2" | "server3" | "direct";
 
 export function getServerKeyFromProviderUrl(apiUrl?: string): ServerKey {
   const url = String(apiUrl || "").toLowerCase();
   if (url.includes("themainsmmprovider")) return "server1";
   if (url.includes("smmbin")) return "server2";
+  if (url.includes("smmdip")) return "server3";
   return "direct";
 }
 

@@ -48,7 +48,7 @@ interface ServiceItem {
   pricePer1000: number;
   averageTime?: string;
   estimatedDelivery: string;
-  server?: "server1" | "server2" | "direct";
+  server?: "server1" | "server2" | "server3" | "direct";
   refillAvailable: boolean;
   refillDays: number;
   cancelAvailable: boolean;
@@ -82,9 +82,9 @@ function NewOrderInner({
   const [svcSearch, setSvcSearch] = useState("");
 
   const [platform, setPlatform] = useState<string>("All");
-  const [server, setServer] = useState<"server1" | "server2">("server1");
+  const [server, setServer] = useState<"server1" | "server2" | "server3">("server1");
   const [allServerFilter, setAllServerFilter] = useState<
-    "server1" | "server2" | null
+    "server1" | "server2" | "server3" | null
   >(null);
   const [categoryId, setCategoryId] = useState<string>("all");
   const [selectedServiceId, setSelectedServiceId] = useState<string>("");
@@ -131,7 +131,11 @@ function NewOrderInner({
           );
           if (match) {
             setPlatform(match.platform);
-            if (match.server === "server1" || match.server === "server2") {
+            if (
+              match.server === "server1" ||
+              match.server === "server2" ||
+              match.server === "server3"
+            ) {
               setServer(match.server);
             }
             setCategoryId(match.categoryId?._id || "all");
@@ -147,6 +151,7 @@ function NewOrderInner({
         const firstSvcAll = list.find((s) => s.server === "server1") || list[0];
         if (firstSvcAll) {
           if (firstSvcAll.server === "server2") setServer("server2");
+          else if (firstSvcAll.server === "server3") setServer("server3");
           else setServer("server1");
           setSelectedServiceId(firstSvcAll._id);
           setQuantity(String(firstSvcAll.minQuantity));
@@ -173,11 +178,20 @@ function NewOrderInner({
       ),
     [services, platform]
   );
+  const platformHasServer3 = useMemo(
+    () =>
+      services.some(
+        (s) =>
+          (platform === "All" || s.platform === platform) &&
+          s.server === "server3"
+      ),
+    [services, platform]
+  );
   const showServerSelector =
     platform !== "Combo Offer" &&
     platform !== "Instagram Comment" &&
     platform !== "Best Service" &&
-    (platformHasServer1 || platformHasServer2);
+    (platformHasServer1 || platformHasServer2 || platformHasServer3);
 
   const servicesForPlatformAndServer = useMemo(() => {
     if (platform === "All") {
@@ -300,7 +314,11 @@ function NewOrderInner({
     );
     if (exactMatch) {
       setPlatform(exactMatch.platform);
-      if (exactMatch.server === "server1" || exactMatch.server === "server2") {
+      if (
+        exactMatch.server === "server1" ||
+        exactMatch.server === "server2" ||
+        exactMatch.server === "server3"
+      ) {
         setServer(exactMatch.server);
         setAllServerFilter(null);
       }
@@ -326,22 +344,24 @@ function NewOrderInner({
         : services.filter((s) => s.platform === nextPlatform);
     const hasS1 = pool.some((s) => s.server === "server1");
     const hasS2 = pool.some((s) => s.server === "server2");
+    const hasS3 = pool.some((s) => s.server === "server3");
     const usesServerSplit =
       nextPlatform !== "Combo Offer" &&
       nextPlatform !== "Instagram Comment" &&
       nextPlatform !== "Best Service" &&
-      (hasS1 || hasS2);
+      (hasS1 || hasS2 || hasS3);
     let targetServer = server;
     if (nextPlatform === "All") {
       setAllServerFilter(null);
       targetServer = "server1";
     } else if (usesServerSplit) {
-      if (targetServer === "server1" && !hasS1 && hasS2) {
-        targetServer = "server2";
-        setServer("server2");
-      } else if (targetServer === "server2" && !hasS2 && hasS1) {
-        targetServer = "server1";
-        setServer("server1");
+      const hasCurrent =
+        (targetServer === "server1" && hasS1) ||
+        (targetServer === "server2" && hasS2) ||
+        (targetServer === "server3" && hasS3);
+      if (!hasCurrent) {
+        targetServer = hasS1 ? "server1" : hasS2 ? "server2" : "server3";
+        setServer(targetServer);
       }
     }
     const first = pool.find(
@@ -359,7 +379,7 @@ function NewOrderInner({
     }
   }
 
-  function handleServerChange(nextServer: "server1" | "server2") {
+  function handleServerChange(nextServer: "server1" | "server2" | "server3") {
     if (platform === "All") {
       setAllServerFilter(nextServer);
       const first = services.find((s) => s.server === nextServer);
@@ -797,7 +817,11 @@ function NewOrderInner({
                             type="button"
                             onClick={() => {
                               setPlatform(svc.platform);
-                              if (svc.server === "server1" || svc.server === "server2") {
+                              if (
+                                svc.server === "server1" ||
+                                svc.server === "server2" ||
+                                svc.server === "server3"
+                              ) {
                                 setServer(svc.server);
                                 setAllServerFilter(null);
                               }
@@ -820,9 +844,15 @@ function NewOrderInner({
                                 <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-700">
                                   {svc.platform}
                                 </span>
-                                {svc.server === "server1" || svc.server === "server2" ? (
+                                {svc.server === "server1" ||
+                                svc.server === "server2" ||
+                                svc.server === "server3" ? (
                                   <span className="text-[10px] font-medium text-slate-500">
-                                    {svc.server === "server1" ? "Server 1" : "Server 2"}
+                                    {svc.server === "server1"
+                                      ? "Server 1"
+                                      : svc.server === "server2"
+                                      ? "Server 2"
+                                      : "Server 3"}
                                   </span>
                                 ) : null}
                               </div>
@@ -853,17 +883,17 @@ function NewOrderInner({
             </div>
 
             <div>
-              <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-slate-500 sm:mb-2 sm:text-xs">
+              <label className="mb-2 block text-[11px] font-bold uppercase tracking-wider text-slate-500 sm:text-xs">
                 1. Choose Social Platform
               </label>
-              <div className="flex flex-wrap gap-1.5 sm:gap-2">
+              <div className="grid grid-cols-3 gap-2">
                 <button
                   type="button"
                   onClick={() => handlePlatformChange("All")}
-                  className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition sm:rounded-xl sm:px-3 sm:py-1.5 sm:text-xs ${
+                  className={`w-full rounded-xl px-2 py-2.5 text-center text-[11px] font-bold transition sm:px-3 sm:text-xs ${
                     platform === "All"
-                      ? "gradient-primary text-white shadow-xs"
-                      : "border border-slate-200 bg-slate-50 text-slate-700 hover:bg-white"
+                      ? "gradient-primary text-white shadow-sm"
+                      : "border border-slate-200 bg-slate-50 text-slate-800 hover:border-indigo-300 hover:bg-white"
                   }`}
                 >
                   All
@@ -873,10 +903,10 @@ function NewOrderInner({
                     key={p}
                     type="button"
                     onClick={() => handlePlatformChange(p)}
-                    className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition sm:rounded-xl sm:px-3 sm:py-1.5 sm:text-xs ${
+                    className={`w-full truncate rounded-xl px-2 py-2.5 text-center text-[11px] font-bold transition sm:px-3 sm:text-xs ${
                       platform === p
-                        ? "gradient-primary text-white shadow-xs"
-                        : "border border-slate-200 bg-slate-50 text-slate-700 hover:bg-white"
+                        ? "gradient-primary text-white shadow-sm"
+                        : "border border-slate-200 bg-slate-50 text-slate-800 hover:border-indigo-300 hover:bg-white"
                     }`}
                   >
                     {p}
@@ -895,6 +925,7 @@ function NewOrderInner({
                     [
                       { key: "server1", label: "Server 1", has: platformHasServer1 },
                       { key: "server2", label: "Server 2", has: platformHasServer2 },
+                      { key: "server3", label: "Server 3", has: platformHasServer3 },
                     ] as const
                   ).map((srv) => (
                     <button
