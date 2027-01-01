@@ -114,11 +114,11 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 className="border-slate-700"
               />
             ) : (
-              <BrandLogo alt="IND SMM Admin" size="sm" variant="dark-bg" showText={false} />
+              <BrandLogo alt="SMMIN Admin" size="sm" variant="dark-bg" showText={false} />
             )}
             <div className="min-w-0">
               <div className="text-xs font-extrabold text-white">
-                IND <span className="text-amber-400">SMM</span> Admin
+                SMM<span className="text-[#A78BFA]">in</span> Admin
               </div>
               <div className="text-[10px] text-sky-300 truncate max-w-[110px]">
                 {adminEmail}
