@@ -3,6 +3,7 @@ import { getHomepageCatalogSnapshot, PublicServiceDTO } from "@/lib/catalog";
 import { getGlobalSettings } from "@/lib/settings";
 import { Announcement } from "@/models";
 import { WhatIsNewPopup } from "@/components/WhatIsNewPopup";
+import { BLOG_POSTS } from "@/lib/blogData";
 import {
   BRAND_NAME,
   buildMetadata,
@@ -16,8 +17,8 @@ import {
 import { JsonLd } from "@/components/JsonLd";
 import { LandingPageClient } from "@/components/LandingPageClient";
 
-// Cache rendered homepage at the CDN edge for 60s (cuts TTFB from ~466ms to ~30ms)
-export const revalidate = 60;
+// Cache rendered homepage at the CDN edge for 5 minutes for ultra-low TTFB
+export const revalidate = 300;
 
 export const metadata = buildMetadata({
   title: HOMEPAGE_SEO_TITLE,
@@ -207,6 +208,12 @@ export default async function HomePage() {
         igBonusInr={igBonusInr}
         ytBonusInr={ytBonusInr}
         faqs={HOMEPAGE_FAQS}
+        featuredPosts={BLOG_POSTS.slice(0, 3).map((p) => ({
+          slug: p.slug,
+          title: p.title,
+          description: p.description,
+          readTime: p.readTime,
+        }))}
       />
       {announcements.length > 0 && <WhatIsNewPopup announcements={announcements} />}
     </>

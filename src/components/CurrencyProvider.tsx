@@ -242,25 +242,29 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
       // ignore storage errors
     }
 
+    // Defer live FX fetch so it never competes with initial LCP/TBT
     let cancelled = false;
-    fetch("https://open.er-api.com/v6/latest/INR", { cache: "force-cache" })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (cancelled || !data?.rates || typeof data.rates !== "object") return;
-        const merged: Record<string, number> = { ...FALLBACK_RATES, INR: 1 };
-        for (const [code, val] of Object.entries(data.rates)) {
-          if (typeof val === "number" && Number.isFinite(val) && val > 0) {
-            merged[code.toUpperCase()] = val;
+    const timer = window.setTimeout(() => {
+      fetch("https://open.er-api.com/v6/latest/INR", { cache: "force-cache" })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (cancelled || !data?.rates || typeof data.rates !== "object") return;
+          const merged: Record<string, number> = { ...FALLBACK_RATES, INR: 1 };
+          for (const [code, val] of Object.entries(data.rates)) {
+            if (typeof val === "number" && Number.isFinite(val) && val > 0) {
+              merged[code.toUpperCase()] = val;
+            }
           }
-        }
-        setRates(merged);
-      })
-      .catch(() => {
-        // Fallback static rates stay active
-      });
+          setRates(merged);
+        })
+        .catch(() => {
+          // Fallback static rates stay active
+        });
+    }, 3500);
 
     return () => {
       cancelled = true;
+      window.clearTimeout(timer);
     };
   }, []);
 

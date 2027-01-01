@@ -85,7 +85,7 @@ export function LiveRecentOrders() {
     if (isAdminRoute) return;
     cancelledRef.current = false;
 
-    const initId = setTimeout(loadOrders, 0);
+    const initId = setTimeout(loadOrders, 4000);
     const pollId = setInterval(loadOrders, 600000);
     return () => {
       cancelledRef.current = true;

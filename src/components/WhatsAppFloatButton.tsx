@@ -12,20 +12,23 @@ export function WhatsAppFloatButton() {
 
   useEffect(() => {
     let cancelled = false;
-    fetch("/api/settings/public", { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        const dynamicNumber =
-          data?.supportWhatsapp ?? data?.settings?.supportWhatsapp;
-        if (!cancelled && dynamicNumber) {
-          setWhatsappNumber(String(dynamicNumber));
-        }
-      })
-      .catch(() => {
-        // Keep default support number when public settings endpoint is unavailable.
-      });
+    const timer = window.setTimeout(() => {
+      fetch("/api/settings/public", { cache: "no-store" })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          const dynamicNumber =
+            data?.supportWhatsapp ?? data?.settings?.supportWhatsapp;
+          if (!cancelled && dynamicNumber) {
+            setWhatsappNumber(String(dynamicNumber));
+          }
+        })
+        .catch(() => {
+          // Keep default support number when public settings endpoint is unavailable.
+        });
+    }, 3500);
     return () => {
       cancelled = true;
+      window.clearTimeout(timer);
     };
   }, []);
 
