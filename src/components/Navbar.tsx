@@ -81,7 +81,7 @@ export function Navbar({ siteName = "SMMin" }: { siteName?: string }) {
             size="md"
             variant="dark-bg"
           />
-          <span className="hidden items-center gap-1.5 rounded-full border border-[#10B981]/25 bg-[#10B981]/10 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-[#10B981] xl:inline-flex">
+          <span className="hidden items-center gap-1.5 rounded-full border border-[#10B981]/30 bg-[#10B981]/12 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-[#34D399] xl:inline-flex">
             <span className="h-1.5 w-1.5 rounded-full bg-[#10B981] animate-pulse" />
             Live INR
           </span>

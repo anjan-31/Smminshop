@@ -303,17 +303,17 @@ export function LandingPageClient({
                     <CheckCircle2 className="h-3.5 w-3.5 text-[#10B981]" />
                     Affordable Prices
                   </span>
-                  <span className="text-[#4A4668]" aria-hidden="true">•</span>
+                  <span className="text-[#A8A6C2]" aria-hidden="true">•</span>
                   <span className="inline-flex items-center gap-1.5">
                     <CheckCircle2 className="h-3.5 w-3.5 text-[#10B981]" />
                     Easy Ordering
                   </span>
-                  <span className="text-[#4A4668]" aria-hidden="true">•</span>
+                  <span className="text-[#A8A6C2]" aria-hidden="true">•</span>
                   <span className="inline-flex items-center gap-1.5">
                     <CheckCircle2 className="h-3.5 w-3.5 text-[#10B981]" />
                     Instant UPI Payments
                   </span>
-                  <span className="text-[#4A4668]" aria-hidden="true">•</span>
+                  <span className="text-[#A8A6C2]" aria-hidden="true">•</span>
                   <span className="inline-flex items-center gap-1.5">
                     <CheckCircle2 aria-hidden="true" className="h-3.5 w-3.5 text-[#10B981]" />
                     24/7 Order Access
@@ -604,7 +604,7 @@ export function LandingPageClient({
               className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between"
             >
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#10B981]">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#34D399]">
                   Live Catalog Preview
                 </p>
                 <h2 className="fluid-section-title mt-2 font-bold text-[#F8FAFC]">
@@ -901,7 +901,7 @@ export function LandingPageClient({
                   key={item.step}
                   className="relative rounded-2xl smm-surface p-3.5 sm:p-6"
                 >
-                  <span className="font-mono text-lg font-bold text-[#8B5CF6]/80 sm:text-2xl">
+                  <span className="font-mono text-lg font-bold text-[#C4B5FD] sm:text-2xl">
                     {item.step}
                   </span>
                   <h3 className="mt-2.5 text-xs font-semibold leading-snug text-[#F8FAFC] sm:mt-4 sm:text-base">

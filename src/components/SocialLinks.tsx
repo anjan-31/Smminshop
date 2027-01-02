@@ -8,7 +8,7 @@ interface SocialEntry {
 const SOCIAL_SPECS: Array<Omit<SocialEntry, "url"> & { envVal?: string }> = [
   {
     key: "facebook",
-    label: "Follow IND SMM on Facebook",
+    label: "Follow SMMIN on Facebook",
     envVal: process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK,
     svgPath:
       "M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z",
@@ -29,14 +29,14 @@ const SOCIAL_SPECS: Array<Omit<SocialEntry, "url"> & { envVal?: string }> = [
   },
   {
     key: "twitter",
-    label: "Follow IND SMM on X (Twitter)",
+    label: "Follow SMMIN on X (Twitter)",
     envVal: process.env.NEXT_PUBLIC_SOCIAL_TWITTER,
     svgPath:
       "M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z",
   },
   {
     key: "linkedin",
-    label: "Connect with IND SMM on LinkedIn",
+    label: "Connect with SMMIN on LinkedIn",
     envVal: process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN,
     svgPath:
       "M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z",
@@ -76,7 +76,7 @@ export function SocialLinks({
           title={p.label}
           className={`inline-flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-xl border transition ${
             isDark
-              ? "border-sky-400/30 bg-sky-950/60 text-sky-200 hover:border-amber-300 hover:text-amber-300"
+              ? "border-[#A78BFA]/25 bg-[#191629] text-[#DDD6FE] hover:border-[#8B5CF6] hover:text-[#F8FAFC]"
               : "border-slate-200 bg-slate-50 text-slate-600 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
           }`}
         >

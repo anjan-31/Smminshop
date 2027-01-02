@@ -29,7 +29,7 @@ export function Footer({ siteName = "SMMin" }: { siteName?: string }) {
             </p>
 
             {/* Operational status badge */}
-            <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#10B981]/25 bg-[#10B981]/10 px-3 py-1.5 text-xs font-medium text-[#10B981]">
+            <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#10B981]/30 bg-[#10B981]/12 px-3 py-1.5 text-xs font-medium text-[#34D399]">
               <span className="h-2 w-2 rounded-full bg-[#10B981] animate-pulse" />
               All API &amp; UPI systems operational
             </div>
@@ -219,7 +219,7 @@ export function Footer({ siteName = "SMMin" }: { siteName?: string }) {
               href="https://razorpay.com/security/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-[#10B981] transition hover:text-[#34D399]"
+              className="inline-flex items-center gap-1.5 text-[#34D399] transition hover:text-[#6EE7B7]"
             >
               <ShieldCheck className="h-4 w-4 shrink-0" />
               Razorpay Verified Webhooks
